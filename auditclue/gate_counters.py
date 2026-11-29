@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field
 from auditclue.gate import HypContext, _cid, read_mismatch, repayments, voided
 from auditclue.people import normalise
 from auditclue.registers import to_day
-from auditclue.roles import resolved
+from auditclue.roles import established, resolved
 
 if TYPE_CHECKING:  # pragma: no cover
     from auditclue.cases import CaseFile
@@ -29,6 +29,7 @@ ROUTE_B_EXPLAINS = re.compile(r"return(ed)?[ _](note|goods|by customer)|goods[ _
 ADMIT = re.compile(r"in error|my mistake|will repay|repay the|refund|will return", re.IGNORECASE)
 REASON_KEY = re.compile(r"reason|justification|comment|grund", re.IGNORECASE)
 EMPTY = {"", "-", "none", "none recorded", "n/a"}
+REF_LIKE = re.compile(r"^[A-Za-z]{2,8}-[A-Za-z0-9-]*\d")  # a document reference (RCPT-22830), not a party
 
 
 class CounterFact(BaseModel):
@@ -79,8 +80,11 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
     comps = {c.name: c for c in case.components}
     out: list[CounterFact] = []
     first = first_payment(case, ctx)
+    # task 49: an explanation of an ownership, account or authority link never touches a scheme in which nobody takes
+    # money (no-cash / statement schemes): those counter-facts are not raised there at all
+    ownership_scheme = not hyp.no_cash
     # declared interest: timely clears; late or undated holds
-    for role in case.roles:
+    for role in case.roles if ownership_scheme else []:
         if role.role != "declared_interest":
             continue
         for ref in role.registry_refs:
@@ -105,8 +109,12 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                 question=f"{f.doc_kind} {f.document_id} records an interest declared by {pid} in {subject}"
                          + ("" if timely else " (undated or late)")))
     # delegation covering a self-approval, an override or a control-violating approval
+    # task 49 (ruling): a delegation authorises approving in place of someone; it never explains why company money went
+    # to an account, address or business of the approver or their household, so it neither clears nor holds a case
+    # whose benefit element is one of those
     approver = next((r for r in case.roles if r.role == "approver"), None)
-    if approver and (hyp.control_violation or names & {"preparer", "overrode"}):
+    benefit = "own_benefit" in comps or bool(names & BENEFIT_ROLES)
+    if approver and ownership_scheme and not benefit and (hyp.control_violation or names & {"preparer", "overrode"}):
         days = {ctx.entry_people[e].posting_date for e in approver.entry_ids if e in ctx.entry_people}
         days |= {ctx.facts[i].date[:10] for i in approver.fact_ids if i in ctx.facts and ctx.facts[i].date}
         covered: dict[int, tuple[dict, list[str]]] = {}
@@ -176,7 +184,7 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
     accounts |= {idx.account(ctx.facts[i].counterparty) for r in case.roles if r.role in ("account_holder", "payee")
                  for i in r.fact_ids if i in ctx.facts}
     accounts |= {acc for acc, pays in idx.payments.items() if any(set(p.entry_ids) & set(hyp.entry_ids) for p in pays)}
-    for account in sorted(a for a in accounts if a):
+    for account in sorted(a for a in accounts if a and ownership_scheme):
         payees = {r for p in idx.payments.get(account, []) for r in idx.payment_records(p) if idx.is_staff(r)}
         for h in idx.holders.get(account, []):
             holder_id = normalise(h.person_id) if resolved(h) else None
@@ -204,8 +212,8 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                 question=f"{case.person_name or pid} {arr.how} for {arr.record}, a member of their own household: the pay "
                          f"is the payee's own (payee-is-holder household); a conflict of interest for the auditor, not a "
                          f"benefit"))
-    out += _tied_counters(case, ctx, accounts)
-    for arr in idx.arrangements(pid):  # review 1, I1: a declared household business keyed by the household member
+    out += _tied_counters(case, ctx, accounts) if ownership_scheme else []
+    for arr in idx.arrangements(pid) if ownership_scheme else []:  # review 1, I1: a declared household business keyed by the household member
         declared = idx.declared_household_business(pid, arr.record) if not idx.is_staff(arr.record) else None
         if declared and set(hyp.entry_ids) & {e for p in idx.payments_for(arr.account, arr.record) for e in idx.entries_of(p)}:
             owner, row = declared
@@ -219,6 +227,19 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
     # review 2 I7: a link by exact name only to an owner or holder needs an ID or a second attribute
     for c in case.components:
         if c.name != "own_benefit":
+            continue
+        if c.route == "household_ownership":  # task 49 (review 2): the same hold for a household member's name
+            link = next((ctx.facts[i] for i in c.fact_ids if i in ctx.facts and ctx.facts[i].kind == "owner_of"), None)
+            contact = next((ctx.facts[i] for i in c.fact_ids if i in ctx.facts
+                            and ctx.facts[i].kind == "household_contact"), None)
+            if link and contact and not idx.owner_identity_confirmed(link, contact, pid):
+                out.append(CounterFact(
+                    counter_id=_cid("same-name", pid, link.fact_id), kind="same_name", clears=False,
+                    fact_ids=[link.fact_id, contact.fact_id],
+                    ref={"type": "document", "document_id": link.document_id, "locator": link.locator},
+                    question=f"{link.doc_kind} {link.document_id} names '{link.subject_name}' as an owner, and "
+                             f"{case.person_name or pid}'s household contact has that name; same name, different person? "
+                             f"An ID or a second attribute (the owner's address) must confirm the identity"))
             continue
         for fid in c.fact_ids:
             f = ctx.facts.get(fid)
@@ -236,11 +257,12 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
     # outside owner with no link to any employee (only relevant when the person has no own benefit)
     owners = [f for f in ctx.related if f.kind in ("owner_of", "director") and hyp.subject_name
               and normalise(f.counterparty or "") == normalise(hyp.subject_name)]
-    if owners and not any(resolved(f) for f in owners) and "owner_or_director" not in names and "own_benefit" not in comps:
+    if owners and ownership_scheme and not any(resolved(f) for f in owners) and "owner_or_director" not in names \
+            and "own_benefit" not in comps:
         owner_names = {normalise(f.subject_name or "") for f in owners}
         linked = any(owner_names & {normalise(n) for n in m.names} for m in ctx.all_mismatches
                      if m.check.startswith(("registry_owner", "possible_relative")))
-        if not linked:
+        if not linked and not _round_trip_party(hyp.subject_name, owner_names, ctx):
             out.append(CounterFact(
                 counter_id=_cid("outside", hyp.hypothesis_id), kind="outside_owner", clears=True,
                 fact_ids=[f.fact_id for f in owners], ref={"type": "document", "document_id": owners[0].document_id,
@@ -261,6 +283,70 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
             break
     out += _unreadable_registers(case, ctx)
     return list({c.counter_id: c for c in out}.values())
+
+
+BENEFIT_ROLES = {"owner_or_director", "undeclared_interest", "account_holder"}
+
+
+def _round_trip_party(subject: str, owner_names: set[str], ctx: HypContext) -> str:
+    """Task 49: another party the same outside owner owns or directs, tied to the subject's money (a cross-check that
+    names both, or one account held or used by both): the shared outsider IS the scheme of a round trip, so the
+    outside-owner explanation does not apply. Empty when there is none."""
+    key = normalise(subject)
+    others = {normalise(f.counterparty or ""): f.counterparty for f in ctx.index.registry_links()
+              if normalise(f.subject_name or "") in owner_names and normalise(f.counterparty or "") not in ("", key)}
+    if not others:
+        return ""
+    for m in ctx.all_mismatches:
+        said = {normalise(x) for x in [*m.names, *m.counterparties]}
+        text = normalise(m.description)
+        if key in said | ({key} if key in text else set()):
+            for other, name in sorted(others.items()):
+                if other in said or other in text:
+                    return name
+    for parties in _account_parties(ctx).values():
+        if key in parties:
+            for other, name in sorted(others.items()):
+                if other in parties:
+                    return name
+    return ""
+
+
+OWN_ACCOUNT_LABEL = re.compile(r"payer|remit|beneficiar|holder|payee|customer|supplier|vendor|bank account", re.IGNORECASE)
+GENERIC_PARTIES = 2  # an account more parties than this hold or use is the company's own or a clearing account
+
+
+def _account_parties(ctx: HypContext) -> dict[str, set[str]]:
+    """Account -> the normalised names (and ids) of the parties a held record shows holding it or paying from it as
+    their own (an account-holder record, a master record's account, a receipt's payer account); an account shown for
+    more than GENERIC_PARTIES parties (the company's own paying account) is left out. Listed once per index."""
+    idx = ctx.index
+    cached = idx.__dict__.get("_account_parties_cache")
+    if cached is not None:
+        return cached
+    found: dict[str, dict[str, set[str]]] = {}
+    for f in ctx.facts.values():
+        if f.kind not in ("bank_account", "payee_account", "account_holder") or not established(f):
+            continue
+        account = idx.account(f.value) or idx.account(f.counterparty)
+        if not account:
+            continue
+        if f.kind == "account_holder":
+            parties = {normalise(f.subject_name or "")}
+        elif not idx.account(f.counterparty) and (normalise(f.counterparty or "") in idx.record_names
+                                                  or not REF_LIKE.match(f.counterparty or "")):
+            parties = {normalise(f.counterparty or "")}  # a master record keyed by the party
+        elif OWN_ACCOUNT_LABEL.search(f.label or "") and "credit" not in (f.label or "").casefold():
+            # a bank document's payer/beneficiary account: the party is that document's own payer/payee row
+            parties = {normalise(x.subject_name or "") for x in idx.by_doc.get(f.document_id, [])
+                       if x.kind in ("payer", "payee_name", "beneficiary") and x.subject_name}
+        else:
+            continue
+        for party in parties - {""}:
+            found.setdefault(account, {})[party] = {party, *idx.party_names(party)}
+    out = {a: set().union(*by.values()) for a, by in found.items() if len(by) <= GENERIC_PARTIES}
+    idx.__dict__["_account_parties_cache"] = out
+    return out
 
 
 def _paid_to_another_holder(ctx: HypContext, entries: set[str]) -> bool:

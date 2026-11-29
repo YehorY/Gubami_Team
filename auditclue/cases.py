@@ -85,7 +85,9 @@ class Hypothesis(BaseModel):
 
     @property
     def no_cash(self) -> bool:
-        return bool(NO_CASH.search(self.scheme))
+        """Route B: a scheme in which nobody takes money; task 49: also the own hypothesis of a cross-check that marks
+        its finding a statement finding (route "statement"), whatever the check is called."""
+        return bool(NO_CASH.search(self.scheme)) or any(m.check == self.scheme and is_statement(m) for m in self.mismatches)
 
     @property
     def control_violation(self) -> bool:
@@ -253,12 +255,20 @@ def _mismatch_lead(m: MismatchRef) -> Lead:
                 strength=m.severity_hint, innocent_checks=list(m.innocent_checks), summary=m.description)
 
 
+def is_statement(m: MismatchRef) -> bool:
+    """Task 49: a finding about what the books say rather than about money: a no-cash check, or one the cross-check
+    marks route "statement"."""
+    return bool(NO_CASH.search(m.check)) or m.severity_components.get("route") == "statement"
+
+
 def _own_hypothesis(m: MismatchRef, hits: list[Hypothesis]) -> bool:
     """Task 44: a finding that shares entries with hypotheses about something else also stands as its own: a no-cash
     finding when none of them is a no-cash scheme (its route-B case would be lost), and a finding that names a person
     and a party by name when none of them is about that party (an undisclosed tie to a landlord found on a payroll
-    entry)."""
-    if NO_CASH.search(m.check) and not any(h.no_cash for h in hits):
+    entry). Task 49, one rule for item 2: a statement finding (`is_statement`) on a cash or control hypothesis stands as
+    its own no-cash hypothesis, and on the cash hypothesis it ties no entries (`gate.components` reads only payment
+    facts there): its contradiction is about the books, never about money."""
+    if is_statement(m) and not any(h.no_cash for h in hits):
         return True
     parties = [c for c in m.counterparties if c and not re.search(r"\d", c)]
     if not m.persons or not parties:
@@ -292,7 +302,8 @@ def attach_mismatches(hyps: list[Hypothesis], mismatches: list[MismatchRef],
     # a later loose mismatch sharing entries with a new hypothesis joins it instead of standing alone
     merged: list[Hypothesis] = []
     for h in new:
-        target = next((x for x in merged if set(x.entry_ids) & set(h.entry_ids)), None)
+        # task 49 (review 2): a no-cash finding never joins a hypothesis that is not no-cash, nor the reverse
+        target = next((x for x in merged if set(x.entry_ids) & set(h.entry_ids) and x.no_cash == h.no_cash), None)
         if target is None:
             merged.append(h)
         else:

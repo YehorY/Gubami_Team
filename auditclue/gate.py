@@ -41,6 +41,7 @@ from pydantic import BaseModel, Field
 from auditclue.facts import Fact
 from auditclue.people import PeopleGraph, normalise
 from auditclue.roles import EntryPeople, established, resolved
+from auditclue import instructions
 
 if TYPE_CHECKING:  # pragma: no cover
     from auditclue.cases import CaseFile
@@ -70,6 +71,11 @@ NEW_WORDS = ("new", "current", "after", "to", "neu", "nouveau", "now", "is")
 RECORD_WORDS = ("record", "object", "datensatz", "entity", "objekt")
 ACTION_WORDS = ("action", "operation", "aktion", "change type", "event")
 META_WORDS = ("changed", "user", "geaendert", "geändert", "field", "feld", "attribute", "at", "time", "date", "request")
+PARTNER = re.compile(r"\b(?<!business )(spouse|partner|husband|wife|civil|domestic|married|fianc\w*|cohabit\w*)\b", re.IGNORECASE)
+RELATIVE = re.compile(r"\b(son|daughter|child|parent|mother|father|brother|sister|sibling|relative|in-law|cousin|aunt|"
+                      r"uncle|niece|nephew|grand\w*|step\w*)\b", re.IGNORECASE)
+OFFICER_ROLE = re.compile(r"\b(director|officer|secretary|employee|manager|managing|ceo|cfo|chair\w*|president|board|"
+                          r"agent|signatory)\b", re.IGNORECASE)
 TOKEN = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{4,}[A-Za-z0-9]")
 BANK_DETAILS = re.compile(r"\b(bank|remittance|new account|account details|account number)\b", re.IGNORECASE)
 # task 23: an own message is an act about an account only where the person instructs or asserts it
@@ -85,32 +91,28 @@ NEGATED = re.compile(r"\b(not|never|no longer|cannot|stop|cancel\w*|hold off|ref
                      r"reject\w*)\b|n't\b|n’t\b", re.IGNORECASE)
 ACKNOWLEDGED = re.compile(r"^\W*(noted|thanks|thank you|ok|okay|received|got it|understood|acknowledged|fyi|"
                           r"for your information|see below)\b", re.IGNORECASE)
-INSTRUCTS = re.compile(
-    r"\b(please|kindly|pls|bitte)\b"
-    r"|^\W*(use|pay|change|update|switch|send|remit|route|set|enter|process|wire|transfer|amend|apply|book|release)\b"
-    r"|\b(i|we)\s+(have\s+|'ve\s+|’ve\s+)?(changed|updated|set|entered|switched|amended|moved|keyed|added)\b"
+# the writer's own assertion that an account or payment route has changed or is to be used (task 23); an instruction is
+# read by the shared grammar (`auditclue.instructions`, task 49)
+ASSERTS_CHANGE = re.compile(
+    r"\b(i|we)\s+(have\s+|'ve\s+|’ve\s+)?(changed|updated|set|entered|switched|amended|moved|keyed|added)\b"
     r"|\b(i|we)\s+(will|'ll|’ll)\s+(change|update|set|enter|switch|pay|send|use)\b"
     r"|\b(has|have)\s+(been\s+)?(changed|updated|switched|moved)\b|\b(is|are)\s+now\b|\bnow\s+(uses?|banks?)\b"
     r"|\b(new|updated|correct|current)\s+(bank|account|remittance|details)\b|\bgoing forward\b|\bfrom now on\b"
     r"|\bwith immediate effect\b|\b(must|should|needs? to|is to|are to)\s+(be\s+)?(paid|go|goes|used?|sent|remitted)\b",
     re.IGNORECASE)
-
-
-# task 44 (outside review): "Could you please update ... ?" is a request, not a question; "please check / verify /
-# look into" asks for a check, not for a payment; "pay X instead of Y" asserts X only
-POLITE_REQUEST = re.compile(r"^\W*(can|could|would|will)\s+you\s+(please\s+|kindly\s+)?(update|change|pay|use|set|"
-                            r"switch|send|remit|amend|process|enter|wire|transfer|route|book|release)\b", re.IGNORECASE)
-CHECK_ONLY = re.compile(r"\b(check|verify|confirm|look into|look at|review|investigate|query|validate|double[- ]check)\b",
-                        re.IGNORECASE)
-ACTION = re.compile(r"\b(use|pay|change|update|switch|send|remit|route|set|enter|process|wire|transfer|amend|book|"
-                    r"release|paid|changed|updated|switched|moved|keyed|added|amended|goes|go)\b", re.IGNORECASE)
 CONTRAST = re.compile(r"\b(?:instead of|rather than)\b", re.IGNORECASE)
+LEADING_CONTRAST = re.compile(r"^\W*(?:instead of|rather than)\b[^,;:]*[,;:]\s*", re.IGNORECASE)
 
 
-def _instructs(sentence: str) -> bool:
-    """The sentence asks for or asserts an act, not only a check ('Please look into this')."""
-    return bool(INSTRUCTS.search(sentence) or POLITE_REQUEST.search(sentence)) and not (
-        CHECK_ONLY.search(sentence) and not ACTION.search(CHECK_ONLY.sub(" ", sentence)))
+def instructs_or_asserts(sentence: str) -> bool:
+    """Task 49: the sentence is the writer's instruction to do a payment or bookkeeping act (`instructions.instructs`),
+    or, in a clause not headed by a check verb, their own assertion that an account or route changed or is to be used.
+    "Please check why the payment was changed" is neither."""
+    if instructions.instructs(sentence):
+        return True
+    if instructions.NEGATED.search(sentence) or instructions.is_question(sentence):
+        return False
+    return any(ASSERTS_CHANGE.search(c) for c in instructions.clauses(sentence) if not instructions.HEAD_CHECK.search(c))
 
 
 def own_assertions(f: Fact) -> list[str]:
@@ -133,16 +135,18 @@ def own_assertions(f: Fact) -> list[str]:
     kept, doubted = [], False
     for s in (s.strip() for s in SENTENCE_END.split(body) if s and s.strip()):
         if CONTRAST.search(s):  # the rejected alternative names an account too: the subject no longer counts
-            s, doubted = CONTRAST.split(s, 1)[0].strip(), True
+            # task 49: "Instead of the old account, please pay X" keeps what follows the leading contrast
+            lead = LEADING_CONTRAST.match(s)
+            s, doubted = (s[lead.end():] if lead else CONTRAST.split(s, 1)[0]).strip(), True
         ack = ACKNOWLEDGED.search(s)
         if ack:
             s = s[ack.end():].strip(" ,:;-")
-            if not s or not _instructs(s):
+            if not s or not instructs_or_asserts(s):
                 continue  # "Noted, thanks: ..." acknowledges; "Thanks, please pay ..." still instructs
-        if (QUESTION.search(s) and not POLITE_REQUEST.search(s)) or NEGATED.search(s):
+        if instructions.is_question(s) or NEGATED.search(s):
             doubted = True
             continue
-        if _instructs(s):
+        if instructs_or_asserts(s):
             kept.append(s)
     if not kept:
         return []
@@ -697,14 +701,17 @@ class AccountIndex:
                     continue
                 days = sorted(self.payment_days(p.document_id))
                 covered = [d for d in days if self.people is not None and self.people.delegations_to(pid, d)]
-                if not days or covered:
+                # task 49 (ruling): a delegation authorises the approval, never the money going to an account tied to
+                # the approver, so it excuses the self-approval only when the account is not theirs (L1/L2)
+                if not days or (covered and not self.tied(pid, account, self.record_of(records))):
                     continue  # self-approval under a valid delegation is the confirmed innocent pattern
                 # task 44: a voucher with a posting and a value date is no undated payment; any of its days under a
                 # delegation still excuses it
                 day = days[0]
                 out.append(Arrangement(account, self.record_of(records), own["approved_by"][0],
                                        f"prepared and approved the payment themselves ({p.doc_kind} {p.document_id}, "
-                                       f"{day.isoformat()}, no valid delegation)", True,
+                                       f"{day.isoformat()}, " + ("under a delegation, which never explains an account "
+                                       "tied to them)" if covered else "no valid delegation)"), True,
                                        acts=[own["prepared_by"][0], own["approved_by"][0]], kind="self_approved",
                                        entries=set(p.entry_ids)))
         out += self._overrides(pid, mine)
@@ -860,6 +867,42 @@ class AccountIndex:
         names = {normalise(f.subject_name or f.details.get("Contact", "")) for f in contacts} - {""}
         streets = {_street(f.details.get("Address")) for f in contacts} | self.homes.get(normalise(pid), set())
         return names, streets - {""}, contacts
+
+    def household_members(self, pid: str) -> list[Fact]:
+        """Task 49 (review 2): the person's household per their own personnel file: a spouse or partner, or a relative
+        at the person's own full home address. An emergency contact, a friend, or a relative living elsewhere is not."""
+        homes = self.homes.get(normalise(pid), set())
+        out = []
+        for c in self.contacts.get(normalise(pid), []):
+            relation = c.details.get("Relationship") or c.value or ""
+            street = _street(c.details.get("Address"))
+            if PARTNER.search(relation) or (RELATIVE.search(relation) and street and street in homes):
+                out.append(c)
+        return out
+
+    def household_owner_links(self, pid: str, names: set[str]) -> list[tuple[Fact, Fact]]:
+        """Task 49 (review 2): (registry fact, household contact) where a household member of the person (see
+        `household_members`) is a registry OWNER (member, shareholder; never an officer or director) of the party named
+        by `names`, and the owner is not on staff themselves (a staff owner's interest is their own benefit, not the
+        person's)."""
+        staff_names = {normalise(p.name) for p in self.people.persons()} if self.people else set()
+        members = {normalise(c.subject_name or c.details.get("Contact", "")): c for c in self.household_members(pid)}
+        out = []
+        for f in self.registry_links():
+            owner = normalise(f.subject_name or "")
+            if f.kind != "owner_of" or OFFICER_ROLE.search(f.value or "") or owner not in members or owner in staff_names:
+                continue
+            if established(f) and normalise(f.counterparty or "") in names and not resolved(f):
+                out.append((f, members[owner]))
+        return out
+
+    def owner_identity_confirmed(self, link: Fact, contact: Fact, pid: str) -> bool:
+        """Task 49 (review 2): a name-only registry owner is the household member only when a second attribute agrees:
+        the registry row's address is the contact's address or the person's own full home address."""
+        addresses = [v for k, v in link.details.items() if re.search(r"address|residen|domicile", k, re.IGNORECASE) and v]
+        keys = {address_key(a) for a in addresses} - {None}
+        mine = {address_key(contact.details.get("Address"))} | self.home_keys.get(normalise(pid), set())
+        return bool(keys & (mine - {None}))
 
     def own_or_household(self, pid: str, account: str) -> tuple[list[Fact], str] | None:
         if account in self.own.get(pid, {}):
@@ -1341,20 +1384,16 @@ def components(case: "CaseFile", ctx: HypContext) -> tuple[list[Component], dict
 
         names = {normalise(x) for x in (hyp.subject_id, hyp.subject_name) if x}
         names |= idx.party_names(idx.record_of(names)) if names else set()
-        contacts, _, contact_facts = idx.household(pid)
-        links = [f for f in idx.registry_links() if established(f) and normalise(f.subject_name or "") in contacts
-                 and normalise(f.counterparty or "") in names]
-        if links and not timely_disclosure(case, ctx):
-            link = links[0]
-            contact = next((c for c in contact_facts if normalise(c.subject_name or c.details.get("Contact", ""))
-                            == normalise(link.subject_name or "")), None)
+        links = idx.household_owner_links(pid, names)
+        declared = idx.declared_household_business(pid, idx.record_of(names)) if names else None
+        if links and not timely_disclosure(case, ctx) and not declared:
+            link, contact = links[0]
             tie = sorted({e for c in out if c.name == "contradiction" for e in c.scheme_entry_ids})
-            relation = (contact.details.get("Relationship") or contact.value or "household member") if contact else \
-                "household member"
+            relation = contact.details.get("Relationship") or contact.value or "household member"
             out.append(_comp("own_benefit", "household_ownership", f"{who}'s {relation} {link.subject_name} is "
                              f"{link.kind.replace('_of', '')} of {hyp.subject_name or hyp.subject_id} ({link.doc_kind} "
                              f"{link.document_id}), with no dated disclosure filed before the first payment",
-                             [link, *([contact] if contact else [])], tie))
+                             [link, contact], tie))
     if hyp.no_cash:
         out += route_b(case, ctx, out, reasons)
     unique, seen_keys = [], set()
@@ -1420,8 +1459,6 @@ def _targets(ctx: HypContext, hyp, entries: set[str]):
 def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: dict[str, str]) -> list[Component]:
     """B2 target motive, B3 own decision and `held_true_document` knowledge (B1 and the other knowledge routes come
     from the cross-checks in `components`)."""
-    from auditclue.roles import INSTRUCTING
-
     hyp, pid, idx = case.hypothesis, case.person_id, ctx.index
     who = case.person_name or pid
     out: list[Component] = []
@@ -1450,7 +1487,8 @@ def route_b(case: "CaseFile", ctx: HypContext, found: list[Component], reasons: 
             continue
         if f.document_id in contra_docs and f.kind not in ("sent_message", "statement"):
             continue  # a signature on the document showing the true state is knowledge, not the booking act
-        if f.kind in ("sent_message", "statement") and not INSTRUCTING.search(" ".join(own_assertions(f))):
+        if f.kind in ("sent_message", "statement") and not any(instructions.instructs(x, booking=True)
+                                                                 for x in own_assertions(f)):
             continue  # task 44: the instruction must be the person's own words (own_assertions, task 23)
         acts.append(f)
     if acts and tie:

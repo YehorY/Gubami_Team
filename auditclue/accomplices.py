@@ -50,7 +50,6 @@ from auditclue.facts import Fact
 from auditclue.gate import (
     ACKNOWLEDGED,
     FORWARD,
-    INSTRUCTS,
     NEGATED,
     QUESTION,
     QUOTED,
@@ -58,6 +57,7 @@ from auditclue.gate import (
     SENTENCE_END,
     Component,
     HypContext,
+    instructs_or_asserts,
     own_assertions,
     parse_change,
     read_mismatch,
@@ -121,7 +121,8 @@ def _sorted(facts) -> list[Fact]:
 def own_sentences(f: Fact) -> list[str]:
     """The sentences of the person's own message or statement with the task 23 filters applied (no question, no
     negation, no acknowledgement; forwards, quoted text and replied-to tails cut off; From must be the person) that
-    instruct (`gate.INSTRUCTS`) or assert the confirmed event (`ASSERTS`)."""
+    instruct or assert a change (`gate.instructs_or_asserts`, the task 49 grammar) or assert the confirmed event
+    (`ASSERTS`)."""
     said = own_assertions(f)
     if said:
         return said
@@ -136,7 +137,7 @@ def own_sentences(f: Fact) -> list[str]:
     body = QUOTED.sub(" ", body[:cut.start()] if cut else body)
     kept = [s.strip() for s in SENTENCE_END.split(body) if s and s.strip()]
     kept = [s for s in kept if not QUESTION.search(s) and not NEGATED.search(s) and not ACKNOWLEDGED.search(s)]
-    return [s for s in kept if ASSERTS.search(s) or INSTRUCTS.search(s)]
+    return [s for s in kept if ASSERTS.search(s) or instructs_or_asserts(s)]
 
 
 # ---------------------------------------------------------------- what the module returns

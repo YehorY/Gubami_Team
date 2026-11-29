@@ -628,9 +628,13 @@ def test_a_self_approved_wire_with_a_posting_and_a_value_date_is_still_an_own_ac
 
 @pytest.mark.parametrize("window", [("2025-03-25", "2025-04-10"), ("2025-04-02", "2025-04-10")],
                          ids=["both_days", "value_day_only"])
-def test_a_delegation_on_either_day_of_a_dual_dated_wire_still_excuses_it(window):
+def test_a_delegation_on_either_day_of_a_dual_dated_wire_is_read_but_never_excuses_their_own_account(window):
+    # task 49 (controller's ruling): the delegation is read on either day, and it never explains the wire into the
+    # approver's own account
     people = staff17(delegations=[t23_delegation(*window)])
-    assert not statuses(run17(dual_dated(), people=people), GLACCT) & NOT_DECIDED
+    cases = run17(dual_dated(), people=people)
+    assert "ready" in statuses(cases, GLACCT)
+    assert any("under a delegation" in c.summary for x in cases if x.person_id == GLACCT for c in x.components)
 
 
 # ---------------------------------------------------------------- a no-cash finding on an entry a cash lead also flags

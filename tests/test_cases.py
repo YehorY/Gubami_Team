@@ -1792,12 +1792,16 @@ def test_l1_passive_holder_with_no_act_of_her_own_is_never_a_beneficiary():
     assert all("own_benefit" not in c.component_names() for c in cases if c.person_id == GLACCT)
 
 
-def test_l1_self_approval_under_a_valid_delegation_is_not_an_own_act():
+def test_l1_self_approval_under_a_valid_delegation_into_their_own_account_is_still_an_own_act():
+    # task 49 (controller's ruling): a delegation authorises approving in place of someone; it never explains why the
+    # company's money went to the approver's own account, so it neither clears nor holds the case
     delegation = {"from": f"{name17(APPR17)} ({APPR17})", "to": f"{name17(GLACCT)} ({GLACCT})",
                   "valid_from": "2025-03-25", "valid_to": "2025-04-10", "scope": "payments"}
     cases = run17(l1_facts(), people=staff17(delegations=[delegation]))
 
-    assert not statuses(cases, GLACCT) & {"ready", "strong_candidate", "held"}
+    assert statuses(cases, GLACCT) == statuses(run17(l1_facts()), GLACCT) == {"ready"}
+    assert not [c for x in cases if x.person_id == GLACCT for c in x.counter if c.kind == "delegation"]
+    assert any("under a delegation" in c.summary for x in cases if x.person_id == GLACCT for c in x.components)
 
 
 def test_l1_real_third_party_whose_own_letter_names_the_account_is_not_ready():
@@ -2042,9 +2046,10 @@ def test_assistant_recording_the_approval_under_a_delegation_with_the_payee_at_i
     facts = w_facts(entered=None, keyed_address="9 Quay Street; Harrowmere")
     for people in (staff17(), staff17(delegations=[delegation])):
         assert not statuses(run17(facts, people=people), GLACCT) & {"ready", "strong_candidate"}
-    # the payee keyed at her home, but the recorded approval is covered by the delegation: no own act
-    assert not statuses(run17(w_facts(entered=None), people=staff17(delegations=[delegation])), GLACCT) \
-        & {"ready", "strong_candidate"}
+    # task 49 (ruling): the payee keyed at her home; the delegation covers the recorded approval but never explains the
+    # money going to her home, so the case is what it is without the delegation
+    assert statuses(run17(w_facts(entered=None), people=staff17(delegations=[delegation])), GLACCT) \
+        == statuses(run17(w_facts(entered=None)), GLACCT)
 
 
 # --- task 17 fix round 1 (review 1): false L1 ties, the address normaliser, declared household business, motives
@@ -2214,14 +2219,19 @@ def t23_disclosure(filed, headers="canonical"):
 @pytest.mark.parametrize("headers", list(T23_DELEGATION_HEADERS))
 @pytest.mark.parametrize("fmt", list(T23_FORMATS))
 def test_t23_delegation_in_any_date_format_or_header_wording_clears_exactly_as_the_iso_original(fmt, headers):
+    # task 49: the vehicle is still the L1 wire; under the ruling a delegation no longer excuses money into the
+    # approver's own account, so the format is shown read by the own act's wording ("under a delegation")
     a, b, early_a, early_b, _, _ = T23_FORMATS[fmt]
     iso = T23_FORMATS["iso"]
     covering = run17(l1_facts(), people=staff17(delegations=[t23_delegation(a, b, headers)]))
     expired = run17(l1_facts(), people=staff17(delegations=[t23_delegation(early_a, early_b, headers)]))
 
+    def read(cases):
+        return any("under a delegation" in c.summary for x in cases if x.person_id == GLACCT for c in x.components)
+
     assert statuses(covering, GLACCT) == statuses(run17(l1_facts(), people=staff17(
         delegations=[t23_delegation(iso[0], iso[1])])), GLACCT)
-    assert not statuses(covering, GLACCT) & {"ready", "strong_candidate", "held"}
+    assert read(covering) and not read(expired)
     assert statuses(expired, GLACCT) == statuses(run17(l1_facts(), people=staff17(
         delegations=[t23_delegation(iso[2], iso[3])])), GLACCT)
     assert "ready" in statuses(expired, GLACCT)  # a delegation that had ended before the payment clears nothing
