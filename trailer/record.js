@@ -281,6 +281,29 @@ async function main() {
   const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, reducedMotion: "no-preference" });
   await ctx.addInitScript(([k, t]) => { try { sessionStorage.setItem(k, t); } catch (e) {} }, [`auditclue.token@${new URL(API).origin}`, TOKEN]);
   const page = await ctx.newPage();
+  if (process.env.STAGE_SMS === "1") {
+    // Task 71: as desk-demo.js --stage-sms - the server runs --twofa offline, the page sees the Final's Vonage shape
+    // (no "offline"/"bypassed" wording in frame); nothing else in the answers changes.
+    const vonagify = (v) => {
+      if (Array.isArray(v)) return v.map(vonagify);
+      if (!v || typeof v !== "object") return v;
+      const o = {};
+      for (const [k, x] of Object.entries(v)) {
+        if (k === "offline_code" || k === "notice") continue;
+        o[k] = k === "twofa_mode" && x === "offline" ? "vonage" : k === "twofa_verified" && x === false ? true : vonagify(x);
+      }
+      return o;
+    };
+    const apiOrigin = new URL(API).origin;
+    await page.route((u) => u.origin === apiOrigin, async (route) => {
+      const req = route.request(), p = new URL(req.url()).pathname;
+      if (!(req.method() === "GET" && p.endsWith("/snapshot")) && !(req.method() === "POST" && /\/accusations(\/otp)?$/.test(p)))
+        return route.continue();
+      const resp = await route.fetch();
+      if (!resp.ok()) return route.fulfill({ response: resp });
+      return route.fulfill({ response: resp, json: vonagify(await resp.json()) });
+    });
+  }
   for (const id of Object.keys(BEATS)) {
     if (only.length && !only.includes(id) && !(id === "B14" && only.includes("B13"))) continue;
     if (id === "B14" && !only.includes("B13") && only.length) continue;

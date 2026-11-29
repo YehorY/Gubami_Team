@@ -31,7 +31,7 @@ BEATS = [
     ("B09", "L09", 0.3), ("B10", "L10", 0.3), ("B11", "L11", 0.3), ("D4", "LD4", 1.7), ("D5", "L14", 0.4),
     ("B15", None, 0.0),
 ]
-CUT60 = ["B01", "B05", "D1", "D2", "D3", "B07", "D4", "D5", "B15"]
+CUT60 = ["B01", "B05", "D1", "D2", "D3", "D4", "D5", "B15"]  # B07 dropped (task 71): the staged phone beat made it 63.7 s
 NO_TRIM = {"D4"}
 # seconds in the desk takes (their .marks.json from desk-demo.js). D1-D3 come from the first take (--desk): the file
 # slides in at 8.9, ACCUSE too early at 13.2, exhibits from 15.1, the exact words at 23.0. D4-D5 (marked "code") come

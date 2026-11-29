@@ -30,7 +30,7 @@ Spoken text and subtitles live in `lines.tsv` (the build reads them there); timi
 
 The exact start times are printed by the build (`beats start at ...`) and listed in the report.
 
-**60-second cut** (`build.sh --cut 60`): B01, B05, D1, D2, D3, B07, D4, D5, B15 (1:03.7 since the staged phone beat; trim D4 or a line if it must be 60 s).
+**60-second cut** (`build.sh --cut 60`): B01, B05, D1, D2, D3, D4, D5, B15 (58.6 s; B07 "Asked twice..." dropped in task 72 to keep it under a minute after the staged phone beat).
 
 Earlier versions (in `trailer/out/`, not committed): `...-caseview.mp4` (the same story on the case view only,
 designed narrator) and `...-warren.mp4` (the Gradium catalogue voice "Warren", processed).
@@ -54,9 +54,9 @@ designed narrator) and `...-warren.mp4` (the Gradium catalogue voice "Warren", p
   really issued. That code was typed and the server really checked it. The shift report's practice note on the code
   is outside D5's frame. The Final's real mode (`--twofa vonage`) sends the code by SMS through Vonage Verify; the
   end-card footnote says the phone code is staged.
-- Open (task 71): the wide board shots at the start of B10 (1:12) and B11 (1:19), recorded before task 71, still
-  show Halworth's chip "Authorized — waiting to send · 2FA bypassed: offline" in small type for about a second.
-  Re-record B09-B11 with the same response rewrite (record.js has none yet) to remove it.
+- B09-B11 were re-recorded (task 72) with no finding authorised yet (fresh approvals: Halworth shows "Ready for
+  review", the header "0 authorised waiting"), so no second-factor chip is in frame; record.js also carries the same
+  response rewrite (`STAGE_SMS=1`) as a guard.
 - The shift report counts this browser session's shift (1 file closed, 0 units bought from the desk); the end line
   says exactly that ("One file closed. Five to go."): six findings, one authorised in the take.
 - Humour stays on Merwood's 103.57 and the narrator's own job; never on Mercombe or the other cleared people.
