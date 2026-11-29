@@ -868,6 +868,7 @@ def test_exactly_these_routes(client):
         ("POST", "/candidates/{hypothesis_id}/promote"), ("POST", "/candidates/{hypothesis_id}/promotion/revoke"),
         ("GET", "/research/schemes/{scheme}"), ("POST", "/research/lookup"), ("GET", "/engine"),
         ("GET", "/cases/{hypothesis_id}/briefing"), ("POST", "/cases/{hypothesis_id}/ask"),  # task 65, read-only
+        ("GET", "/operator"),  # task 64, read-only (files only)
     }
 
 
