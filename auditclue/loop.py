@@ -166,6 +166,7 @@ class Investigation:
         self._probing = False
         self._last_rank: list[dict] = []
         self.breaker_units = int(breaker_units)
+        self.after_export = None  # task 56: called after every successful export (the read-only views)
 
     # ------------------------------------------------------------ helpers
 
@@ -179,6 +180,8 @@ class Investigation:
 
             result = export(self, self.export_dir)
             self.notes.append(f"export: {result.events_appended} events, {result.seconds:.1f}s")
+            if self.after_export is not None:
+                self.after_export()
         except Exception as exc:  # noqa: BLE001 - the paid work is logged already; the export can be rerun
             self.notes.append(f"export failed: {type(exc).__name__}: {str(exc)[:300]}")
             print(f"export failed (run `python -m auditclue.run export {self.dataset}` again): "
@@ -640,6 +643,9 @@ class Investigation:
         """Everything computable without spending. Returns the time per stage in seconds."""
         from auditclue.leads import run_all
 
+        from auditclue.ingest import check_settings
+
+        check_settings(self.dataset)  # task 56: the overrides ingest used, or stop naming both values
         timing: dict[str, float] = {}
         with self._timed(timing, "db"):
             if self.db is None:
@@ -736,11 +742,12 @@ class Investigation:
                 problems[entry] = "no evidence"
         return documents, requested, problems
 
-    def step(self, batch: int | None = None) -> StepResult | None:
+    def step(self, batch: int | None = None, *, forced: list[Choice] | None = None) -> StepResult | None:
         """Up to `batch` choices -> request -> read -> cross-checks -> cases -> diff. None when stopped.
 
         An intent line (choices, units before) is written before anything is requested and a completion line
-        after; a step found with an intent and no completion is finished on restart without a new request."""
+        after; a step found with an intent and no completion is finished on restart without a new request.
+        `forced` (task 56, `tell request`): these choices instead of the selector's (tier MANUAL), same logging."""
         from auditclue.pbc import UnitCapExceeded
 
         if not self.prepared:
@@ -752,8 +759,12 @@ class Investigation:
         else:
             download_errors = {}
         with self._timed(timing, "select"):
-            choices = self._choose(max(1, batch or self.batch))
-            before_rank = self._last_rank if choices else []
+            if forced is not None:
+                self._probing = False
+                choices, before_rank = list(forced), []
+            else:
+                choices = self._choose(max(1, batch or self.batch))
+                before_rank = self._last_rank if choices else []
         if not choices:
             return None
         number = self._next_step_number()
@@ -930,7 +941,15 @@ class Investigation:
             row["documents_missing"] = {e: len(d) for e, d in self._missing.items()}
         self._append_line(row)
 
-    def run(self, max_steps: int | None = None, on_step=None) -> list[StepResult]:
+    def manual_step(self, entry_id: str, reason: str) -> StepResult | None:
+        """Task 56: one targeted request an operator asked for (`tell <dataset> request`), through the gateway and its
+        unit cap, logged as a step of tier MANUAL with the operator's reason."""
+        choice = Choice(entry_id=entry_id, hypothesis_id="", lead_ids=[], score=0.0,
+                        reason=f"operator request: {reason}", tier="MANUAL",
+                        justification={"manual": True, "reason": reason})
+        return self.step(forced=[choice])
+
+    def run(self, max_steps: int | None = None, on_step=None, should_stop=None) -> list[StepResult]:
         """Steps until the selector stops, the unit cap is reached, `max_steps` are done, `dry_batches`
         consecutive batches made no progress or ALL_REFUSED_BATCHES consecutive batches were refused entirely
         (each logged as a `stop` line; calling run() again continues)."""
@@ -947,6 +966,9 @@ class Investigation:
             if on_step is not None:
                 on_step(result)
             if self.stop_reason.startswith("unit cap"):
+                break
+            if should_stop is not None and should_stop():  # task 56: `tell stop-buying`, between batches
+                self.stop_reason = "stopped buying: operator (tell stop-buying)"
                 break
             if result.dry_run or not self.dry_batches:
                 continue

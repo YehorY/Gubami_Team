@@ -81,6 +81,26 @@ def load_settings(env_path: Path | None = None) -> Settings:
     )
 
 
+ENV_PREFIX = "AUDIT_CLUE_"
+ENV_NOT_EXPORTED = ("AUDIT_CLUE_TOKEN",)  # a secret: `load_settings` reads it from .env; never put into os.environ
+
+
+def load_env_file(env_path: Path | None = None) -> list[str]:
+    """Task 56: put every AUDIT_CLUE_* setting of the repo's .env into os.environ when the process environment does not
+    set it already (the process environment wins, task 40), so the loop, the sender, the reader and a standby re-ingest
+    all read the same ingest/register/LLM overrides whichever terminal they start in. The organiser token stays out
+    of os.environ (`load_settings` reads it). Returns the names set (never the values)."""
+    path = env_path if env_path is not None else REPO_ROOT / ".env"
+    if not Path(path).is_file():
+        return []
+    names = []
+    for key, value in dotenv_values(path).items():
+        if key.startswith(ENV_PREFIX) and value is not None and key not in ENV_NOT_EXPORTED and key not in os.environ:
+            os.environ[key] = value
+            names.append(key)
+    return names
+
+
 def case_dir(dataset: str) -> Path:
     """Return data/<dataset>/ (root overridable via AUDIT_CLUE_DATA_DIR), creating its subfolders."""
     if dataset not in DATASETS:

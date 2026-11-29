@@ -122,6 +122,13 @@ def cmd_export(args: argparse.Namespace) -> None:
     except adapter.ExportError as exc:
         print(f"export refused: {exc}", file=sys.stderr)
         sys.exit(2)
+    except Exception as exc:  # noqa: BLE001 - chDB raises a plain RuntimeError
+        from auditclue import serve
+
+        if serve.db_held(exc):
+            print(serve.held_message(args.dataset) + f" (`tell {args.dataset} export`)", file=sys.stderr)
+            sys.exit(3)
+        raise
     counts = " ".join(f"{k}={v}" for k, v in result.counts.items())
     print(f"exported to {result.out_dir} in {result.seconds:.2f}s (snapshot "
           f"{'written' if result.snapshot_written else 'unchanged'}, {result.events_appended} new events) {counts}")
@@ -237,16 +244,59 @@ def cmd_step(args: argparse.Namespace) -> None:
         inv.close()
 
 
+def _serve_flags(args: argparse.Namespace, ask=None) -> None:
+    """Task 56: the flag rules of `run --serve` (the same as `accuse --send` for sending); exits 2 on a violation.
+    On final, letting the loop send needs the dataset name typed once at start (the human decision that this
+    process may send whatever the UI authorises with its second factor)."""
+    serve = getattr(args, "serve", False)
+    for flag, name in ((args.no_buy, "--no-buy"), (args.send_approved, "--send-approved"),
+                       (args.approvals is not None, "--approvals")):
+        if flag and not serve:
+            _refuse(f"{name} needs --serve")
+    if args.send_approved and args.approvals is None:
+        _refuse("--send-approved needs --approvals (the API server's approvals.jsonl)")
+    if args.accept_offline_approval and not args.send_approved:
+        _refuse("--accept-offline-approval goes with --send-approved")
+    if args.send_approved and args.dataset == "final":
+        if not (args.allow_final and args.confirm):
+            _refuse("sending on final needs --allow-final and --confirm")
+        print(f"# FINAL: this loop will send, once each, every finding the UI authorises (review, SMS code, "
+              f"Authorize) whose rebuilt text equals the authorised one" +
+              (" (offline approvals accepted)" if args.accept_offline_approval else ""))
+        typed = (ask or input)("type the dataset name (final) to let this loop send: ").strip()
+        if typed != "final":
+            _refuse("not confirmed; nothing started")
+
+
 def cmd_run(args: argparse.Namespace) -> None:
     from auditclue.pbc import PbcError
 
+    serving = getattr(args, "serve", False)
+    _serve_flags(args)
     inv = _investigation(args, spend=True)
     print(f"verify server usage before raising the cap: the cap ({args.unit_cap}) is checked against the local log "
           f"only (GET /api/{args.dataset}/usage shows what the server counted)")
     _unpause(inv, args)
+    server = None
+    if serving:
+        from auditclue import serve
+
+        server = serve.Serve(inv, approvals_path=args.approvals, run_id=args.run_id,
+                             send_approved=args.send_approved, allow_final=args.allow_final, confirm=args.confirm,
+                             accept_offline_approval=args.accept_offline_approval, buying=not args.no_buy,
+                             max_steps=args.max_steps, poll=args.poll)
+    if getattr(inv, "export_dir", None) is not None:
+        from auditclue import serve as views
+
+        inv.after_export = lambda: views.write_views(
+            inv, built=server.payloads() if server is not None else None,
+            state={"buying": server.state_line()} if server is not None else None)
     try:
         _print_timing(inv.prepare())
-        inv.run(max_steps=args.max_steps, on_step=_print_step)
+        if server is not None:
+            server.serve(on_step=_print_step)
+        else:
+            inv.run(max_steps=args.max_steps, on_step=_print_step)
         _print_state(inv)
     except PbcError as exc:
         _fail(exc)
@@ -256,6 +306,45 @@ def cmd_run(args: argparse.Namespace) -> None:
         sys.exit(130)
     finally:
         inv.close()
+
+
+def _prepare_free(inv, dataset: str) -> None:
+    """prepare() for a free command; a database held by the running loop is a clear message, not a traceback."""
+    from auditclue import serve
+
+    try:
+        inv.prepare()
+    except Exception as exc:  # noqa: BLE001 - chDB raises a plain RuntimeError
+        if serve.db_held(exc):
+            print(serve.held_message(dataset), file=sys.stderr)
+            sys.exit(3)
+        raise
+
+
+def cmd_tell(args: argparse.Namespace) -> None:
+    """Task 56: one line into the running loop's inbox (never opens the database)."""
+    from auditclue import serve
+
+    fields = {"request": lambda: {"entry_id": args.entry_id, "reason": args.reason, "unit_cap": args.unit_cap},
+              "resume-buying": lambda: {"unit_cap": args.unit_cap, "sweep_budget": args.sweep_budget},
+              "unpause": lambda: {"key": args.key}}.get(args.tell_command, dict)()
+    try:
+        row = serve.tell(args.dataset, args.tell_command, **fields)
+    except ValueError as exc:
+        _refuse(str(exc))
+    print(f"queued {row['command']} ({row['id']}) in {serve.inbox_path(args.dataset)}; the running loop (run --serve) "
+          "acts on it after its current batch or within its poll interval and prints `# inbox ...`")
+
+
+def cmd_accept_setting(args: argparse.Namespace) -> None:
+    from auditclue import ingest as ingest_module
+
+    try:
+        old, new = ingest_module.accept_setting(args.dataset, args.name)
+    except (ingest_module.SettingsChanged, OSError, ValueError) as exc:
+        _refuse(str(exc))
+    print(f"{args.name} recorded for {args.dataset}: was {'set' if old else 'unset'}, now {'set' if new else 'unset'}; "
+          "restart the loop (or every pipeline process) so all read it")
 
 
 def _justification_lines(choice) -> list[str]:
@@ -310,7 +399,7 @@ def cmd_plan(args: argparse.Namespace) -> None:
 
     inv = _investigation(args)
     try:
-        inv.prepare()
+        _prepare_free(inv, args.dataset)
         signals = inv.signals()
         if getattr(args, "people", False):
             _print_people(inv)
@@ -380,7 +469,7 @@ def _case_lines(case) -> list[str]:
 def cmd_cases(args: argparse.Namespace) -> None:
     inv = _investigation(args)
     try:
-        inv.prepare()
+        _prepare_free(inv, args.dataset)
         cases = [c for c in inv.cases if not args.status or c.status == args.status]
         for case in sorted(cases, key=lambda c: (c.status != "ready", c.person_id, c.hypothesis_id)):
             print("\n".join(_case_lines(case)))
@@ -599,7 +688,7 @@ def cmd_accuse(args: argparse.Namespace) -> None:
             return
     inv = _investigation(args)
     try:
-        inv.prepare()
+        _prepare_free(inv, args.dataset)
         if args.replace:
             built = ready_payloads(inv, person=args.replace, promotions=promotions)
             if not built:
@@ -683,7 +772,7 @@ def cmd_cases_promote(args: argparse.Namespace) -> None:
     by, reason = _auditor_name(args.by), args.reason.strip()
     inv = _investigation(args)
     try:
-        inv.prepare()
+        _prepare_free(inv, args.dataset)
         case = next((c for c in inv.cases if c.hypothesis_id == args.hypothesis and c.person_id == args.person), None)
         if case is None:
             _refuse(f"{args.person} has no case on {args.hypothesis}")
@@ -835,6 +924,23 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--no-export", action="store_true", help="do not write the run directory")
         if name == "run":
             sub.add_argument("--max-steps", type=int, default=None)
+            sub.add_argument("--serve", action="store_true",
+                             help="task 56: keep the prepared investigation after the loop stops buying and serve "
+                                  "until Ctrl-C: UI withdrawals (final), --send-approved sends, promotions and the "
+                                  "`tell` inbox, between batches and every --poll seconds")
+            sub.add_argument("--no-buy", action="store_true", help="with --serve: start without buying "
+                                                                    "(`tell <dataset> resume-buying` starts it)")
+            sub.add_argument("--send-approved", action="store_true",
+                             help="with --serve: send, once each, every finding the UI authorised whose rebuilt "
+                                  "text equals the authorised one (final: also --allow-final --confirm and the "
+                                  "dataset name typed at start)")
+            sub.add_argument("--approvals", type=Path, help="with --serve: the API server's approvals.jsonl")
+            sub.add_argument("--run-id", help="the snapshot run_id whose approvals count (default: snapshot.json "
+                                              "next to the approvals file)")
+            sub.add_argument("--confirm", action="store_true", help="confirm sending and withdrawing on final")
+            sub.add_argument("--accept-offline-approval", action="store_true",
+                             help="final: accept server approvals recorded without a real second factor")
+            sub.add_argument("--poll", type=float, default=5.0, help="seconds between polls while serving idle")
             sub.add_argument("--dry-batches", type=int, default=3,
                              help="stop after this many consecutive batches with no case status change, no new "
                                   "mismatch and no new established person fact (0 = never; run again to continue)")
@@ -915,6 +1021,30 @@ def cmd_clickhouse(args: argparse.Namespace) -> None:  # task 33: the embedded C
     print("\n".join(report(args.dataset)))
 
 
+def _tell_parser(commands) -> None:
+    sub = commands.add_parser("tell", help="task 56: queue a command for the running loop (run --serve); never "
+                                           "opens the database")
+    sub.add_argument("dataset", choices=DATASETS)
+    which = sub.add_subparsers(dest="tell_command", required=True)
+    request = which.add_parser("request", help="one targeted request through the PBC gateway (tier MANUAL)")
+    request.add_argument("entry_id")
+    request.add_argument("--reason", default="operator request", help="why (logged with the request)")
+    request.add_argument("--unit-cap", type=int, default=None, help="raise the unit cap for this one request")
+    which.add_parser("stop-buying", help="stop buying after the current batch; keep serving")
+    resume = which.add_parser("resume-buying", help="buy again (optionally with a new cap or sweep budget)")
+    resume.add_argument("--unit-cap", type=int, default=None)
+    resume.add_argument("--sweep-budget", type=int, default=None)
+    which.add_parser("export", help="export the run directory and the views now")
+    unpause = which.add_parser("unpause", help="resume a finder or tier the circuit breaker paused")
+    unpause.add_argument("key", metavar="FINDER")
+    sub.set_defaults(func=cmd_tell)
+    accept = commands.add_parser("accept-setting", help="task 56: record this shell's AUDIT_CLUE_REGISTER_COLUMNS "
+                                                        "as the dataset's value (no database)")
+    accept.add_argument("dataset", choices=DATASETS)
+    accept.add_argument("name", metavar="SETTING")
+    accept.set_defaults(func=cmd_accept_setting)
+
+
 def _clickhouse_parser(commands) -> None:
     sub = commands.add_parser("clickhouse", help="chDB version, tables, and the query journal's totals (free)")
     sub.add_argument("dataset", choices=DATASETS)
@@ -960,11 +1090,20 @@ def main(argv: list[str] | None = None) -> None:
     _investigation_parsers(commands)
     _clickhouse_parser(commands)
     _opening_parser(commands)
+    _tell_parser(commands)
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv[:2] in (["cases", "promote"], ["cases", "revoke-promotion"]):  # `cases promote <dataset> ...`
         argv = [f"cases-{argv[1]}", *argv[2:]]
     args = parser.parse_args(argv)
-    args.func(args)
+    from auditclue.config import load_env_file
+    from auditclue.ingest import SettingsChanged
+
+    load_env_file()  # task 56: every process reads the same AUDIT_CLUE_* overrides (the shell still wins)
+    try:
+        args.func(args)
+    except SettingsChanged as exc:
+        print(f"stopped: {exc}", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

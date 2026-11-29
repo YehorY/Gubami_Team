@@ -729,6 +729,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--retry-unreadable", action="store_true",
                         help="read again the documents marked unreadable after too many failed batches")
     args = parser.parse_args(argv)
+    from auditclue.config import load_env_file
+
+    load_env_file()  # task 56: the AUDIT_CLUE_* overrides of .env (e.g. AUDIT_CLUE_LLM_*), unless the shell sets them
     root = case_dir(args.dataset)
     people = StaffDirectory.load(root / "records" / "company" / "staff-directory.csv")
     llm = None

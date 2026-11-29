@@ -102,6 +102,11 @@ OVERRIDE_SIGNS = "AUDIT_CLUE_AMOUNT_SIGNS"  # task 52: as_written | credits_nega
 SIGN_CONVENTIONS = ("as_written", "credits_negative", "signed")
 SIGN_BALANCE_SHARE = 0.95  # of the entries that tell the readings apart, the share that must balance
 SUMMARY_FILE = "ingest_summary.json"
+# task 56: the operator overrides every process must read alike (a different value in the sender's terminal gives a
+# different payload and fingerprint, so every send is skipped): written at ingest, checked at prepare
+OVERRIDE_REGISTER_COLUMNS = "AUDIT_CLUE_REGISTER_COLUMNS"
+CHECKED_SETTINGS = (OVERRIDE_COLUMNS, OVERRIDE_DATE_ORDER, OVERRIDE_DECIMAL, OVERRIDE_SIGNS, OVERRIDE_REGISTER_COLUMNS)
+SETTINGS_KEY = "settings"
 DELIMITERS = (",", ";", "\t", "|")
 LEDGER_FILES = ("ledger.csv.gz", "ledger.csv")
 LEDGER_HEADER_MAX_CHARS = 65_536  # task 31: a header line without a newline must not be read whole
@@ -751,6 +756,7 @@ def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
             for table in ["ledger_lines", "entries", *records]
         }
         report["counts"] = counts
+        report[SETTINGS_KEY] = effective_settings()
         chlog.write_stats(db, case / "state")  # for GET /engine, which never opens the database
         (case / "state" / SUMMARY_FILE).write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
         _print_summary(report)
@@ -759,3 +765,63 @@ def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
         return counts
     finally:
         db.close()
+
+
+# ---------------------------------------------------------------- task 56: one set of overrides for every process
+
+
+class SettingsChanged(ValueError):
+    """An operator override differs from the value the database was ingested with (or recorded with)."""
+
+
+def effective_settings() -> dict[str, str | None]:
+    """The five operator overrides as this process sees them (None: not set)."""
+    return {name: (os.environ.get(name) if (os.environ.get(name) or "").strip() else None) for name in CHECKED_SETTINGS}
+
+
+def _same_setting(a: str | None, b: str | None) -> bool:
+    a, b = (a or "").strip(), (b or "").strip()
+    if a == b:
+        return True
+    try:
+        return json.loads(a) == json.loads(b)
+    except ValueError:
+        return a.lower() == b.lower()
+
+
+def check_settings(dataset: str) -> None:
+    """Stop (SettingsChanged) when an override differs from the one state/ingest_summary.json recorded at ingest. A
+    summary written before task 56 has no record: nothing to compare."""
+    path = case_dir(dataset) / "state" / SUMMARY_FILE
+    try:
+        recorded = json.loads(path.read_text(encoding="utf-8")).get(SETTINGS_KEY)
+    except (OSError, ValueError, AttributeError):
+        return
+    if not isinstance(recorded, dict):
+        return
+    now = effective_settings()
+    for name in CHECKED_SETTINGS:
+        if name in recorded and not _same_setting(recorded.get(name), now[name]):
+            fix = (f"if the register headers changed on purpose, record it: uv run python -m auditclue.run "
+                   f"accept-setting {dataset} {name}" if name == OVERRIDE_REGISTER_COLUMNS else
+                   f"set it back in .env / this shell, or ingest {dataset} again with the new value")
+            raise SettingsChanged(f"{name} is {now[name]!r} in this process but {recorded.get(name)!r} at ingest "
+                                  f"({path.name}): every process must read the same value (payload fingerprints "
+                                  f"differ otherwise); {fix}")
+
+
+def accept_setting(dataset: str, name: str) -> tuple[str | None, str | None]:
+    """Record this process's value of AUDIT_CLUE_REGISTER_COLUMNS in the ingest summary (a register read after ingest
+    may be named later; the four ledger overrides shape the database and need a new ingest). (old, new)."""
+    if name != OVERRIDE_REGISTER_COLUMNS:
+        raise SettingsChanged(f"only {OVERRIDE_REGISTER_COLUMNS} can be accepted; {name} shapes the database: ingest "
+                              "again")
+    path = case_dir(dataset) / "state" / SUMMARY_FILE
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    recorded = summary.get(SETTINGS_KEY) if isinstance(summary.get(SETTINGS_KEY), dict) else effective_settings()
+    old, new = recorded.get(name), effective_settings()[name]
+    summary[SETTINGS_KEY] = {**recorded, name: new}
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)
+    return old, new

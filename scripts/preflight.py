@@ -690,6 +690,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--offline", action="store_true", help="skip every network check")
     parser.add_argument("--standby", action="store_true", help="laptop #2: the organiser token must be absent")
     args = parser.parse_args(argv)
+    from auditclue.config import load_env_file
+
+    load_env_file(REPO / ".env")  # task 56: the AUDIT_CLUE_* overrides of .env, unless the shell sets them
 
     data_root = Path(os.environ.get("AUDIT_CLUE_DATA_DIR") or REPO / "data")
     values, env_file = _env_values()

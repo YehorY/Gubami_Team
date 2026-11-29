@@ -1577,6 +1577,9 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8000)
     args = parser.parse_args(argv)
+    from auditclue.config import load_env_file
+
+    load_env_file()  # task 56: the AUDIT_CLUE_* overrides of .env, unless the shell sets them
     if args.host not in LOOPBACK_BINDS:  # task 31: loopback unless the operator names the public host
         if args.no_auth:
             parser.error("--no-auth serves only on loopback (--host 127.0.0.1, ::1 or localhost)")
