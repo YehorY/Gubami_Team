@@ -495,6 +495,73 @@ export function createMockSnapshot(): Snapshot {
         sent_payload_current: true,
       },
     ],
+    // Task 64: what the operating agent did and what it asks of the humans.
+    alerts: [
+      {
+        alert_id: "A-1a2b3c4d5e",
+        level: "urgent",
+        who: "human",
+        message: "the send to Lee R. Mockford has an unknown outcome: timeout",
+        resolve: "the loop asks GET /accuse every 30 s; check by hand before marking it not sent",
+        raised_at: "2026-11-29T10:40:00Z",
+        case: { hypothesis_id: "H-017", person_id: LEE, person: "Lee R. Mockford", amount: 4200, entries: 2, scale: "Documented 4,200.00 over 2 entries (Mar 2025)" },
+      },
+      {
+        alert_id: "A-2b3c4d5e6f",
+        level: "action",
+        who: "human",
+        message: "Dana K. Mockett is ready: review it",
+        resolve: "board: open the finding, read it, Approve... then authorise with the SMS code",
+        raised_at: "2026-11-29T10:31:00Z",
+        case: { finding_id: "F-004", hypothesis_id: "H-021", person_id: DANA, person: "Dana K. Mockett", amount: 48250.5, entries: 3, scale: "Documented 48,250.50 over 3 entries (Feb–Apr 2025); the documents show 48,250.50 gained by the person." },
+      },
+      {
+        alert_id: "A-3c4d5e6f70",
+        level: "action",
+        who: "human",
+        message: "Morgan A. Testwell is a strong candidate: decide on promotion (missing: knowledge)",
+        resolve: "board: Candidates, read it; two people agree before Promote to a finding (rule 6)",
+        raised_at: "2026-11-29T10:35:00Z",
+        case: { hypothesis_id: "H-008", person_id: MORGAN, person: "Morgan A. Testwell", amount: 9600, entries: 4, scale: "Documented 9,600.00 over 4 entries (Jan–Apr 2025)" },
+      },
+      {
+        alert_id: "A-4d5e6f7081",
+        level: "action",
+        who: "agent",
+        message: "paused: T2:duplicate_payment after 5 dry units",
+        resolve: "only with a reason: tell final unpause T2:duplicate_payment",
+        raised_at: "2026-11-29T10:20:00Z",
+      },
+    ],
+    notes: [
+      { note_id: "n-1", at: "2026-11-29T09:21:00Z", by: "agent", text: "Aaron said at 09:20: cap 120, sweep 0, batch 10. Starting the loop." },
+      { note_id: "n-2", at: "2026-11-29T10:05:00Z", by: "agent", text: "Batch 4 bought 10 entries (T2 7, T3 3); two cases moved to ready. Next: T3 follow-ups." },
+      { note_id: "n-3", at: "2026-11-29T10:41:00Z", by: "agent", text: "Lee's send timed out; the loop re-checks GET /accuse every 30 s. Nothing to do yet." },
+    ],
+    plan: [
+      { entry_id: "GJ-2025-0021877", tier: "T3", score: 0.71, why: "a bank statement would settle whether Dana's account received the payment" },
+      { entry_id: "GJ-2025-0003318", tier: "T2", score: 0.64, why: "Morgan's payroll entry: the strongest unrequested payroll signal" },
+      { entry_id: "GJ-2025-0040112", tier: "T_COVER", score: 0.2, why: "a blind look at the year-end Accounts Payable stratum" },
+    ],
+    opening: {
+      interpretation: "leaning to cash diversion (60% of its available signals); the rules above say how that moves the units",
+      worlds: [
+        { world: "cash", name: "cash diversion", fired: 3, available: 5, of: 6, signals: [
+          { signal_id: "s4.unexplained_payees", fired: true, text: "payees in no supplier or employee list", why: "" },
+          { signal_id: "s5.duplicates", fired: true, text: "same-amount invoices of one supplier bunch at short gaps", why: "" },
+          { signal_id: "s5.near_limit", fired: false, text: "entries pile up just below approval limits", why: "3 of 12 needed" },
+        ] },
+        { world: "books", name: "books cooked without cash", fired: 1, available: 4, of: 5, signals: [
+          { signal_id: "s3.yearend_credited", fired: false, text: "year-end sales credited after year-end", why: "2% of 5% needed" },
+          { signal_id: "s8.tight_target", fired: true, text: "a documented target or covenant missed or met narrowly", why: "" },
+        ] },
+        { world: "group", name: "people acting together", fired: 0, available: 2, of: 3, signals: [
+          { signal_id: "s6.pair_routing", fired: false, text: "one approver for one preparer beyond their own work", why: "not reached" },
+          { signal_id: "s6.shared_bank", fired: null, text: "two employees share a bank account", why: "not available: no bank register" },
+        ] },
+      ],
+      split: { T1: 20, T2: 25, T3: 10, T4: 5 },
+    },
   };
 }
 

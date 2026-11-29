@@ -355,6 +355,67 @@ export interface Snapshot {
   accusations: Accusation[];
   /** Task 19a: strong candidates (absent in golden data and in every older snapshot). */
   candidates?: Candidate[] | null;
+  /** Task 64 (optional): open alerts, humans first, then urgent > action > info, larger amounts first. */
+  alerts?: Alert[] | null;
+  /** Task 64 (optional): the operating agent's notes (`tell note`), oldest first. Speech, never an approval. */
+  notes?: OperatorNote[] | null;
+  /** Task 64 (optional): the next planned batch, as of the previous export. */
+  plan?: PlanItem[] | null;
+  /** Task 64 (optional): the opening report's verdict. */
+  opening?: OpeningSummary | null;
+}
+
+/** Task 64: the case an alert is about. */
+export interface AlertCase {
+  finding_id?: string;
+  hypothesis_id?: string;
+  person_id?: string;
+  person?: string;
+  employee_no?: string;
+  amount?: number;
+  entries?: number;
+  scale?: string;
+  title?: string;
+  scheme?: string;
+}
+
+/** Task 64: an alert: who must act (the agent or a human), what, and how it is resolved. */
+export interface Alert {
+  alert_id: string;
+  level: "urgent" | "action" | "info";
+  who: "agent" | "human";
+  message: string;
+  resolve: string;
+  raised_at: string;
+  case?: AlertCase | null;
+  acked_at?: string | null;
+}
+
+export interface OperatorNote {
+  note_id: string;
+  at: string;
+  by: "agent" | "operator";
+  text: string;
+}
+
+export interface PlanItem {
+  entry_id: string;
+  tier: string;
+  score: number;
+  why: string;
+}
+
+export interface OpeningSummary {
+  interpretation: string;
+  worlds: {
+    world: string;
+    name: string;
+    fired: number;
+    available: number;
+    of: number;
+    signals: { signal_id: string; fired: boolean | null; text: string; why: string }[];
+  }[];
+  split: Record<string, number>;
 }
 
 /** One paid ask for the documents behind one to three entries. */

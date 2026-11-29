@@ -14,6 +14,9 @@ import { Header, type View } from "./Header";
 import { MainViews } from "./MainViews";
 import { Panel, type PanelActions } from "./Panel";
 import { RunFeed } from "./RunFeed";
+import { OperatorBar } from "./Operator";
+import { fetchOperator } from "@/data/operator";
+import type { OperatorStatus } from "@/domain/operator";
 import type { ViewerTarget } from "./ui";
 
 const POLL_MS = 5000;
@@ -52,6 +55,7 @@ export function App({ backendSearch, initialCase }: { backendSearch: string; ini
   const [stepIndex, setStepIndex] = useState<number | null>(null);
   const [source, setSource] = useState<ViewerTarget | null>(null);
   const [trayOpen, setTrayOpen] = useState(false);
+  const [operator, setOperator] = useState<OperatorStatus | null>(null);
   const [view, setView] = useState<View>(() => {
     const v = urlParam("view");
     return v === "scatter" || v === "graph" ? v : "cases";
@@ -66,6 +70,7 @@ export function App({ backendSearch, initialCase }: { backendSearch: string; ini
       try {
         const loaded = await backend.load();
         setData(loaded);
+        setOperator(await fetchOperator(backend, loaded.snapshot)); // task 64: what the agent is doing
         setError(null);
         // Pin the first case that carries a finding (the strongest ready one), once.
         setSelectedId(
@@ -176,6 +181,14 @@ export function App({ backendSearch, initialCase }: { backendSearch: string; ini
         view={view}
         onView={setView}
         onOpenTray={() => setTrayOpen(true)}
+      />
+      <OperatorBar
+        snapshot={snapshot}
+        status={operator}
+        onSelect={(id) => {
+          setSelectedId(id);
+          setView("cases");
+        }}
       />
       {error && (
         <div className="flex-none bg-red px-6 py-1 text-sm font-semibold text-on-red">
