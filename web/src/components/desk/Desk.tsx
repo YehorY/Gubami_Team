@@ -213,6 +213,13 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
     return () => window.clearTimeout(t);
   }, [fileId, fileText, lampOpen, stamped, setShift]);
 
+  // An exception slip is read in a few seconds, then it goes (it is counted in the shift report).
+  useEffect(() => {
+    if (!slip) return;
+    const t = window.setTimeout(() => setSlip(null), 4500);
+    return () => window.clearTimeout(t);
+  }, [slip]);
+
   // The stack ran out after at least one stamp: the shift report comes up by itself, once.
   useEffect(() => {
     if (!stack.length && !stamped && shift.closed.length && !autoReported.current) {
@@ -271,6 +278,7 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
   const onAuthorised = () => {
     if (!current) return;
     setStamping(false);
+    setSlip(null);
     setStamped(current);
     if (sound) stampSound();
     window.setTimeout(() => {
