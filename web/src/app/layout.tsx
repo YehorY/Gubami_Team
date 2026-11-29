@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import "./noir.css";
+import { SKIN_BOOT } from "./skin";
 
 // Both are variable fonts: one file each covers every weight, and Inter's
 // optical-size axis sharpens small text and tightens large titles on its own.
@@ -24,8 +26,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}>
-      <body className="min-h-full font-sans">{children}</body>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`} suppressHydrationWarning>
+      <body className="min-h-full font-sans">
+        <script dangerouslySetInnerHTML={{ __html: SKIN_BOOT }} />
+        {children}
+      </body>
     </html>
   );
 }

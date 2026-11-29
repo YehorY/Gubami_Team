@@ -24,6 +24,7 @@ export function StateChip({ state, large }: { state: string; large?: boolean }) 
   const s = stateStyle(state);
   return (
     <span
+      data-noir={`state-${state}`}
       className={`inline-flex items-center whitespace-nowrap rounded-sm font-semibold ${
         large ? "gap-1.5 px-2.5 py-0.5 text-sm" : "gap-1 px-2 py-px text-xs"
       }`}

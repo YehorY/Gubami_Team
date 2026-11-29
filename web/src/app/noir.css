@@ -1,0 +1,346 @@
+/*
+ * Task 66: the "noir" skin. Switchable (`?theme=noir`, kept for the browser tab; the header button toggles it),
+ * so every rule here sits under [data-skin="noir"] and the default look is untouched.
+ *
+ * Idea: a dark desk around light paper. The chrome (header, agent strip, run bar, case list, run feed) is the
+ * desk; the case file, the document viewer, the dialogs and the briefing are paper with dark ink. Only tokens,
+ * type and a few pseudo-elements change: no layout, no logic. Flavour words are added next to a plain label,
+ * never instead of it, and never in accusation text, the code/authorise dialog's instructions, cleared-person
+ * statements, figures or request reasons.
+ *
+ * Contrast (WCAG, computed): desk ink #ece6d8 on #1b1f24 14.0:1, ink2 #c9c1b0 on #1b1f24 9.9:1,
+ * ink3 #a39b8b on #1b1f24 6.4:1; paper ink #17130d on #fffdf8 18.4:1, ink2 #3b342a on #fffdf8 11.6:1,
+ * ink3 #5a5246 on #fffdf8 7.6:1, ink3 on manila #f1ead9 6.6:1; amber #f0b54a on #1b1f24 9.4:1.
+ */
+
+html[data-skin="noir"] {
+  /* The desk. */
+  --bg: #121417;
+  --surface: #1b1f24;
+  --surface2: #23282f;
+  --paper: #20252b;
+  --paper2: #2a3038;
+  --ink: #ece6d8;
+  --ink2: #c9c1b0;
+  --ink3: #a39b8b;
+  --line: #343a42;
+  --line2: #4f5761;
+  --accent: #f0b54a;
+  --on-accent: #1a1406;
+  --sel: #2e2a20;
+  --red: #e0574f;
+  --on-red: #160605;
+  --red-bg: #3a1714;
+  --amber: #f0b54a;
+  --amber-bg: #3a2d12;
+  --amber-line: #c8952a;
+  --amber-fill: #f2bd2c;
+  --on-amber: #2b2000;
+  --orange: #ff9a52;
+  --on-orange: #1d0c00;
+  --orange-bg: #3a2414;
+  --green: #7fcf9e;
+  --green-bg: #15301f;
+  --mark: #ffd96a;
+  --scrim: rgb(6 7 9 / 0.72);
+  --stamp-red: #b3261e;
+  --stamp-clear: #3f6b5a;
+  --stamp-ready: #8a5a00;
+
+  /* Typewriter-like mono and serif heads, system fonts only. */
+  --font-jetbrains-mono: "Courier New", "Liberation Mono", "Nimbus Mono PS", ui-monospace, monospace;
+  --serif: Georgia, "Liberation Serif", "Times New Roman", serif;
+
+  /* Projector rule: nothing under 13 px. */
+  --text-2xs: 0.8125rem;
+  --text-xs: 0.8125rem;
+  color-scheme: dark;
+}
+
+/* Paper: the case file, the document viewer, dialogs and drawers. */
+html[data-skin="noir"] section[aria-label="Case"],
+html[data-skin="noir"] [role="dialog"] > div,
+html[data-skin="noir"] [data-testid="agent-drawer"] {
+  --bg: #f1ead9; /* manila folder */
+  --surface: #fffdf8; /* white sheet */
+  --surface2: #f7f2e7;
+  --paper: #fffdf8;
+  --paper2: #efe8d9;
+  --ink: #17130d;
+  --ink2: #3b342a;
+  --ink3: #5a5246;
+  --line: #ddd3bf;
+  --line2: #b5a98f;
+  --accent: #7a3412;
+  --on-accent: #ffffff;
+  --sel: #f6e7c4;
+  --red: #a3241b;
+  --on-red: #ffffff;
+  --red-bg: #f7e1dc;
+  --amber: #6b4200;
+  --amber-bg: #fbefd2;
+  --green: #1f5e3f;
+  --green-bg: #e2efe5;
+  --orange: #8f3a06;
+  --on-orange: #ffffff;
+  --orange-bg: #fbe6d3;
+  --mark: #ffd96a;
+  color-scheme: light;
+  color: var(--ink);
+}
+
+/* The desk under the lamp: a warm pool top-left, falling off to the corners; faint blind bands. Background only. */
+html[data-skin="noir"] body,
+html[data-skin="noir"] div.h-screen.bg-bg {
+  background:
+    radial-gradient(ellipse 70% 60% at 22% 0%, rgb(255 196 110 / 0.10), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgb(0 0 0 / 0.55)),
+    repeating-linear-gradient(-14deg, rgb(255 255 255 / 0.025) 0 22px, transparent 22px 58px),
+    #101215;
+}
+html[data-skin="noir"] nav[aria-label="Cases"] {
+  background:
+    repeating-linear-gradient(-14deg, rgb(255 255 255 / 0.02) 0 22px, transparent 22px 58px),
+    var(--surface);
+}
+
+/* Serif caps for headings. */
+html[data-skin="noir"] .text-2xl,
+html[data-skin="noir"] .text-3xl,
+html[data-skin="noir"] .text-xl,
+html[data-skin="noir"] .text-lg.font-semibold,
+html[data-skin="noir"] .text-md.font-semibold,
+html[data-skin="noir"] header .text-lg {
+  font-family: var(--serif);
+  letter-spacing: 0.01em;
+}
+html[data-skin="noir"] section[aria-label="Case"] > header .text-2xl,
+html[data-skin="noir"] header .text-lg.font-semibold {
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+html[data-skin="noir"] .font-mono {
+  font-weight: 600; /* Courier is thin; a heavier weight keeps ids legible on a projector. */
+}
+
+/* Paper sheets: the evidence lists and cards on the manila file read as white sheets with a soft shadow. */
+html[data-skin="noir"] section[aria-label="Case"] ol.bg-surface,
+html[data-skin="noir"] section[aria-label="Case"] .rounded.border.bg-surface,
+html[data-skin="noir"] section[aria-label="Briefing"] {
+  box-shadow: 0 1px 0 rgb(60 45 20 / 0.08), 0 6px 18px rgb(60 45 20 / 0.14);
+}
+html[data-skin="noir"] section[aria-label="Case"] > header {
+  border-bottom: 2px solid #c9bb9b;
+}
+
+/* Agent strip and run bar: a typed dispatch strip. */
+html[data-skin="noir"] [data-testid="operator-strip"] {
+  font-family: var(--font-jetbrains-mono);
+  letter-spacing: -0.01em;
+}
+html[data-skin="noir"] [data-testid="operator-strip"][data-stale="false"] {
+  background: #0c0e10;
+  border-bottom: 1px dashed var(--line2);
+}
+html[data-skin="noir"] [data-testid="run-bar"]::before {
+  content: "DISPATCH ·";
+  font-family: var(--font-jetbrains-mono);
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+html[data-skin="noir"] [data-testid="run-bar"] .bg-accent {
+  background: repeating-linear-gradient(90deg, var(--accent) 0 6px, transparent 6px 8px);
+}
+html[data-skin="noir"] [data-testid="to-find"]::before {
+  content: "AT LARGE · ";
+  font-family: var(--font-jetbrains-mono);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+/* Needs you now: case folders with tabs. */
+html[data-skin="noir"] [data-testid="needs-you"] > div:first-child {
+  font-family: var(--serif);
+  letter-spacing: 0.03em;
+}
+html[data-skin="noir"] [data-testid="needs-you"] > div:first-child::before {
+  content: "ON YOUR BLOTTER · ";
+  color: var(--accent);
+  font-family: var(--font-jetbrains-mono);
+  font-weight: 700;
+}
+html[data-skin="noir"] [data-testid="need-row"] {
+  position: relative;
+  margin: 3px 0 3px 10px;
+  padding: 2px 10px;
+  background: linear-gradient(#d9c39a, #cdb488);
+  color: #1d160b;
+  border-radius: 0 3px 3px 3px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.45);
+  --ink2: #3a2f1c;
+}
+html[data-skin="noir"] [data-testid="need-row"]::before {
+  /* the folder's tab */
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 64px;
+  height: 6px;
+  border-radius: 3px 3px 0 0;
+  background: #d9c39a;
+}
+html[data-skin="noir"] [data-testid="need-row"]:hover {
+  background: linear-gradient(#e6d3ad, #d8c197);
+}
+
+/* Case list cards on the desk. */
+html[data-skin="noir"] nav[aria-label="Cases"] button[aria-current="true"],
+html[data-skin="noir"] nav[aria-label="Cases"] .bg-sel {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* The three elements in the briefing: numbered exhibit tabs EX-1, EX-2, EX-3. */
+html[data-skin="noir"] ul[aria-label="The three elements"] {
+  counter-reset: exhibit;
+  gap: 0.6rem;
+}
+html[data-skin="noir"] ul[aria-label="The three elements"]::before {
+  content: "THE PAPER TRAIL · the three elements";
+  font-family: var(--font-jetbrains-mono);
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+html[data-skin="noir"] ul[aria-label="The three elements"] > li {
+  counter-increment: exhibit;
+  position: relative;
+  padding: 8px 12px 8px 64px;
+  background: #fffdf8;
+  border: 1px solid #d8ccb2;
+  border-left: 4px solid #c8952a;
+  box-shadow: 0 3px 10px rgb(60 45 20 / 0.12);
+}
+html[data-skin="noir"] ul[aria-label="The three elements"] > li::before {
+  content: "EX-" counter(exhibit);
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  padding: 1px 6px;
+  font-family: var(--font-jetbrains-mono);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  color: #1d160b;
+  background: #f2c25a;
+  border-radius: 2px;
+  transform: rotate(-3deg);
+}
+html[data-skin="noir"] ul[aria-label="The three elements"] q {
+  background: linear-gradient(transparent 55%, rgb(255 217 106 / 0.85) 55%);
+}
+
+/* The cited quote: a highlighter sweep, once. */
+html[data-skin="noir"] [role="dialog"] .bg-mark {
+  background-color: transparent;
+  background-image: linear-gradient(100deg, rgb(255 210 90 / 0.25), rgb(255 205 80 / 0.95) 4%, rgb(255 214 100 / 0.9) 96%, rgb(255 210 90 / 0.3));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: noir-sweep 0.7s cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes noir-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* ---------------------------------------------------------------- ink stamps (CSS only) */
+
+html[data-skin="noir"] [data-testid="not-to-blame"],
+html[data-skin="noir"] [role="dialog"] > div {
+  position: relative;
+}
+html[data-skin="noir"] [data-testid="not-to-blame"]::after,
+html[data-skin="noir"] [data-noir="state-READY_FOR_REVIEW"]::after,
+html[data-skin="noir"] [role="dialog"][aria-label^="Authorized ·"] > div::after {
+  position: absolute;
+  pointer-events: none;
+  font-family: var(--serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  border: 4px double currentColor;
+  border-radius: 4px;
+  padding: 2px 10px;
+  mix-blend-mode: multiply;
+  /* ink irregularity: speckled coverage */
+  -webkit-mask-image:
+    repeating-radial-gradient(circle at 23% 37%, #000 0 1.6px, rgb(0 0 0 / 0.78) 1.6px 2.4px),
+    linear-gradient(97deg, #000 70%, rgb(0 0 0 / 0.7));
+  -webkit-mask-composite: source-in;
+  mask-image:
+    repeating-radial-gradient(circle at 23% 37%, #000 0 1.6px, rgb(0 0 0 / 0.78) 1.6px 2.4px),
+    linear-gradient(97deg, #000 70%, rgb(0 0 0 / 0.7));
+  mask-composite: intersect;
+}
+html[data-skin="noir"] [data-testid="not-to-blame"]::after {
+  content: "Not to blame";
+  right: 12px;
+  bottom: 8px;
+  color: var(--stamp-clear);
+  font-size: 0.9rem;
+  transform: rotate(-4deg);
+}
+html[data-skin="noir"] [data-noir="state-READY_FOR_REVIEW"] {
+  position: relative;
+}
+html[data-skin="noir"] section[aria-label="Case"] > header [data-noir="state-READY_FOR_REVIEW"]::after {
+  content: "Ready";
+  right: calc(100% + 14px);
+  top: -6px;
+  color: var(--stamp-ready);
+  font-size: 1rem;
+  transform: rotate(-7deg);
+}
+html[data-skin="noir"] [role="dialog"][aria-label^="Authorized ·"] > div::after {
+  content: "Authorised";
+  right: 9%;
+  top: 34%;
+  color: var(--stamp-red);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  padding: 4px 18px;
+  border-width: 7px;
+  transform: rotate(-9deg);
+  animation: noir-stamp 0.18s cubic-bezier(0.5, 0, 0.75, 0) both;
+  z-index: 2;
+}
+@keyframes noir-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1.9);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-9deg) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-skin="noir"] [role="dialog"][aria-label^="Authorized ·"] > div::after,
+  html[data-skin="noir"] [role="dialog"] .bg-mark {
+    animation: none;
+  }
+}
+
+/* The skin toggle in the header. */
+[data-noir="toggle"] {
+  font-family: Georgia, "Liberation Serif", serif;
+}
+html[data-skin="noir"] [data-noir="toggle"] {
+  border-color: var(--accent);
+  color: var(--accent);
+}

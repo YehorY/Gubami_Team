@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import type { Backend, EngineView } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
 import { humanize, sendCounts, sentSummary, trayLabel } from "@/domain/view";
+import { NoirToggle } from "./NoirToggle";
 import { backendSearch, Caps, useLocationSearch } from "./ui";
 
 export type View = "cases" | "scatter" | "graph";
@@ -248,6 +249,7 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
           Guide
         </Link>
         <Link href={`/desk${backendSearch(search)}`} className={quiet} data-testid="desk-link">Desk</Link>
+        <NoirToggle />
         <button type="button" onClick={() => setHealthOpen(!healthOpen)} aria-expanded={healthOpen} className={quiet}>
           Data health {healthOpen ? "▴" : "▾"}
         </button>
