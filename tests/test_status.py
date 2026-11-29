@@ -60,7 +60,7 @@ def test_status_reads_files_only_while_a_loop_holds_the_database(tmp_path):
 def test_a_stale_heartbeat_raises_heartbeat_lost_and_a_fresh_one_resolves_it(tmp_path, monkeypatch):
     monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
     state = tmp_path / "practice" / "state"
-    write_loop(state, tick_age=status.STALE_SECONDS + 30)
+    write_loop(state, tick_age=status.LOST_SECONDS + 30)
     report = status.collect("practice", export_dir=tmp_path / "out")
     assert report["loop"]["alive"] is False and report["loop"]["phase"] == "lost"
     lost = [a for a in report["alerts"] if a["key"].startswith("heartbeat_lost")]
@@ -242,3 +242,165 @@ def test_tell_note_reaches_the_run_log_and_the_snapshot(mini, tmp_path):
     server._dirty = True
     server.tick()  # nothing new: no event is logged twice
     assert len([json.loads(line) for line in (out / "run.jsonl").read_text().splitlines()]) == len(again)
+
+
+# ---------------------------------------------------------------- task 71: busy vs lost, and the cost of a status
+
+T0 = 1_800_000_000.0  # a fake clock: the loop's tick and `now` are both given
+
+
+def write_loop_at(state_dir: Path, *, tick: float, phase_since: float | None = None, phase="rebuilding after batch 7",
+                  pid=None):
+    state_dir.mkdir(parents=True, exist_ok=True)
+    (state_dir / status.LOOP_FILE).write_text(json.dumps({
+        "pid": pid or os.getpid(), "dataset": "practice", "started": status._now_iso(T0 - 3600), "argv": ["run"],
+        "phase": phase, "phase_since": status._now_iso(phase_since if phase_since is not None else tick),
+        "tick_at": status._now_iso(tick), "buying": True, "serving": True, "unit_cap": 40, "export_dir": None}))
+
+
+def heartbeat_alerts(report):
+    return [a for a in report["alerts"] if a["key"].startswith("heartbeat_lost")]
+
+
+def test_a_live_loop_whose_tick_is_late_but_under_300_s_is_busy_not_lost(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    state = tmp_path / "practice" / "state"
+    # fresh: alive, the phase as written
+    write_loop_at(state, tick=T0 - 5, phase_since=T0 - 200)
+    report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+    assert report["loop"]["alive"] is True and report["loop"]["phase"] == "rebuilding after batch 7"
+    assert report["loop"]["lost_after_seconds"] == status.LOST_SECONDS == 300
+    # 60 s < tick age < 300 s, the process exists: busy, the last known phase and its age, no alert
+    for age in (status.STALE_SECONDS + 1, 150, status.LOST_SECONDS - 1):
+        write_loop_at(state, tick=T0 - age, phase_since=T0 - age - 40)
+        report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+        loop = report["loop"]
+        assert loop["phase"] == "busy" and loop["alive"] is True, (age, loop)
+        assert loop["last_phase"] == "rebuilding after batch 7"
+        assert loop["last_phase_age_seconds"] == age + 40 and loop["tick_age_seconds"] == age
+        assert heartbeat_alerts(report) == []
+        assert status.render(report).splitlines()[1].startswith("loop: ALIVE phase busy")
+    # over 300 s: lost, the urgent alert
+    write_loop_at(state, tick=T0 - status.LOST_SECONDS - 1)
+    report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+    assert report["loop"]["phase"] == "lost" and report["loop"]["alive"] is False
+    assert len(heartbeat_alerts(report)) == 1 and heartbeat_alerts(report)[0]["level"] == "urgent"
+    # back under 300 s (the starved thread ticked again): busy, the alert resolved
+    write_loop_at(state, tick=T0 - 100)
+    report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+    assert report["loop"]["phase"] == "busy" and heartbeat_alerts(report) == []
+
+
+def test_a_dead_process_is_lost_at_once_and_a_stopped_loop_stays_stopped(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    state = tmp_path / "practice" / "state"
+    for age in (1, 100):  # no such process: lost even with a fresh or a merely late tick
+        write_loop_at(state, tick=T0 - age, pid=2 ** 22 + 12345)
+        report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+        assert report["loop"]["phase"] == "lost" and report["loop"]["alive"] is False
+        assert len(heartbeat_alerts(report)) == 1
+    for age, pid in ((100, None), (1000, None), (100, 2 ** 22 + 12345)):
+        write_loop_at(state, tick=T0 - age, phase="stopped", pid=pid)
+        report = status.collect("practice", export_dir=tmp_path / "out", now=T0)
+        assert report["loop"]["phase"] == "stopped" and heartbeat_alerts(report) == []
+
+
+def test_a_phase_change_writes_the_tick_from_the_calling_thread(tmp_path):
+    """The main loop's phase change writes loop.json itself (Investigation.on_phase -> Heartbeat.set), so a starved
+    ticking thread only matters inside one long phase."""
+    class Inv:
+        state_dir, dataset, export_dir, approvals_path, batch, stop_reason = tmp_path, "practice", None, None, 1, ""
+
+    clock = [T0]
+    beat = status.Heartbeat(Inv(), argv=["run"], interval=3600, clock=lambda: clock[0]).start()  # never ticks itself
+    try:
+        clock[0] = T0 + 500
+        beat.set("rebuilding after batch 1")
+        data = json.loads((tmp_path / status.LOOP_FILE).read_text())
+        assert data["phase"] == "rebuilding after batch 1"
+        assert data["tick_at"] == status._now_iso(T0 + 500) == data["phase_since"]
+    finally:
+        beat.stop()
+
+
+def facts_fixture(tmp_path, n=3):
+    """A PBC log with n documents and their reader cache files (the inputs of `reader`/`efficiency.documents`)."""
+    state = tmp_path / "practice" / "state"
+    for sub in ("facts", "../documents"):
+        (state / sub).mkdir(parents=True, exist_ok=True)
+    docs = [{"document_id": f"D-{i}", "filename": f"d{i}.pdf", "download_path": f"/x/{i}", "sha256": "0" * 64,
+             "content_type": "application/pdf", "bytes": None}
+            for i in range(n)]
+    (state / "pbc.jsonl").write_text(json.dumps({"entry_ids": ["E-1"], "units": 1, "status": "ready",
+                                                 "documents": docs}) + "\n")
+    for i in range(n):
+        (state / "facts" / f"D-{i}.json").write_text(json.dumps({"facts": []}))
+    return state
+
+
+def age_inputs(state: Path, out: Path | None = None, seconds: float = 10.0):
+    """Move the mtimes of the inputs back (a file written within the last second is never trusted by the cache)."""
+    paths = [state.parent, *state.parent.rglob("*")] + ([out, *out.rglob("*")] if out and out.exists() else [])
+    for p in paths:
+        st = p.stat()
+        os.utime(p, ns=(st.st_atime_ns, st.st_mtime_ns - int(seconds * 1e9)))
+
+
+def test_the_document_section_is_computed_once_per_change_of_its_inputs(tmp_path, monkeypatch):
+    from auditclue import reader
+
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    status.clear_cache()
+    state = facts_fixture(tmp_path)
+    age_inputs(state)
+    calls = []
+    real = reader.document_states
+    monkeypatch.setattr(reader, "document_states", lambda *a, **k: calls.append(1) or real(*a, **k))
+    first = status.collect("practice", export_dir=tmp_path / "out")
+    again = status.collect("practice", export_dir=tmp_path / "out")
+    assert len(calls) == 1 and first["reader"] == again["reader"] and first["reader"]["read"] == 3
+    # a reader cache file rewritten (atomically, as reader._write_cache does): recomputed, never the old figure
+    reader._write_cache(state / "facts" / "D-1.json", {"facts": [], "llm_pending": True})
+    report = status.collect("practice", export_dir=tmp_path / "out")
+    assert len(calls) == 2 and report["reader"]["read"] == 2 and report["reader"]["pending"] == 1
+    # written less than a second ago: not trusted, computed again on the next call too
+    status.collect("practice", export_dir=tmp_path / "out")
+    assert len(calls) == 3
+    age_inputs(state)
+    status.collect("practice", export_dir=tmp_path / "out")
+    status.collect("practice", export_dir=tmp_path / "out")
+    assert len(calls) == 4
+    # a new document in the PBC log (append): recomputed
+    with (state / "pbc.jsonl").open("a") as handle:
+        handle.write(json.dumps({"entry_ids": ["E-2"], "units": 1, "status": "ready", "documents": [
+            {"document_id": "D-9", "filename": "d9.pdf", "download_path": "/x/9", "sha256": "0" * 64,
+             "content_type": "application/pdf", "bytes": None}]}) + "\n")
+    age_inputs(state)
+    report = status.collect("practice", export_dir=tmp_path / "out")
+    assert len(calls) == 5 and report["units"]["local"] == 2 and report["efficiency"]["documents"]["unread"] == 1
+
+
+def test_a_cached_snapshot_is_never_older_than_its_file(tmp_path, monkeypatch):
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    status.clear_cache()
+    state = facts_fixture(tmp_path, n=1)
+    out = tmp_path / "out"
+    out.mkdir()
+
+    def snapshot(run_id, n):
+        tmp = out / ".snap.tmp"
+        tmp.write_text(json.dumps({"run_id": run_id, "nodes": [], "hypotheses": [], "candidates": [], "findings": [
+            {"finding_id": f"F-P{i}", "person_id": f"P{i}", "hypothesis_id": f"H-{i}", "severity": {}}
+            for i in range(n)]}))
+        os.replace(tmp, out / "snapshot.json")
+
+    snapshot("r1", 1)
+    age_inputs(state, out)
+    assert len(status.collect("practice", export_dir=out)["review"]["to_review"]) == 1
+    snapshot("r2", 2)  # same second, new file: seen at once
+    assert len(status.collect("practice", export_dir=out)["review"]["to_review"]) == 2
+    age_inputs(state, out)
+    assert len(status.collect("practice", export_dir=out)["review"]["to_review"]) == 2
+    # the export passing its own snapshot still wins over the file
+    given = {"run_id": "r3", "findings": [], "nodes": [], "hypotheses": [], "candidates": []}
+    assert status.collect("practice", export_dir=out, snapshot=given)["review"]["to_review"] == []

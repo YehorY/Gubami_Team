@@ -10,9 +10,18 @@ holds the embedded database, so an operator (or the agent operating the tool) ca
 `Heartbeat` is started by `run` (and `run --serve`): a daemon thread rewrites state/loop.json every
 HEARTBEAT_SECONDS with the process id, the command line, the current phase (preparing, buying batch N, reading,
 rebuilding, exporting, sending, idle, stopped) and since when. `loop.alive` is true only when that process exists and
-its last tick is younger than STALE_SECONDS.
+its last tick is younger than STALE_SECONDS. Task 71: between STALE_SECONDS and LOST_SECONDS with the process still
+there the phase reads `busy` (a long rebuild can starve the ticking thread; a phase change also writes the tick from
+the loop's own thread); `lost` only when the process is gone or the tick is older than LOST_SECONDS.
+
+Task 71, cost: the board polls GET /operator every 5 s. The expensive inputs (the reader's document cache, the
+snapshot, the jsonl logs) are kept per process and keyed on the (inode, size, mtime_ns) of the files and directories
+they are read from; a key whose mtime is under a second old is never stored (a second write in the same filesystem
+timestamp tick could keep the same key), so a status is never older than its files. An unchanged call costs a few
+stat() calls for these parts.
 """
 
+import copy
 import json
 import os
 import re
@@ -27,7 +36,8 @@ from auditclue.config import case_dir
 
 LOOP_FILE = "loop.json"
 HEARTBEAT_SECONDS = 10.0
-STALE_SECONDS = 60.0
+STALE_SECONDS = 60.0  # a later tick with the process alive: `busy` (task 71)
+LOST_SECONDS = 300.0  # a later tick, or no process: `lost` (urgent alert)
 NOTE_MAX = 500
 
 
@@ -68,6 +78,52 @@ def _json(path: Path):
         return json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return None
+
+
+# ---------------------------------------------------------------- the per-process cache (task 71)
+
+_CACHE: dict[tuple, tuple] = {}
+_CACHE_LOCK = threading.Lock()
+RACY_NS = 1_000_000_000  # an input changed within the last second is never trusted as a key
+
+
+def clear_cache() -> None:
+    with _CACHE_LOCK:
+        _CACHE.clear()
+
+
+def _stamp(path: Path) -> tuple | None:
+    try:
+        st = os.stat(path)
+    except OSError:
+        return None
+    return (st.st_ino, st.st_size, st.st_mtime_ns)
+
+
+def _memo(name: tuple, paths: list[Path], compute):
+    """compute() once per change of the stamps of `paths` (files or directories)."""
+    stamps = tuple(_stamp(p) for p in paths)
+    with _CACHE_LOCK:
+        hit = _CACHE.get(name)
+    if hit is not None and hit[0] == stamps:
+        return hit[1]
+    value = compute()
+    now_ns = time.time_ns()
+    if all(s is None or now_ns - s[2] > RACY_NS for s in stamps):
+        with _CACHE_LOCK:
+            _CACHE[name] = (stamps, value)
+    else:
+        with _CACHE_LOCK:
+            _CACHE.pop(name, None)
+    return value
+
+
+def _jsonl_cached(path: Path) -> list[dict]:
+    return _memo(("jsonl", str(path)), [path], lambda: _jsonl(path))
+
+
+def _json_cached(path: Path):
+    return _memo(("json", str(path)), [path], lambda: _json(path))
 
 
 def pid_alive(pid) -> bool:
@@ -155,7 +211,7 @@ def _tier_of(step: dict) -> dict[str, str]:
 
 
 def _units(state_dir: Path, steps: list[dict], loop: dict, snapshot: dict | None) -> dict:
-    rows = _jsonl(state_dir / "pbc.jsonl")
+    rows = _jsonl_cached(state_dir / "pbc.jsonl")
     local = sum(int(r.get("units") or 0) for r in rows)
     server = None
     running = 0
@@ -212,6 +268,19 @@ def _efficiency(steps: list[dict], state_dir: Path, dataset: str) -> dict:
         t = s.get("timing") or {}
         if t:
             seconds.append(round(sum(float(v) for v in t.values() if isinstance(v, (int, float))), 1))
+    docs = copy.deepcopy(_memo(("documents", str(state_dir)), [state_dir / "pbc.jsonl", state_dir / "pbc.pending.jsonl",
+                                                              state_dir / "facts", state_dir.parent / "documents"],
+                               lambda: _documents(dataset)))
+    total = sum(v["units"] for v in tiers.values())
+    ready = sum(v["ready"] for v in tiers.values())
+    return {"tiers": dict(sorted(tiers.items())), "units": total, "ready": ready,
+            "units_per_ready": round(total / ready, 1) if ready else None,
+            "batches": len(seconds), "seconds_per_batch": round(sum(seconds) / len(seconds), 1) if seconds else None,
+            "last_batch_seconds": seconds[-1] if seconds else None, "documents": docs}
+
+
+def _documents(dataset: str) -> dict:
+    """The reader's document cache by state (every cache file read: the expensive part of a status)."""
     docs = {"read": 0, "pending": 0, "unreadable": 0, "unread": 0, "llm_calls": 0, "llm_failures": 0,
             "without_parser": {}, "unreadable_list": []}
     try:
@@ -232,12 +301,7 @@ def _efficiency(steps: list[dict], state_dir: Path, dataset: str) -> dict:
                                                     "reason": str(cached.get("llm_unreadable"))[:200]})
     except Exception as exc:  # noqa: BLE001 - the reader's cache is optional for a status
         docs["error"] = f"{type(exc).__name__}: {str(exc)[:160]}"
-    total = sum(v["units"] for v in tiers.values())
-    ready = sum(v["ready"] for v in tiers.values())
-    return {"tiers": dict(sorted(tiers.items())), "units": total, "ready": ready,
-            "units_per_ready": round(total / ready, 1) if ready else None,
-            "batches": len(seconds), "seconds_per_batch": round(sum(seconds) / len(seconds), 1) if seconds else None,
-            "last_batch_seconds": seconds[-1] if seconds else None, "documents": docs}
+    return docs
 
 
 CASE_LINE = re.compile(r"^(?P<name>.+?) \((?P<pid>[^,()]+), (?P<title>[^)]*)\) \| (?P<scheme>\S+) (?P<subject>.*?) "
@@ -288,20 +352,28 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
     loop = _json(state_dir / LOOP_FILE) or {}
     out_dir = Path(export_dir or loop.get("export_dir") or Path("out") / dataset)
     if snapshot is None:
-        snapshot = _json(out_dir / "snapshot.json")
-    steps = _jsonl(state_dir / "steps.jsonl")
+        snapshot = _json_cached(out_dir / "snapshot.json")
+    steps = _jsonl_cached(state_dir / "steps.jsonl")
     tick = _epoch(loop.get("tick_at") or loop.get("at"))
-    alive = bool(loop) and pid_alive(loop.get("pid")) and tick is not None and now - tick < STALE_SECONDS
+    age = now - tick if tick is not None else None
+    alive = bool(loop) and pid_alive(loop.get("pid")) and age is not None and age < LOST_SECONDS
     last_step = next((s for s in reversed(steps) if s.get("type", "step") == "step"), None)
     last_stop = next((s for s in reversed(steps) if s.get("type") == "stop"), None)
     phase = loop.get("phase") if loop else "not started"
+    last_phase = phase
     if loop and not alive and phase != "stopped":
         phase = "lost"
+    elif loop and phase != "stopped" and age >= STALE_SECONDS:
+        phase = "busy"  # the process is there, its ticking thread late (a long rebuild): no alert
+    since = _epoch(loop.get("phase_since"))
     status = {"dataset": dataset, "at": _now_iso(now), "export_dir": str(out_dir),
               "loop": {"alive": alive, "pid": loop.get("pid"), "phase": phase, "since": loop.get("phase_since"),
                        "started": loop.get("started"), "last_tick": loop.get("tick_at") or loop.get("at"),
                        "tick_age_seconds": round(now - tick, 1) if tick is not None else None,
-                       "stale_after_seconds": STALE_SECONDS, "serving": bool(loop.get("serving")),
+                       "stale_after_seconds": STALE_SECONDS, "lost_after_seconds": LOST_SECONDS,
+                       "last_phase": last_phase,
+                       "last_phase_age_seconds": round(now - since, 1) if since is not None else None,
+                       "serving": bool(loop.get("serving")),
                        "argv": loop.get("argv") or [], "batch": loop.get("batch"),
                        "step": last_step.get("step") if last_step else None,
                        "last_batch_timing": (last_step or {}).get("timing") or {},
@@ -312,7 +384,7 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
                         ((last_stop or {}).get("reason") or ""), "paused": loop.get("paused") or {}}
 
     # cases: the snapshot (findings, candidates) and the loop's cases.txt view (every status, held reasons)
-    view = _cases_view(out_dir / "cases.txt")
+    view = _memo(("cases", str(out_dir)), [out_dir / "cases.txt"], lambda: _cases_view(out_dir / "cases.txt"))
     nodes = {n.get("person_id"): n for n in (snapshot or {}).get("nodes") or [] if n.get("kind") == "person"}
     hyps = {h.get("hypothesis_id"): h for h in (snapshot or {}).get("hypotheses") or []}
 
@@ -329,7 +401,7 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
     run_id = (snapshot or {}).get("run_id")
     approvals_path = Path(loop["approvals"]) if loop.get("approvals") else out_dir / "approvals.jsonl"
     state, approvals_error = _approvals(approvals_path, run_id)
-    payloads = (_json(out_dir / "payloads.json") or {}).get("payloads") or []
+    payloads = (_json_cached(out_dir / "payloads.json") or {}).get("payloads") or []
     current = {f"F-{p.get('person_id')}": p.get("fingerprint") for p in payloads if p.get("person_id")}
     try:
         from auditclue import accuse
@@ -414,7 +486,8 @@ def collect(dataset: str, *, export_dir: Path | None = None, snapshot: dict | No
                        for r in inbox_rows if r.get("command") == "note"][-20:]
     status["ingest"] = {"stop": _json(state_dir / "ingest_stop.json"),
                         "settings": ((_json(state_dir / "ingest_summary.json") or {}).get("settings") or {})}
-    status["plan"] = read_plan(out_dir / "plan.txt")
+    status["plan"] = copy.deepcopy(_memo(("plan", str(out_dir)), [out_dir / "plan.txt"],
+                                         lambda: read_plan(out_dir / "plan.txt")))
     status["actions"] = recent_actions(steps, state_dir, limit=15)
     if sync_alerts:
         from auditclue import alerts
@@ -459,7 +532,7 @@ def recent_actions(steps: list[dict], state_dir: Path, *, limit: int = 15) -> li
             out.append({"at": s.get("at"), "kind": "inbox", "text": f"{s.get('command')}: {str(s.get('result'))[:160]}"})
         elif kind == "unpause":
             out.append({"at": s.get("at"), "kind": "unpause", "text": f"unpaused {s.get('key')}"})
-    for r in _jsonl(state_dir / "serve.jsonl"):
+    for r in _jsonl_cached(state_dir / "serve.jsonl"):
         if r.get("type") == "send_intent":
             out.append({"at": r.get("at"), "kind": "send", "text": f"sending {r.get('name')} ({r.get('person_id')})"})
     try:
