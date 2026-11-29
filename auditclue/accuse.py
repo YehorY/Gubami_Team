@@ -1093,6 +1093,9 @@ class _Story:
         for f in self.facts:
             if f.fact_id in self.used or f.person_id == self.pid or f.kind in ("person_mention",) + WORD_KINDS:
                 continue
+            if f.doc_kind == "entry_correspondence" and f.kind == "field":  # task 50: the archive's own header
+                self.used.add(f.fact_id)
+                continue
             groups.setdefault((f.doc_kind, (f.label or _kind(f.kind)).strip(), f.kind), []).append(f)
         out = []
         for (doc_kind, label, kind), facts in groups.items():
@@ -1233,6 +1236,10 @@ class _Story:
             return f"the sales invoice {number}{to} for {amount}" + (f", booked on {day}" if day else "")
         if kind == "credit":
             return f"the credit note {number} for {amount}" + (f", booked on {day}" if day else "")
+        if row and not kind and amount and str(row.get("document_number") or "").lower().startswith("not applicable"):
+            # task 50: a manual journal: what the ledger says it is
+            return f"the journal entry of {amount}" + (f" on {day}" if day else "") + (f" ('{memo.strip()}')" if memo.strip()
+                                                                                        else "")
         if statement is not None and not row:
             d = statement.details
             paid = _money(d.get("Paid out") or d.get("Paid in"))
@@ -1331,7 +1338,15 @@ class _Story:
             parts.append(f"{count['payroll']} {_many('payroll entry', count['payroll'])}")
         if count["claim"]:
             parts.append(f"{count['claim']} {_many('expense claim', count['claim'])}")
-        return f"Amount: {total:,.2f} documented over {_join(parts)}{_span(days)}."
+        line = f"Amount: {total:,.2f} documented over {_join(parts)}{_span(days)}."
+        groups: dict[tuple, list[str]] = {}  # task 50: entries of different checks are not one scheme's total
+        for e in rows:
+            groups.setdefault(tuple(self.entry_tails(e)), []).append(e)
+        if len(groups) > 1 and all(groups):
+            line += " Of this, " + "; ".join(
+                f"{sum(amounts[e] for e in es):,.2f} ({_join(es)}) " + (_join(list(tails)) if tails else "the rest")
+                for tails, es in groups.items()) + "."
+        return line
 
     def motive_lines(self) -> list[_Line]:
         """A documented target the cited entries were needed to reach (route B), cited by its records path and row
@@ -1515,6 +1530,118 @@ class _Story:
                 return f"{text}" + (f" (row {row})." if row else ".")
         return ""
 
+    # -------------------------------------------------- task 50: contradictions the ledger shows
+
+    def ledger_findings(self) -> list[tuple[str, str, object]]:
+        """(entry, check, mismatch) for each cited entry whose contradiction is a LEDGER_CHECKS finding naming this
+        person (a contradiction component of that check ties the entry); in the order of the cited entries. A count
+        finding counts only when this person raised the count (not when they signed it)."""
+        if not hasattr(self, "_ledger_findings"):
+            tied = {(e, comp.route) for c in self.cases for comp in c.components if comp.name == "contradiction"
+                    for e in component_entries(comp)}
+            out = []
+            for e in self.entries:
+                for c in self.cases:
+                    for m in c.hypothesis.mismatches:
+                        if m.check in LEDGER_CHECKS and self.pid in m.persons and e in m.entry_ids \
+                                and (e, m.check) in tied and (m.check != "count_not_supported" or any(
+                                    "raised" in r for r in m.person_roles.get(self.pid, []))):
+                            if not any(x[1] == m.check and x[2] is m for x in out if x[0] == e):
+                                out.append((e, m.check, m))
+            self._ledger_findings = out
+        return self._ledger_findings
+
+    def check_words(self, check: str, which: int) -> str:
+        """The opening phrase (0) or the entry phrase (1) of a LEDGER_CHECKS check, with the related party named."""
+        text = LEDGER_CHECKS[check][which]
+        if "{" in text:
+            m = next((RELATED_OWNER.search(x.description) for _, c, x in self.ledger_findings() if c == check), None)
+            party = m.group("entity").strip() if m else (self.case.hypothesis.subject_name or "the payee")
+            rel = re.search(r"listed as (\w[\w ]*?) in their personnel file", m.group("who")) if m else None
+            role = (m.group("role").strip() if m else "owner")
+            role = "owned" if role == "owner" else f"with a {role}"
+            owned = (f"which the registry shows is {role} by their {rel.group(1)}" if rel and role == "owned" else
+                     f"which the registry shows is a company {role} who is their {rel.group(1)}" if rel else
+                     f"which the registry shows is {role} by them" if role == "owned" else
+                     f"which the registry shows is a company {role} who is them")
+            short = owned.removeprefix("which the registry shows is ").removeprefix("a company ")
+            text = text.format(party=party, owned=owned, short=short)
+        return text
+
+    def ledger_lines(self) -> list[_Line]:
+        """Each ledger finding as the check states it, per entry, in plain words, cited by the documents its facts
+        come from on that entry (the ledger itself is not a document)."""
+        out, seen = [], set()
+        for entry, check, m in self.ledger_findings():
+            text = " ".join(m.description.split())
+            text = re.split(r"\. (?:Written instruction|No written instruction|Told in writing)|; tie to ", text)[0]
+            head, _, rest = text.partition(": ")
+            if rest and re.match(r"(?:[A-Za-z]{1,6}-[\w-]*\d[\w-]*) on ", rest) or head == entry:
+                text = rest
+            clauses = re.split(rf"; (?=(?:{'|'.join(map(re.escape, m.entry_ids))}) on )", text)
+            mine = [c for c in clauses if c.startswith(entry)] or ([text] if len(clauses) == 1 else [])
+            for clause in self.reworded(check, mine, m):
+                clause = re.sub(r"\s*\((p-\d+), [^()]*\)", r" (\1)", clause)
+                inline = re.findall(r"\s*\([a-z_]+ (doc-[0-9a-f]+)\)", clause)  # "(personnel_file doc-…)" -> a citation
+                clause = re.sub(r"\s*\([a-z_]+ doc-[0-9a-f]+\)", "", clause)
+                clause = re.sub(r"\b([A-Z][\w.]*(?: [A-Z][\w.]*)+(?: \(p-\d+\))?), \1(?![\w(])", r"\1", clause)
+                clause = re.sub(r"\((\d+) day\(s\) (before|after) the (\S+) end [\d-]+\)", lambda x:
+                                f"(the last day of {x.group(3)})" if x.group(1) == "0" else
+                                f"({x.group(1)} {_many('day', int(x.group(1)))} {x.group(2)} the end of {x.group(3)})",
+                                clause)
+                clause = re.sub(r"\b(\d{4}-\d{2}-\d{2})\b(?![\w.-])", lambda x: _day_text(x.group(1)) or x.group(1),
+                                clause).strip().rstrip(".")
+                key = (check, clause)
+                if not clause or key in seen:
+                    continue
+                seen.add(key)
+                docs = [i for i in m.fact_ids if i in self.doc_of_fact]
+                on_entry = [self.doc_of_fact[i] for i in docs if any(f.fact_id == i and entry in f.entry_ids
+                                                                    for f in self.held.get(self.doc_of_fact[i], []))]
+                marker = clause.split(" ", 1)[0]
+                ranked = on_entry + [self.doc_of_fact[i] for i in docs] + inline
+                if marker in LINE_KINDS:  # a reworded line cites only the documents of its own statement
+                    ranked = [d for d in ranked if self.kind_of(d) in LINE_KINDS[marker]]
+                cited = [d for d in dict.fromkeys(ranked) if d in self.allowed]
+                text = clause.split(" ", 1)[1] if clause.split(" ", 1)[0] in LINE_KINDS else clause
+                cited = list(dict.fromkeys(cited[:3] + [d for d in inline if d in self.allowed]))  # named inline: cited
+                out.append(_Line(text[0].upper() + text[1:], cited))
+                self.used.update(i for i in m.fact_ids if self.doc_of_fact.get(i) in cited)  # said by this line
+        return out
+
+    def entry_tails(self, entry: str) -> list[str]:
+        return list(dict.fromkeys(self.check_words(c, 1) for e, c, _ in self.ledger_findings() if e == entry))
+
+    def kind_of(self, doc: str) -> str:
+        return next((f.doc_kind for f in self.held.get(doc, [])), "")
+
+    def reworded(self, check: str, clauses: list[str], m) -> list[str]:
+        """The organiser's worked-example wording where the check's own sentence is a chain of clauses: an
+        undisclosed related party as the payment on the person's act, the registry's owner and the missing
+        declaration, each its own line (a leading marker word picks the documents it cites, see LINE_KINDS)."""
+        if check != "undisclosed_related_party":
+            return clauses
+        out = []
+        for c in clauses:
+            x = re.match(r"^(?P<entity>.+?) is paid(?: (?P<amount>[\d,.]+))? on (?P<who>.+?)'s own act \((?P<act>.+?) on "
+                         r"the (?P<doc>[\w ]+)\); the registry extract names (?P<owner>.+?) as (?P<role>[\w ]+?) of .+?, "
+                         r"who is (?P<rel>.+?); the disclosures register holds no timely declaration", c)
+            if not x:
+                out.append(c)
+                continue
+            who = re.sub(r"\s*\(p-\d+[^)]*\)", "", x.group("who")).strip()
+            act = x.group("act").strip().lower()
+            amount = f" {x.group('amount')}" if x.group("amount") else ""
+            verb = re.sub(r"\s*by$", "", act)
+            out.append(f"@act {x.group('entity')} was paid{amount} on the {x.group('doc')} that {who} {verb}")
+            rel = re.search(r"listed as (\w[\w ]*?) in their personnel file", x.group("rel"))
+            owner = x.group("owner").strip()
+            out.append(f"@registry The company registry names {owner} as {x.group('role')} of {x.group('entity')}"
+                       + (f"; {_poss(who)} personnel file lists {owner} as their {rel.group(1)}" if rel else
+                          f"; {owner} is {who}" if _same(owner, who) else ""))
+            out.append(f"@declared {who} declared no interest in {x.group('entity')} on the disclosures register")
+        return out
+
     # -------------------------------------------------- the opening
 
     def opening(self, scheme: str) -> str:
@@ -1524,6 +1651,9 @@ class _Story:
             return f"{who} instructed {self.who(link['person_id'])} in writing to make the booking the documents contradict."
         if link:  # task 37: the second person of a pair; their own act and the record against it follow
             return f"{who} confirmed what the documents contradict, together with {self.who(link['person_id'])}."
+        ledger_checks = list(dict.fromkeys(check for _, check, _ in self.ledger_findings()))
+        if ledger_checks:  # task 50: each cited entry's own check says what was done, in the order of the entries
+            return f"{who} " + ", and ".join(self.check_words(c, 0) for c in ledger_checks) + "."
         legs, listed = [], []
         for account in self.accounts():
             payees = _join(self.payee(f) for f in self.payments() if _acct_of(f.value) == account) or \
@@ -1569,6 +1699,29 @@ class _Story:
 
 
 DOC_REF = re.compile(r"doc-[A-Za-z0-9]+")
+# task 50: the checks whose contradiction the ledger itself shows (the check's description carries it, per entry):
+# check -> (opening phrase, what it says of each of its entries)
+LEDGER_CHECKS = {
+    "invoice_billed_twice": ("had the same goods billed and paid a second time", "billed a second time"),
+    "undisclosed_related_party": ("had the company pay {party}, {owned}, without declaring the interest",
+                                  "paid to a company {short}"),
+    "capitalised_by_journal": ("had running costs moved into fixed assets by manual journal entries that no document "
+                               "supports", "moved from expense to asset"),
+    "reserve_released_without_exposure": ("had a reserve released into profit at a period end although the ledger shows "
+                                          "no cost was ever charged against it", "a reserve released into profit"),
+    "topside_without_support": ("had round manual journal entries booked at the period end that no document supports",
+                                "booked at the period end without support"),
+    "scrapped_stock_issued_out": ("had stock written off as scrapped that the stock records show leaving on a delivery "
+                                  "note", "written off as scrapped"),
+    "invoice_price_above_standard": ("had a supplier's invoices charged above that supplier's own earlier price",
+                                     "charged above the supplier's earlier price"),
+    "count_not_supported": ("raised the counted quantity of a stock count after it was signed, above what the stock "
+                            "movements support", "a count raised after it was signed"),
+}
+LINE_KINDS = {"@act": ("purchase_order", "journal_voucher", "ap_voucher", "wire_instruction", "payment_instruction",
+                       "supplier_master", "vendor_master", "contract_file", "supplier_contract_file"),
+              "@registry": ("registry_extract", "personnel_file"), "@declared": ()}  # a register row is no document
+RELATED_OWNER = re.compile(r"names (?P<owner>[^;]+?) as (?P<role>[\w ]+?) of (?P<entity>[^;]+?), who is (?P<who>[^;]+?);")
 INSTRUCTION = re.compile(r"\b(please|kindly|bitte)\b", re.IGNORECASE)
 
 
@@ -1596,7 +1749,8 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     money = story.money()
     ties = story.ties()
     words = story.words()
-    lines = story.pair() + acts + money + story.motive_lines() + ties + words + story.evidence() + story.others()
+    lines = story.pair() + acts + money + story.ledger_lines() + story.motive_lines() + ties + words + \
+        story.evidence() + story.others()
     lines = [ln for ln in lines if not FORBIDDEN.search(ln.text)]
     lines = [ln for ln in lines if ln.words or ln.weight < {2: 2, 3: 2, 4: 1}.get(compact, 3)]
     kept = []
@@ -1613,7 +1767,8 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     items = []
     for e in ids:
         clause = story.entry_clause(e, reasons.get(e, ""), set(docs))
-        items.append([e, clause, story.entry_doc])
+        tails = story.entry_tails(e)  # task 50: what this entry's own check says of it
+        items.append([e, clause + (f", {_join(tails)}" if tails else ""), story.entry_doc])
     out = [story.opening(case.hypothesis.scheme)]
     why = [s for s in story.why() if not FORBIDDEN.search(s)]
     amount = story.amount_line()
@@ -1694,7 +1849,8 @@ def unrendered_facts(case: CaseFile, people: PeopleGraph, *, facts: Iterable[Fac
     entries = [e.entry_id for e in select_entries(case, by_id, people, also=also, ledger=ledger)]
     docs = select_documents(case, by_id, received, also=also)
     story = _Story(case, people, by_id, docs, also, entries, ledger, received)
-    story.acts(), story.money(), story.motive_lines(), story.ties(), story.words(), story.evidence(), story.others()
+    story.acts(), story.money(), story.ledger_lines(), story.motive_lines(), story.ties(), story.words(), \
+        story.evidence(), story.others()
     covered = set(story.used)
     for f in story.facts:  # copies of a rendered fact count as rendered
         if f.fact_id in covered:
