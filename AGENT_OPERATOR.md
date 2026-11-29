@@ -86,8 +86,8 @@ finding in the API and the loop sent it within 5 s; `status` showed it `sent` an
 | Alert key | Who | You do / say |
 |---|---|---|
 | `ingest_stop:*` | agent if `recommended`, else human | apply the recommendation and note it / read candidates + evidence, ask, note the answer, apply |
-| `heartbeat_lost:*` | agent | `ps -p <pid>`; gone: restart with `loop.argv` exactly (one rebuild), note "restarted after crash"; alive but stuck: tell the humans |
-| `units_mismatch:*` | agent | `AC tell final stop-buying`, say "server counts N, we count M: buying stopped", STANDBY.md step 3 |
+| `heartbeat_lost:*` | agent | `ps -p <pid>`; gone: restart with `loop.argv` exactly (one rebuild), note "restarted after crash"; alive but stuck: tell the humans. MCP: `start_loop` with the same arguments and the same `human_said`. A dead pid shows `phase lost` within seconds (task 73: 6 s); a live but silent loop only after 300 s (`lost_after_seconds`; the strip turns red after 60 s) |
+| `units_mismatch:*` | agent | `AC tell final stop-buying`, say "server counts N, we count M: buying stopped", STANDBY.md step 3. Expected (no stop) only when the server's count before our first request was already non-zero and the difference stays exactly that offset (practice with a fresh data root: 411). The key carries both numbers, so it reopens with a new id after every batch: an ack does not stick |
 | `gemini_failures` | agent | say how many; if it lasts ask whether to restart with `--no-llm` |
 | `paused:<KEY>` | agent | say which finder; unpause only with a reason the human agrees with |
 | `stopped:*` (cap, no progress) | human | say units spent/left and what is ready; ask whether to raise the cap |
@@ -156,6 +156,38 @@ acknowledged for 2 minutes): name the person and what is asked, never an id or a
 for your review in the board."). At most one line per alert, never more than one a minute; the board already
 announces each new alert once by itself when its "Announce new alerts" toggle is on. Never speak the SMS code, a
 token or a key; `say` never approves anything.
+
+**What the tools do not tell you (MCP dress rehearsal on practice, 29 Nov, task 73 report):**
+- `preflight` and `planned_batch` return the **last** 4,000/6,000 characters: `preflight`'s `fail` list and count miss
+  the first FAIL rows, and `planned_batch` misses the first entries of the batch. Read the file named in
+  `full_output` (preflight) or `out/<ds>/plan.txt` (planned batch) in full.
+- Every tool that changes something also posts its own note ("agent tell_note: queued note (...) in
+  data/.../inbox.jsonl ..."), refusals included. The board's drawer shows both; the desk's "YOUR PARTNER" line shows
+  only the newest note, which is that plumbing line. Tell the humans to read your notes in the board's drawer.
+- The drawer's note and purchase times are **UTC** (one hour behind the CET clock on the run bar).
+- A "Needs you now" row keeps the amount from when its alert was raised; the case's decision box has the current
+  amount and entries. Read the case, not the alert row, aloud.
+- The desk shows neither "loop lost" nor "stopped buying"; only the board does.
+- `backup_once` refuses until the human has put `AUDIT_CLUE_BACKUP_TARGET=<target>` in `.env`; continuous backups
+  (09:02) are the CLI line `scripts/backup_state.sh final <TARGET>` in its own background process (no tool).
+- A note written after `stop_loop` waits in the inbox until a loop runs again: say the last thing before stopping.
+
+**The first 30 minutes via MCP (as rehearsed; human words in quotes are the ones to ask for):**
+1. `status(final)`, `alerts(final)`; read any open alert aloud.
+2. `preflight(final)`, then read every FAIL/WARN from the `full_output` file. Ask: "Do you accept each WARN?"
+3. `download(final)`; `ingest(final)`. Read aloud: dates, decimal, signs with their evidence (`detected`), and the
+   `fiscal calendar:` line from `result.text`. A stop: show `stop`, ask, `apply_ingest_setting` with their words.
+4. Ask: "Backup target?" The human adds `AUDIT_CLUE_BACKUP_TARGET` to `.env`; start
+   `scripts/backup_state.sh final <TARGET>` in the background; `backup_once(final, human_said="<their words>")`.
+5. `opening(final)`; read section 9 of `data/final/state/opening.md` (verdict, the 60-unit split).
+6. `plan(final, n=30, sweep_budget=<proposed>, batch=10, probe=true)`; read the first batch from
+   `out/final/plan-preview.txt`.
+7. Ask Decision 1: "Cap and sweep budget? Please say it as 'cap N, sweep M'." Then
+   `tell_note(final, "Decision 1: human said '<their words>' ...")`.
+8. `start_loop(final, unit_cap=N, sweep_budget=M, human_said="<their words>", probe=true, batch=10)`. Then
+   `usage(final)` once: server count must equal local units.
+9. Every 60-120 s: `status(final)`; on a new alert: `alerts`, `loop_log`; every ~5 min a `tell_note`. On the first
+   `ready:*`: `list_cases(final, "ready")`, `brief_case(final, <person>)` (30-40 s with Gemini) and brief the human.
 
 **Not provided, by design:** approve, reject, authorise, the SMS code, promote, revoke a promotion, editing the
 approvals file. A test (tests/test_mcp_server.py) checks that no tool name or string in the server names those routes

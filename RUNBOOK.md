@@ -71,7 +71,8 @@ On this laptop `pnpm` is `~/.hermes/tools/pnpm-12.15.0-linux-x64/pnpm`.
 
 2. Laptop #2: `uv run python scripts/preflight.py --dataset final --offline --standby`: no FAIL.
 3. `scripts/backup_state.sh practice <TARGET> --once` prints `backup ok` (`<TARGET>`: USB path or
-   `<laptop2>:auditclue-backup`).
+   `<laptop2>:auditclue-backup`). Put the same target in `.env` as `AUDIT_CLUE_BACKUP_TARGET=<TARGET>`: the agent's
+   `backup_once` tool refuses without it (it is not there on 29 Nov 07:00).
 4. UI token: `uv run python -c "import secrets; print(secrets.token_urlsafe(32))"` into `.env` as
    `AUDITCLUE_UI_TOKEN=...`; give it to the reviewers on paper, never in chat or a screenshot.
 5. UI build once: `(cd web && NEXT_PUBLIC_API_URL=http://127.0.0.1:8000 pnpm build)`.
