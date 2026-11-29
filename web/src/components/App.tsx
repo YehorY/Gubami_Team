@@ -15,6 +15,7 @@ import { MainViews } from "./MainViews";
 import { Panel, type PanelActions } from "./Panel";
 import { RunFeed } from "./RunFeed";
 import { OperatorBar } from "./Operator";
+import { VoiceAnnouncer } from "./VoiceAnnouncer";
 import { fetchOperator } from "@/data/operator";
 import type { OperatorStatus } from "@/domain/operator";
 import type { ViewerTarget } from "./ui";
@@ -190,6 +191,7 @@ export function App({ backendSearch, initialCase }: { backendSearch: string; ini
           setView("cases");
         }}
       />
+      <VoiceAnnouncer backend={backend} snapshot={snapshot} status={operator} />
       {error && (
         <div className="flex-none bg-red px-6 py-1 text-sm font-semibold text-on-red">
           Showing the last snapshot that loaded. Reload failed: {error}

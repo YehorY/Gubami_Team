@@ -1,5 +1,6 @@
 import type { Accusation, Finding, Profile, RunEvent, Snapshot, State, TwofaMode } from "@/domain/contract";
 import { mockBriefing, type Briefing, type CaseAnswer } from "../domain/briefing";
+import { silentWav, type BriefingAudioPart, type SaidLine } from "../domain/voice";
 // Relative, not "@/": vitest runs without the path alias, and this is a runtime import.
 import { reasonProblems } from "../domain/promotion";
 import { createMockRunlog, createMockSnapshot, MOCK_FILES } from "./mock";
@@ -138,6 +139,21 @@ export interface Backend {
   briefing?(hypothesisId: string, person?: string | null): Promise<Briefing>;
   /** Task 65: a follow-up question on the case (rate limited by the server: 1 per 5 s). */
   askCase?(hypothesisId: string, question: string, person?: string | null): Promise<CaseAnswer>;
+  /** Task 67: the spoken briefing (Gradium, server-side); 503 voice_unavailable without a key. */
+  briefingAudio?(hypothesisId: string, part: BriefingAudioPart, person?: string | null): Promise<Blob>;
+  /** Task 67: one open human alert as one spoken sentence. */
+  alertAudio?(alertId: string): Promise<Blob>;
+  /** Task 67: a short line spoken (replay: the board's announcer replays the agent's line from the cache). */
+  sayAudio?(text: string, replay?: boolean): Promise<Blob>;
+  /** Task 67: the operating agent's last spoken lines. */
+  voiceSaid?(): Promise<{ said: SaidLine[]; available: boolean }>;
+  /** Task 67: a spoken question (wav, base64) transcribed by Gradium, then asked like a typed one. */
+  askAudio?(
+    hypothesisId: string,
+    audioBase64: string,
+    contentType: string,
+    person?: string | null,
+  ): Promise<{ transcript: string; answer: CaseAnswer | null; note?: string }>;
 }
 
 /** Where the start screen keeps the access token: this browser tab only, one entry per backend origin. */
@@ -394,6 +410,25 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
     async askCase(hypothesisId, question, person) {
       const path = `/cases/${encodeURIComponent(hypothesisId)}/ask`;
       return (await (await json("POST", path, { question, person: person ?? null })).json()) as CaseAnswer;
+    },
+    // Task 67: audio is fetched with the token in the header, never in a URL (opus: small; joined chunks come as wav).
+    async briefingAudio(hypothesisId, part, person) {
+      const q = new URLSearchParams({ part, format: "opus", ...(person ? { person } : {}) });
+      return (await request(`${root}/cases/${encodeURIComponent(hypothesisId)}/briefing/audio?${q}`)).blob();
+    },
+    async alertAudio(alertId) {
+      return (await request(`${root}/voice/alert/${encodeURIComponent(alertId)}?format=opus`)).blob();
+    },
+    async sayAudio(text, replay) {
+      return (await json("POST", "/voice/say?format=opus", { text, replay: Boolean(replay) })).blob();
+    },
+    async voiceSaid() {
+      return (await (await request(`${root}/voice/said`)).json()) as { said: SaidLine[]; available: boolean };
+    },
+    async askAudio(hypothesisId, audioBase64, contentType, person) {
+      const path = `/cases/${encodeURIComponent(hypothesisId)}/ask/audio`;
+      const body = { audio_base64: audioBase64, content_type: contentType, person: person ?? null };
+      return (await (await json("POST", path, body)).json()) as { transcript: string; answer: CaseAnswer | null };
     },
   };
 }
@@ -725,6 +760,28 @@ export function createMockBackend(
     },
     async briefing(hypothesisId) {
       return mockBriefing(snapshot, hypothesisId);
+    },
+    // Task 67: a short silent wav, so the players can be tried offline.
+    async briefingAudio() {
+      return silentWav(1.5);
+    },
+    async alertAudio() {
+      return silentWav(0.6);
+    },
+    async sayAudio() {
+      return silentWav(0.6);
+    },
+    async voiceSaid() {
+      return { said: [], available: true };
+    },
+    async askAudio(hypothesisId) {
+      const b = mockBriefing(snapshot, hypothesisId);
+      const cite = b.deterministic.documents[0]?.document_id;
+      const question = "Who changed the bank account?";
+      return {
+        transcript: question,
+        answer: { question, decision_refused: false, answer: cite ? [{ text: "Sample answer.", cites: [cite] }] : [], ai_label: b.ai_label },
+      };
     },
     async askCase(hypothesisId, question) {
       const b = mockBriefing(snapshot, hypothesisId);

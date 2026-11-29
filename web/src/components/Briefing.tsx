@@ -16,6 +16,8 @@ import {
   type DeterministicBrief,
 } from "@/domain/briefing";
 import type { ViewerTarget } from "./ui";
+import { PushToTalk } from "./PushToTalk";
+import { ReadAloud } from "./ReadAloud";
 
 interface Props {
   backend: Backend;
@@ -225,6 +227,7 @@ export function Briefing({ backend, hypothesisId, openSource }: Props) {
         <section aria-label="Briefing" className="flex flex-col gap-4 rounded border border-line2 bg-surface px-4 py-3">
           <div className="flex items-center justify-between">
             <h3 className="text-md font-semibold">Briefing</h3>
+            {current && <ReadAloud backend={backend} hypothesisId={hypothesisId} person={current.person_id} />}
             <button type="button" onClick={() => setOpen(false)} className="text-sm text-ink2 underline">
               Close
             </button>
@@ -284,6 +287,7 @@ export function Briefing({ backend, hypothesisId, openSource }: Props) {
                     >
                       {asking ? "Asking…" : "Ask"}
                     </button>
+                    <PushToTalk backend={backend} hypothesisId={hypothesisId} person={data?.person_id} onAnswer={(a) => setAnswers((all) => [a, ...all])} />
                   </div>
                   {answers.map((a, i) => (
                     <div key={i} className="text-sm text-ink2">
