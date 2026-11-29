@@ -507,18 +507,26 @@ def _entry_kind(row: dict | None) -> str:
 
 
 def _paid_pairs(rows: dict[str, dict], kinds: dict[str, str]) -> tuple[set[str], set[str]]:
-    """(cited invoice numbers a cited payment's memo names, the cited payments that name one): an invoice and its own
-    payment are one transaction (task 46: shared by the amount line and "It happened")."""
-    invoices = {str(rows[e].get("document_number") or "") for e in rows if kinds.get(e) == "invoice"}
-    paid, paying = set(), set()
+    """(the cited invoice ENTRIES a cited payment settles, the cited payments that settle one): an invoice and its own
+    payment are one transaction (task 46: shared by the amount line and "It happened"). Review 4: each invoice number a
+    payment's memo names settles one invoice entry, the first not yet settled, so an invoice booked twice under the
+    same number is a second obligation, not a second invoice the one payment paid."""
+    paid: set[str] = set()
+    paying: set[str] = set()
+    invoices = [e for e in rows if kinds.get(e) == "invoice"]
     for e in rows:
         if kinds.get(e) != "payment":
             continue
-        named = {inv for inv in invoices if inv and re.search(rf"(?<![\w-]){re.escape(inv)}(?![\w-])",
-                                                              str(rows[e].get("memo") or ""))}
-        if named:
-            paid |= named
-            paying.add(e)
+        memo = str(rows[e].get("memo") or "")
+        numbers = list(dict.fromkeys(str(rows[i].get("document_number") or "") for i in invoices))
+        for number in numbers:
+            if not number or not re.search(rf"(?<![\w-]){re.escape(number)}(?![\w-])", memo):
+                continue
+            open_ = next((i for i in invoices if i not in paid
+                          and str(rows[i].get("document_number") or "") == number), None)
+            if open_ is not None:
+                paid.add(open_)
+                paying.add(e)
     return paid, paying
 
 
@@ -1216,7 +1224,10 @@ class _Story:
         if {"prepared_by", "approved_by"} <= mine or {"prepared_by", "approval_recorded_by"} <= mine and not other:
             prepared = self.mine("prepared_by")
             n = len({f.document_id for f in prepared})
-            paying = self.gains() or any(re.search(r"pay|wire|cheque|remit", f.doc_kind or "") for f in prepared)
+            # review 4 (carbon): a payment only when one is cited or the document is a payment document; a personal
+            # gain alone (a related party's unpaid invoice) is no payment
+            paying = bool(self.paid_entries(self.entries)) or \
+                any(re.search(r"pay|wire|cheque|remit", f.doc_kind or "") for f in prepared)
             acts.append(f"prepared and approved the {_many('payment' if paying else 'entry', n)}")  # task 46
         elif {"requested_by", "received_by"} <= mine:
             acts.append("requested the orders and accepted the goods")
@@ -1233,7 +1244,10 @@ class _Story:
         elif "prepared_by" in mine and not acts:
             prepared = self.mine("prepared_by")
             n = len({f.document_id for f in prepared})
-            paying = self.gains() or any(re.search(r"pay|wire|cheque|remit", f.doc_kind or "") for f in prepared)
+            # review 4 (carbon): a payment only when one is cited or the document is a payment document; a personal
+            # gain alone (a related party's unpaid invoice) is no payment
+            paying = bool(self.paid_entries(self.entries)) or \
+                any(re.search(r"pay|wire|cheque|remit", f.doc_kind or "") for f in prepared)
             acts.append(f"prepared the {_many('payment' if paying else 'entry', n)}")
         elif "approved_by" in mine and not acts:
             approved = self.mine("approved_by")
@@ -1286,7 +1300,7 @@ class _Story:
         if not out:  # task 63: a repetition alone says nothing about intent
             return out
         times = len(self.entries)
-        groups = {tuple(self.entry_tails(e)) for e in self.entries}
+        groups = self.check_groups(list(self.entries))
         if times > 1 and self.ledger is not None:  # task 46: an invoice and its own payment happened once
             rows = self.ledger.rows(self.entries)
             times -= len(_paid_pairs(rows, {e: _entry_kind(r) for e, r in rows.items()})[1])
@@ -1455,30 +1469,39 @@ class _Story:
                     return self.names[pid]
         return ""
 
-    def documented(self, entries: list[str]) -> tuple[object, str, str] | None:
-        """Task 63: (total, what it is over, period) of `entries` from their ledger rows, money counted once (an
-        invoice and its own payment once); an entry that moves no money (a sale, a journal) by its absolute amount."""
+    def documented(self, entries: list[str]) -> tuple[object, str, str, int] | None:
+        """Task 63 (review 4): (total, what it is over, period, cited entries without a readable ledger amount) of
+        `entries`. The total is the sum of the distinct obligations cited: an invoice and the payment that settles it
+        once, a second booking of the same invoice as a second obligation, an entry that moves no money (a sale, a
+        journal) by its absolute amount; a credit note is named with its amount and not added (nor netted)."""
         from decimal import Decimal, InvalidOperation
 
         if self.ledger is None or not entries:
             return None
-        rows = self.ledger.rows(entries)
+        found = self.ledger.rows(entries)
+        amounts = {}
+        for e in dict.fromkeys(entries):
+            r = found.get(e)
+            try:
+                a = abs(Decimal(str((r or {}).get("amount")).replace(",", "")))
+            except (InvalidOperation, ValueError):
+                continue
+            if a.is_finite():
+                amounts[e] = a
+        missing = len(dict.fromkeys(entries)) - len(amounts)
+        rows = {e: found[e] for e in amounts}
         if not rows:
-            return None
-        try:
-            amounts = {e: abs(Decimal(str(r.get("amount")).replace(",", ""))) for e, r in rows.items()}
-        except (InvalidOperation, ValueError):
-            return None
-        if not all(a.is_finite() for a in amounts.values()):
             return None
         kinds = {e: _entry_kind(r) for e, r in rows.items()}
         paid, paying = _paid_pairs(rows, kinds)
-        total = sum(a for e, a in amounts.items() if kinds[e] != "invoice" or
-                    str(rows[e].get("document_number") or "") not in paid)
+        credits = [e for e in rows if kinds[e] == "credit"]
+        total = sum(a for e, a in amounts.items() if e not in paid and e not in credits)
         names = {"invoice": "invoice", "payment": "payment", "payroll": "payroll entry", "claim": "expense claim",
-                 "sale": "sales invoice", "credit": "credit note"}
+                 "sale": "sales invoice"}
         count: dict[str, int] = {}
         for e, k in kinds.items():
+            if k == "credit":
+                continue
             noun = names.get(k) or ("journal entry" if str(rows[e].get("document_number") or "").lower()
                                     .startswith("not applicable") else "entry")
             count[noun] = count.get(noun, 0) + 1
@@ -1491,8 +1514,13 @@ class _Story:
             count["payment"] = count.get("payment", 0) - len(paying)
         parts += [f"{n} {_many(noun, n) if noun != 'entry' else ('entry' if n == 1 else 'entries')}"
                   for noun, n in count.items() if n > 0]
+        over = _join(parts)
+        if credits:
+            amount = sum(amounts[e] for e in credits)
+            over += f"{', plus ' if over else ''}{len(credits)} {_many('credit note', len(credits))} of {amount:,.2f} " \
+                    f"that {'is' if len(credits) == 1 else 'are'} not added"
         days = [str(r.get("posting_date") or "") for r in rows.values()]
-        return total, _join(parts), _span(days).strip()
+        return total, over, _span(days).strip(), missing
 
     def scale_line(self, further: list[str]) -> str:
         """Task 63: directly under the opening, how large the case is, from the numbers it already has: the documented
@@ -1505,7 +1533,7 @@ class _Story:
         claims = [f for f in self.mine("amount") if f.doc_kind == "claim_form"]
         receipts = [f for f in self.facts if f.kind == "amount" and f.doc_kind == "expense_receipt"]
         if found:
-            total, over, span = found
+            total, over, span, missing = found
             rows = self.ledger.rows(self.entries)
             if len(rows) == 1 and len(claims) == 1 and len(receipts) == 1 and \
                     {_entry_kind(r) for r in rows.values()} == {"claim"}:
@@ -1519,9 +1547,14 @@ class _Story:
                                  + (f" {span}" if span else ""))
             if not parts:
                 parts.append(f"{total:,.2f} documented over {over}" + (f" {span}" if span else ""))
+            if missing:  # review 4: said, never dropped silently
+                parts.append(f"the amount of {missing} further cited {'entry is' if missing == 1 else 'entries are'} "
+                             "not available")
         elif self.entries:
             n = len(self.entries)
-            parts.append(f"{n} {'entry' if n == 1 else 'entries'} cited")
+            parts.append(f"{n} {'entry' if n == 1 else 'entries'} cited, "
+                         f"{'its amount' if n == 1 else 'their amounts'} not available" if self.ledger is not None
+                         else f"{n} {'entry' if n == 1 else 'entries'} cited")
         more = [e for e in further if e not in self.entries]
         extra = self.documented(more) if more else None
         if more:
@@ -1558,8 +1591,8 @@ class _Story:
         if set(kinds.values()) == {"claim"}:
             return ""  # task 63: a claim's total and its excess over the receipt are the scale line's
         paid, paying = _paid_pairs(rows, kinds)
-        total = sum(a for e, a in amounts.items() if kinds[e] != "invoice" or
-                    str(rows[e].get("document_number") or "") not in paid)
+        amounts = {e: abs(a) for e, a in amounts.items()}
+        total = sum(a for e, a in amounts.items() if e not in paid)
         count = {k: sum(1 for v in kinds.values() if v == k) for k in ("invoice", "payment", "payroll", "claim")}
         parts = []
         if paid:  # task 46: one payment can pay several cited invoices (a batch): count each side as it is
@@ -1575,14 +1608,30 @@ class _Story:
         if count["claim"]:
             parts.append(f"{count['claim']} {_many('expense claim', count['claim'])}")
         line = f"Amount: {total:,.2f} documented over {_join(parts)}{_span(days)}."
-        groups: dict[tuple, list[str]] = {}  # task 50: entries of different checks are not one scheme's total
-        for e in rows:
-            groups.setdefault(tuple(self.entry_tails(e)), []).append(e)
+        groups = self.check_groups(list(rows))  # task 50: entries of different checks are not one scheme's total
         if len(groups) > 1 and all(groups):  # task 63: the total is the scale line's; this line only splits it
-            return "Of the amount: " + "; ".join(
-                f"{sum(amounts[e] for e in es):,.2f} ({_join(es)}) " + (_join(list(tails)) if tails else "the rest")
-                for tails, es in groups.items()) + "."
+            # review 4: an invoice and the payment that settles it are one amount, counted at the invoice (the
+            # obligation each check is about); the split must sum to the Scale amount, or it is not printed
+            parts, split = [], Decimal(0)
+            for checks, es in groups.items():
+                part = sum(amounts[e] for e in es if e not in paying)
+                split += part
+                tails = self.entry_tails(next((e for e in es if e not in paying), es[0]))
+                parts.append(f"{part:,.2f} ({_join(es)}) " + (_join(tails) if tails else "the rest"))
+            found = self.documented(list(rows))
+            if found is None or found[0] != split:
+                return ""
+            return "Of the amount: " + "; ".join(parts) + "."
         return ""
+
+    def check_groups(self, entries: list[str]) -> dict[tuple, list[str]]:
+        """Review 4: the cited entries by the ledger checks that found them (an invoice and its payment under one
+        check are one group, whatever "billed" or "paid" their phrases say)."""
+        groups: dict[tuple, list[str]] = {}
+        for e in entries:
+            key = tuple(dict.fromkeys(c for x, c, _ in self.ledger_findings() if x == e))
+            groups.setdefault(key, []).append(e)
+        return groups
 
     def motive_lines(self) -> list[_Line]:
         """A documented target the cited entries were needed to reach (route B), cited by its records path and row
@@ -1679,7 +1728,8 @@ class _Story:
         if parts:
             people = "any of them" if len(keyed + approved + changed) > 1 else "them"
             if self.gains():
-                out.append(_join(parts) + f"; no document shows {people} arranging the payments.")
+                what = "the payments" if self.paid_entries(self.entries) or self.payments() else "them"
+                out.append(_join(parts) + f"; no document shows {people} arranging {what}.")
             else:  # task 26: no money moved to anyone; what clears them is that they did not make or ask for it
                 out.append(_join(parts) + f"; no document shows {people} making or instructing them.")
         if holders:  # task 63: the holder did receive the money; what no document shows is that they knew
@@ -1697,7 +1747,8 @@ class _Story:
         docs = [d for d in source.split(", ") if d]
         asked = re.match(r"^acted on (?P<who>.+?)'s written request(?: of (?P<day>[\w-]+))?$", reason.strip())
         if asked:
-            acts = sorted((f for fs in self.held.values() for f in fs if f.person_id == pid
+            # review 4: only an act the clearing's own cited documents show (never one from another held document)
+            acts = sorted((f for d in docs for f in self.held.get(d, []) if f.person_id == pid
                            and f.kind in ("changed_by", "entered_by", "prepared_by", "approved_by")),
                           key=lambda f: ((f.date or "")[:16], f.fact_id))
             day = _day_text(asked.group("day") or "")
@@ -1710,9 +1761,10 @@ class _Story:
                 field = (d.get("Field") or f.value or "").lower()
                 record = self.who(d.get("Record") or f.counterparty or "")
                 record = re.sub(rf"\s*\({PARTY_ID}\)", "", record)
-                if f.kind == "changed_by" and "bank" in field and record:
+                record = "" if re.fullmatch(PARTY_ID, record) else record  # an id with no name is no one to name
+                if f.kind == "changed_by" and "bank" in field:
                     what = "expense bank details" if "expense" in field else "bank details"
-                    did = f"updated the {what} of {record}"
+                    did = f"updated the {what}" + (f" of {record}" if record else " on a staff record")
                 elif f.kind == "changed_by" and field and record:
                     did = f"updated the {field.replace('_', ' ')} of {record}"
                 elif f.kind in ("entered_by", "prepared_by") and f.counterparty:
@@ -1965,7 +2017,7 @@ class _Story:
 
     def entry_tails(self, entry: str) -> list[str]:
         tails = list(dict.fromkeys(self.check_words(c, 1, entry) for e, c, _ in self.ledger_findings() if e == entry))
-        billed = [t for t in tails if t.startswith("billed ")]
+        billed = sorted((t for t in tails if t.startswith("billed ")), key=lambda t: "second time" not in t)
         if len(billed) > 1:  # task 63: "billed a second time by a company owned by ...", one verb
             merged = "billed " + " ".join(t.removeprefix("billed ") for t in billed)
             tails = [merged if t == billed[0] else t for t in tails if t not in billed[1:]]
@@ -2119,7 +2171,18 @@ def _qty(value: str) -> str:
     return f"{int(value):,}" if re.fullmatch(r"\d{4,}", value) else value
 
 
-def _hygiene(text: str, pid: str) -> str:
+def _shared_name_ids(people: PeopleGraph | None) -> set[str]:
+    """Review 4 (carbon): the staff whose name another staff member shares: only their "(id)" tells them apart (the
+    board reads the Not to blame line by it), so it is kept in prose."""
+    if people is None:
+        return set()
+    from collections import Counter
+
+    counts = Counter(p.name for p in people.persons() if p.name)
+    return {p.person_id for p in people.persons() if p.name and counts[p.name] > 1}
+
+
+def _hygiene(text: str, pid: str, keep: set[str] = frozenset()) -> str:
     """Task 63: the reader's forms everywhere outside quotations and citations: dates as '28 Feb 2025', amounts with
     thousands separators, addresses with commas, no supplier/customer ids, a person id only at the accused's first
     mention, no bare document id in prose, 'from 130 to 1,930', plural forms, account codes with their names."""
@@ -2129,7 +2192,7 @@ def _hygiene(text: str, pid: str) -> str:
         if m.group(1) == pid and not first["seen"]:
             first["seen"] = True
             return m.group(0)
-        return ""
+        return m.group(0) if m.group(1) in keep and m.group(1) != pid else ""
 
     def prose(seg: str) -> str:
         seg = ISO_DAY.sub(lambda m: _day_text(m.group(1)) or m.group(0), seg)
@@ -2279,7 +2342,7 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     names_now, originals_now = _id_names(people, [case, *also], facts_now), _id_originals(facts_now)
     text = _outside_quotes(text, lambda s: _with_names(_restore_ids(s, facts_now, originals_now), names_now))
     listed = [d for d in dict.fromkeys(DOC_REF.findall(text)) if d in story.allowed][:MAX_DOCUMENTS]
-    return _hygiene(_ids_once(_strip_unlisted(text, set(listed))), case.person_id)
+    return _hygiene(_ids_once(_strip_unlisted(text, set(listed))), case.person_id, _shared_name_ids(people))
 
 
 def unrendered_facts(case: CaseFile, people: PeopleGraph, *, facts: Iterable[Fact] | dict[str, Fact],

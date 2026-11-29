@@ -187,7 +187,7 @@ def test_every_cited_document_is_listed(texts):
 
 GENERIC = re.compile(r"(?:keyed the entries as their job|approved (?:them|the entries) in the ordinary chain|updated the "
                      r"staff records as their job)[^.]*; no document shows (?:any of them|them) (?:arranging the "
-                     r"payments|making or instructing them)\.$|only holds the account; no document shows them "
+                     r"payments|arranging them|making or instructing them)\.$|only holds the account; no document shows them "
                      r"arranging the payments or knowing of them\.$")
 
 
