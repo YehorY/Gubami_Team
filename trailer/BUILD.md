@@ -48,7 +48,7 @@ Output: `trailer/out/audit-clue-noir-practice.mp4` (1920x1080, H.264, AAC, about
      0.5 s brown noise `lowpass 160` with a fast fade, at the Authorize click; music = Lyria bed from the run bar on,
      out 1.2 s before the 2.5 s silence, back softly under the end card; narration lines `adelay`ed to their beats;
      `sidechaincompress=threshold=0.03:ratio=8:attack=30:release=600` ducks the music under the voice;
-     `loudnorm=I=-14:TP=-1.5:LRA=11`
+     `loudnorm=I=-13:TP=-1.5:LRA=11,alimiter=limit=0.89` (one-pass loudnorm lands about 1 dB low on this mix; measured result -14.1 LUFS, peak -0.6 dBFS)
    - mux with `subtitles=<srt>:force_style=...` (Liberation Serif, light text on a translucent black box), `-crf 19`,
      AAC 192k, `+faststart`; then a 1280x720 copy.
 5. **Check**: `ffmpeg -i <mp4> -vf "fps=1/5,scale=640:-1,tile=4x7" -frames:v 1 contact.jpg` and look at every tile.

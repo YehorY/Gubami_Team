@@ -261,7 +261,7 @@ def main() -> None:
     fc.append("[voice]asplit=2[voice_a][voice_key]")
     fc.append("[music0][voice_key]sidechaincompress=threshold=0.03:ratio=8:attack=30:release=600[music]")
     fc.append(f"[voice_a][music][rain][thud]amix=inputs=4:normalize=0:duration=first,atrim=0:{total:.2f},"
-              "loudnorm=I=-14:TP=-1.5:LRA=11[mix]")
+              "loudnorm=I=-13:TP=-1.5:LRA=11,alimiter=limit=0.89:level=false[mix]")
     audio = work / f"{name}.wav"
     run(["ffmpeg", "-v", "error", "-y", *inputs, *vo_inputs, "-filter_complex", ";".join(fc), "-map", "[mix]",
          "-ar", "48000", str(audio)])
