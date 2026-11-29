@@ -92,12 +92,12 @@ def test_cover_skips_flagged_held_and_reversed_entries_and_says_why_in_the_justi
     assert "largest" in clean.reason and clean.reason.endswith(".")
 
 
-def test_cover_follows_the_tiers_and_precedes_the_sweep():
+def test_cover_follows_the_tiers_and_the_sweep():
     leads = [lead("dup-A", "duplicate_payment", ["AP-1"], 0.9, SUP_A)]
     sweep = [{"name": "Corlan Partners", "payments": 3, "total": 9000.0, "preparers": [], "first_entry_id": "WR-1",
               "entry_ids": ["WR-1"], "lookalike": None, "person_prepared": False}]
     picked = plan(leads, [], Held(), 10, signals=Signals(cover=[ASSETS], cover_budget=1, sweep=sweep, sweep_budget=1))
-    assert [c.tier for c in picked] == ["T2", "T_COVER", "T4"]
+    assert [c.tier for c in picked] == ["T2", "T4", "T_COVER"]  # task 51: the blind cover last
     assert [r["units"] for r in budget(picked)] == [0, 1, 0, 1, 1]
     assert [r["tier"] for r in budget(picked)] == ["T1", "T2", "T3", "T4", "T_COVER"]
 
@@ -268,7 +268,7 @@ def test_budgeted_and_gap_tiers_are_not_paused_by_the_breaker():
               "entry_ids": ["WR-1"], "lookalike": None, "person_prepared": False}]
     picked = plan([], [], Held(), 5, signals=Signals(sweep=sweep, sweep_budget=1, cover=[ASSETS], cover_budget=1,
                                                       paused={"T4": "x", "T_COVER": "x"}))
-    assert [c.tier for c in picked] == ["T_COVER", "T4"]
+    assert [c.tier for c in picked] == ["T4", "T_COVER"]
 
 
 def _fact(fid, doc, person=None):
@@ -334,8 +334,11 @@ def test_no_gap_is_bought_that_only_examines_a_person_already_ready_on_the_subje
     leads, entries, kinds = _solved_world()
     same_person_other_case = [case(leads, "dup-A", "p-001", "ready"), case(leads, "fast-A", "p-001", "open", [pf("p-001")])]
     assert plan(leads, same_person_other_case, Held({"AP-1"}), 10, held_kinds=kinds, person_entries=entries) == []
+    # task 51 (gemreview2 carbon 5): another person's open case asking the ready person's file is still served (it
+    # may rule out a household link); tests/test_selector_review2.py
     other_asks_ready = [case(leads, "dup-A", "p-001", "ready"), case(leads, "dup-A", "p-002", "open", [pf("p-001")])]
-    assert plan(leads, other_asks_ready, Held({"AP-1"}), 10, held_kinds=kinds, person_entries=entries) == []
+    assert [c.entry_id for c in plan(leads, other_asks_ready, Held({"AP-1"}), 10, held_kinds=kinds,
+                                     person_entries=entries)] == ["PR-1"]
     rows = skipped(leads, other_asks_ready, Held({"AP-1"}), held_kinds=kinds)
     assert rows is not None  # listing works with solved cases
 

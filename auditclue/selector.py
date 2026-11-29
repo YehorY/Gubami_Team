@@ -17,7 +17,10 @@ Tiers, strictly in this order (task 21):
   own pay entry returns them.
 - T4 payee sweep, only within an explicit budget: unexplained unregistered payees (`sweep_candidates`), person-prepared
   payments and largest totals first, one entry per payee.
-- T_COVER coverage (task 39), only within an explicit budget (`Signals.cover_budget`), served after T3 and before T4:
+- T5 remaining single signals (`Signals.rest_budget`): the free leads T2 does not take, each finder's next (by strength)
+  before any finder's following one.
+- T_COVER coverage (task 39), only within its budget (`Signals.cover_budget`), served last (task 51: a blind look after
+  every tier a signal or an explicit budget asks for):
   entries NO finder flags, from each non-routine stratum of the ledger (`auditclue.cover.strata`: period-end journals,
   person-keyed entries of a system-posted source, fixed-asset additions, stock adjustments, credit notes after the
   year end, property/rent, financing, payables reduced without cash, off-cycle payroll, rarely used sources). Per
@@ -27,14 +30,15 @@ Tiers, strictly in this order (task 21):
 Task 39 rules over all tiers:
 - reversal netting: an entry cleanly reversed (`Signals.reversed`, from `auditclue.cover.reversal_pairs`) is never a
   T2 or T_COVER request (a T2 lead takes another of its entries, or is skipped).
-- circuit breaker: a T2 finder or T1 named in `Signals.paused` is not bought (`breaker_state` decides from the unit
-  outcomes the loop logs: BREAKER_UNITS consecutive dry units pause it). T3 is limited per gap (GAP_LIMIT), T4 and
-  T_COVER by their explicit budgets (`BREAKER_TIERS`).
+- circuit breaker: a T2 finder or a T1 finder pair named in `Signals.paused` is not bought (`breaker_state` decides
+  from the unit outcomes the loop logs: BREAKER_UNITS consecutive dry units pause it; a unit whose documents are not
+  read yet is not dry). T3 is limited per gap (GAP_LIMIT), T4/T5/T_COVER by their budgets (`BREAKER_TIERS`).
+- T1 caps (task 51): a finder pair coinciding no more than chance is no intersection (`_chance_pairs`); at most
+  per_finder(batch) T1 per finder pair in a batch and `Signals.pair_cap` over the run.
+- reversal netting never applies to a period_shift lead (its signal is the reversal).
 - solved: once a person has a ready case, no request is made that only that (subject, person) justifies: a T1/T2 entry
   whose every hypothesis names only people ready on its subject, or a T3 gap that examines a person ready on its
   subject (a T3 request examining another person on it stays).
-- T5 remaining single signals (`Signals.rest_budget`), served last: the free leads T2 does not take, each finder's next
-  before any finder's following one.
 - T3 also asks a booking's companion entry in another source (it cites the booking's document number) for a kind the
   booking's own source did not return - no-cash schemes, once per hypothesis - and, for a case held on a same-name
   question, the person's own file.
@@ -73,7 +77,7 @@ GAP_PRIORITY = 10.0
 GAP_LIMIT = 2  # requests per case gap without a status change; then the gap is parked for an auditor
 CLOSED = {"cleared", "ready", "held"}
 TIERS = ("T1", "T2", "T3", "T4")
-ORDER = ("T1", "T2", "T3", "T_COVER", "T4", "T5")  # the order the tiers are served in
+ORDER = ("T1", "T2", "T3", "T4", "T5", "T_COVER")  # the order the tiers are served in (task 51: blind cover last)
 TIER_NAMES = {"T1": "intersection", "T2": "single strong signal", "T3": "gap closing", "T4": "payee sweep",
               "T_COVER": "coverage", "T5": "remaining single signals"}
 BREAKER_UNITS = 5  # consecutive dry units of one finder/tier before it is paused
@@ -81,14 +85,18 @@ BREAKER_UNITS = 5  # consecutive dry units of one finder/tier before it is pause
 # them on dry units lost Halworth on practice (sweep 24: ready at 60 units without, never with a T3/T4 breaker)
 BREAKER_TIERS = ("T1", "T2")
 PROBE_MAX = 8
-# signals that share one cause count once in T1 (review carbon 2): each of these needs a person's approval of the
-# entry (manual band, split under a limit, own or over-limit approval, and the unregistered payee built from them)
+# signals that share one cause count once in T1 (review carbon 2; task 51: however strong - a strong one is T2's): each
+# of these needs a person's approval of the entry (manual band, split under a limit, own or over-limit approval, and the
+# unregistered payee built from them)
 SIGNAL_FAMILY = {"unregistered_payee": "person approval", "self_approval": "person approval",
                  "approval_over_limit": "person approval", "manual_approval_band": "person approval",
                  "split_under_limit": "person approval"}
 TARGET_TIERS = ("T1", "T2", "T4", "T5")  # tiers whose request opens a target's file (T3 asks named gaps)
-DEPENDENT_FLOOR = 0.5
-COMPANION_LIMIT = 1  # companion-entry requests per hypothesis  # a coincidence within that family counts when one of its leads is at least this strong
+COMPANION_LIMIT = 1  # companion-entry requests per hypothesis
+ACCOMPLICE_LIMIT = 1  # requests per accomplice not examined (task 51: the documents `auditclue.accomplices` names)
+# task 51: a finder pair whose entries coincide no more than CHANCE_LIFT times what their flag rates give at random (in
+# the ledger sources they flag) is no intersection: at 1M lines two broad flags meet on thousands of entries by chance
+CHANCE_LIFT = 2.0
 COVER_KINDS = ["journal_voucher", "entry_correspondence", "approval_record"]
 FAMILY = {  # finder -> scheme family (the probe buys one entry per family)
     "duplicate_payment": "paid twice", "fast_payment": "purchasing", "split_under_limit": "purchasing",
@@ -170,6 +178,9 @@ class Signals:
     cover: list[dict] = field(default_factory=list)
     cover_budget: int = 0
     rest_budget: int = 0  # T5 requests still allowed (the single signals T2 does not take, in rank order)
+    # task 51: T1 requests per finder pair ("a+b") over the run - `pair_used` so far, at most `pair_cap` (0: no cap)
+    pair_cap: int = 0
+    pair_used: dict[str, int] = field(default_factory=dict)
     reversed: dict[str, str] = field(default_factory=dict)
     paused: dict[str, str] = field(default_factory=dict)
 
@@ -300,15 +311,20 @@ def floor(base: dict[str, float]) -> float:
 
 def _yield_order(entries: list[str], wanted: list[str], signals: Signals, *, flagged: set[str] | None = None,
                  earliest: bool = False) -> list[str]:
-    """Entries best first for the kinds wanted: the family that returns most of them, then flagged entries, then (for
-    a person's own entries) the earliest, then the given order."""
+    """Entries best first for the kinds wanted: the family that returns most of them, then (task 51) a family not known
+    to lack the first kind wanted before one whose held documents show it does not return it, then flagged entries,
+    then (for a person's own entries) the earliest, then the given order."""
     want = set(wanted)
+    primary = wanted[0] if wanted else ""
+    learned = set(signals.learned_families)
 
     def key(item):
         index, entry = item
-        kinds = set(signals.family_kinds.get(signals.entry_family.get(entry, ""), ()))
+        family = signals.entry_family.get(entry, "")
+        kinds = set(signals.family_kinds.get(family, ()))
+        lacks = bool(primary) and family in learned and primary not in kinds
         date = signals.entry_date.get(entry, "9999") if earliest and signals.entry_date else ""
-        return (-len(kinds & want), entry not in (flagged or set()), date, index)
+        return (-len(kinds & want), lacks, entry not in (flagged or set()), date, index)
 
     return [e for _, e in sorted(enumerate(entries), key=key)]
 
@@ -435,6 +451,7 @@ class _Cand:
         self.reason = ""
         self.stratum: dict | None = None  # T_COVER: the stratum row (key, label, ...)
         self.preferred = ""  # T_COVER: why the entry was preferred (rare preparer, senior title)
+        self.askers: set[tuple[str, str]] = set()  # T3: (subject key, person) of every case asking this gap
 
 
 def _flag_target(lead: Lead) -> str:
@@ -484,16 +501,58 @@ def _entry_flags(leads: list[Lead], signals: Signals) -> dict[str, dict[str, dic
     return out
 
 
-def _coincide(flags: dict[str, dict]) -> bool:
-    """Whether an entry's flags are two independent signals: two signal families (`SIGNAL_FAMILY`), or two finders
-    of the person-approval family when one of their leads is at least DEPENDENT_FLOOR (review carbon 2: an
-    unregistered-payee lead is built from the same own or over-limit approval, so two weak ones are one signal)."""
-    if len(flags) < 2:
-        return False
-    families = {SIGNAL_FAMILY.get(f, f) for f in flags}
-    if len(families) >= 2:
-        return True
-    return max(float(f.get("strength") or 0.0) for f in flags.values()) >= DEPENDENT_FLOOR
+def pair_key(finders) -> str:
+    return "+".join(sorted(finders))
+
+
+def _independent_pairs(flags: dict[str, dict]) -> list[tuple[str, str]]:
+    """The finder pairs on one entry's flags that are of two signal families (`SIGNAL_FAMILY`: two finders of the
+    person-approval family are one signal however strong; review carbon 2, task 51)."""
+    finders = sorted(flags)
+    return [(a, b) for i, a in enumerate(finders) for b in finders[i + 1:]
+            if SIGNAL_FAMILY.get(a, a) != SIGNAL_FAMILY.get(b, b)]
+
+
+_SIZES: dict[int, tuple[int, Counter]] = {}
+
+
+def _family_sizes(entry_family: dict[str, str]) -> Counter:
+    key = id(entry_family)
+    hit = _SIZES.get(key)
+    if hit is None or hit[0] != len(entry_family):
+        _SIZES.clear()
+        hit = _SIZES[key] = (len(entry_family), Counter(entry_family.values()))
+    return hit[1]
+
+
+def _chance_pairs(flags: dict[str, dict[str, dict]], entry_family: dict[str, str]) -> set[tuple[str, str]]:
+    """Finder pairs whose flags coincide no more than CHANCE_LIFT times the count their flag rates give at random:
+    expected = n_a * n_b / N, N the entries of the ledger sources either flags (`entry_family`; none known: no test)."""
+    if not entry_family:
+        return set()
+    flagged: dict[str, int] = Counter()
+    sources: dict[str, set[str]] = {}
+    together: Counter = Counter()
+    for entry, fl in flags.items():
+        fam = entry_family.get(entry, "")
+        for f in fl:
+            flagged[f] += 1
+            sources.setdefault(f, set()).add(fam)
+        if len(fl) >= 2:
+            together.update(_independent_pairs(fl))
+    sizes = _family_sizes(entry_family)
+    out = set()
+    for (a, b), k in sorted(together.items()):
+        population = sum(sizes.get(fam, 0) for fam in sources[a] | sources[b])
+        if population and k <= CHANCE_LIFT * flagged[a] * flagged[b] / population:
+            out.add((a, b))
+    return out
+
+
+def _coincide(flags: dict[str, dict], chance: set[tuple[str, str]] = frozenset()) -> bool:
+    """Whether an entry's flags are two independent signals: a pair of finders of two signal families that coincides
+    more often than chance (`_chance_pairs`)."""
+    return len(flags) >= 2 and any(p not in chance for p in _independent_pairs(flags))
 
 
 class _MemoHeld:
@@ -527,6 +586,7 @@ class _Ctx:
         self.strong = strong_leads(leads)
         self.thresholds = finder_thresholds(leads)
         self.flags = _entry_flags(leads, self.signals)
+        self.chance = _chance_pairs(self.flags, self.signals.entry_family)
         self.reversed = self.signals.reversed
         hyp_by_id = {h.hypothesis_id: h for h in self.hyps}
         self.solved = {(subject_key(hyp_by_id.get(c.hypothesis_id, c.hypothesis), self.lead_map), c.person_id)
@@ -548,7 +608,7 @@ def _t1(ctx: _Ctx) -> list[_Cand]:
             by_target.setdefault(flag["target"], {}).setdefault(finder, set()).add(entry)
     coincide: dict[str, list[str]] = {}
     for entry in sorted(ctx.flags):
-        if not _coincide(ctx.flags[entry]):
+        if not _coincide(ctx.flags[entry], ctx.chance):
             continue
         targets = sorted({f["target"] for f in ctx.flags[entry].values()})
         target = max(targets, key=lambda t: (sum(1 for f in ctx.flags[entry].values() if f["target"] == t), t))
@@ -580,6 +640,8 @@ def _t1(ctx: _Ctx) -> list[_Cand]:
         cand = _Cand(pick, "T1", (-len(entries), -best_share, -strongest, target))
         cand.score = round(len(entries) + best_share, 4)
         cand.target = target
+        cand.finder = pair_key(f for pair in _independent_pairs(ctx.flags[pick]) if pair not in ctx.chance
+                               for f in pair)
         cand.hyps = [h for h in sorted(hyps, key=lambda h: (-_strength(h), h.hypothesis_id)) if not ctx.closed(h)]
         cand.lead_ids = list(dict.fromkeys(fl["lead_id"] for fl in ctx.flags[pick].values() if fl["lead_id"]))
         cand.signals = [{"finder": f, "lead_id": ctx.flags[pick][f]["lead_id"],
@@ -621,8 +683,8 @@ def _t2(ctx: _Ctx) -> list[_Cand]:
         if key in seen:
             continue
         fresh = [e for e in lead.entry_ids if not ctx.held.held(e)]
-        netted = [e for e in fresh if e in ctx.reversed]
-        fresh = [e for e in fresh if e not in ctx.reversed]
+        netted = [e for e in fresh if _netted(e, lead, ctx)]
+        fresh = [e for e in fresh if not _netted(e, lead, ctx)]
         if not fresh:
             if netted:
                 ctx.dropped.append({"entry_id": netted[0], "tier": "T2", "rule": "reversed", "lead_id": lead_id,
@@ -645,6 +707,13 @@ def _t2(ctx: _Ctx) -> list[_Cand]:
     return out
 
 
+NETTING_EXEMPT = ("period_shift",)  # a finder whose signal IS the reversal (cut-off): its entries are never netted
+
+
+def _netted(entry: str, lead: Lead, ctx: "_Ctx") -> bool:
+    return entry in ctx.reversed and lead.pattern not in NETTING_EXEMPT
+
+
 def _rest_order(ctx: _Ctx) -> list[str]:
     """Free ledger leads T2 does not take (not strong), best first: each finder's next lead before any finder's
     following one (rank within its finder, then strength), so one noisy finder cannot hold the rest back."""
@@ -654,9 +723,11 @@ def _rest_order(ctx: _Ctx) -> list[str]:
             by_finder.setdefault(lead.pattern, []).append(lead)
     keyed = []
     for pattern, items in by_finder.items():
-        for rank, lead in enumerate(sorted(items, key=lambda x: (-x.strength, x.lead_id))):
-            if lead.lead_id not in ctx.strong:
-                keyed.append(((rank, -lead.strength, lead.lead_id), lead.lead_id))
+        # rank among the leads T2 does not take (task 51: counting the strong ones put a finder's best remaining lead
+        # behind every other finder's first, however weak)
+        rest = [x for x in sorted(items, key=lambda x: (-x.strength, x.lead_id)) if x.lead_id not in ctx.strong]
+        for rank, lead in enumerate(rest):
+            keyed.append(((rank, -lead.strength, lead.lead_id), lead.lead_id))
     return [lead_id for _, lead_id in sorted(keyed)]
 
 
@@ -672,7 +743,7 @@ def _t5(ctx: _Ctx) -> list[_Cand]:
         key = subject_key(h, ctx.lead_map)
         if key in seen:
             continue
-        fresh = [e for e in lead.entry_ids if not ctx.held.held(e) and e not in ctx.reversed]
+        fresh = [e for e in lead.entry_ids if not ctx.held.held(e) and not _netted(e, lead, ctx)]
         if not fresh:
             continue
         seen.add(key)
@@ -699,11 +770,12 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
     orders: dict[str, list[str]] = {}
     for c in cases:
         identity = _identity_gap(c, ctx)
-        if c.status in CLOSED and not identity:
+        accomplice = _accomplice_gaps(c, ctx)
+        if c.status in CLOSED and not identity and not accomplice:
             continue
         h = hyps.get(c.hypothesis_id, c.hypothesis)
         if c.status in CLOSED:  # held only on a name the documents cannot tie to the person: their own file decides
-            gaps = identity
+            gaps = identity + accomplice
         else:
             gaps = None
         order = orders.get(h.hypothesis_id)
@@ -711,12 +783,14 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
             order = orders[h.hypothesis_id] = _ordered_entries(h, ctx.lead_map)
         if gaps is None:
             gaps = _gaps(c, h, order, ctx.held, ctx.held_kinds, ctx.person_entries, ctx.parked, ctx.lead_map)
-            gaps += _companion_gaps(c, h, ctx)
+            gaps += _companion_gaps(c, h, ctx) + accomplice
         for entries, kind, subject, key in gaps:
+            asker = (subject_key(h, ctx.lead_map), c.person_id)
             if key in by_key:
                 cand = by_key[key]
                 if h.hypothesis_id not in {x.hypothesis_id for x in cand.hyps}:
                     cand.hyps.append(h)
+                cand.askers.add(asker)
                 continue
             if kind == "knowledge":
                 wanted, pick = ["entry_correspondence", "entry_change_history"], entries[0]
@@ -725,15 +799,23 @@ def _t3(ctx: _Ctx) -> list[_Cand]:
             elif subject.startswith("party:"):
                 wanted = [kind]
                 pick = _yield_order(entries, wanted, ctx.signals)[0]
+            elif subject.startswith("accomplice:"):
+                wanted, pick = [kind], entries[0]
             else:
-                wanted = [kind] + [k for k in PERSON_FILE_KINDS if kind in PERSON_FILE_KINDS and k != kind]
+                # the person-file kinds that come with a pay entry, less those already held (task 51: a held personnel
+                # file made a claim entry that returns only it look as good as a pay entry)
+                have = ctx.held_kinds.get(f"person:{subject}", set())
+                wanted = [kind] + [k for k in PERSON_FILE_KINDS if kind in PERSON_FILE_KINDS and k != kind
+                                   and k not in have]
                 pick = _yield_order(entries, wanted, ctx.signals, earliest=True)[0]
             cand = _Cand(pick, "T3", (c.status != "strong_candidate", -_strength(h), key))
             cand.score = round(GAP_PRIORITY + _strength(h), 4)
             cand.finishing, cand.gap_key = (c, kind, subject, key), key
+            cand.askers = {asker}
             cand.hyps = [h]
             cand.lead_ids = [r.lead_id for r in h.leads if pick in r.entry_ids] or h.lead_ids[:1]
-            cand.target = subject if subject.startswith(("party:", "companion:")) else f"person:{subject}"
+            cand.target = subject if subject.startswith(("party:", "companion:")) else \
+                f"person:{subject.removeprefix('accomplice:')}"
             reason = next((str(r.get("reason") or "") for r in c.document_requests if r.get("kind") == kind
                            and r.get("subject_person") == subject), "")
             held_parts = sorted({comp.name for comp in c.components})
@@ -761,6 +843,46 @@ def _identity_gap(c: CaseFile, ctx: _Ctx) -> list[tuple[list[str], str, str, str
         return []
     entries = [e for e in ctx.person_entries(c.person_id) if not ctx.held.held(e)]
     return [(entries, kind, c.person_id, key)] if entries else []
+
+
+def _accomplice_gaps(c: CaseFile, ctx: _Ctx) -> list[tuple[list[str], str, str, str]]:
+    """Task 51: a second person of a pair that `auditclue.accomplices` could not examine (`not_examined`) with the
+    documents that would settle it: the first settle document not held - its own entry, else the person's own pay or
+    claim entry for a file kind, else an entry of the party - once per person (ACCOMPLICE_LIMIT)."""
+    out = []
+    order = None
+    for v in c.accomplices or []:
+        pid = str(v.get("person_id") or "")
+        if v.get("classification") != "not_examined" or not pid:
+            continue
+        key = f"accomplice|{pid}"
+        if ctx.parked.get(key, 0) >= ACCOMPLICE_LIMIT or any(g[3] == key for g in out):
+            continue
+        for s in v.get("settle") or []:
+            kind, entry = str(s.get("kind") or ""), str(s.get("entry_id") or "")
+            person, party = str(s.get("subject_person") or ""), str(s.get("subject_party") or "")
+            if not kind:
+                continue
+            if entry:
+                if not ctx.held.held(entry):
+                    out.append(([entry], kind, f"accomplice:{pid}", key))
+                    break
+                continue
+            if person and ctx.person_entries is not None:
+                if kind in ctx.held_kinds.get(f"person:{person}", set()):
+                    continue
+                entries = [e for e in ctx.person_entries(person) if not ctx.held.held(e)]
+                if entries:
+                    out.append((entries, kind, person, key))
+                    break
+                continue
+            if party:
+                if order is None:
+                    order = [e for e in _ordered_entries(c.hypothesis, ctx.lead_map) if not ctx.held.held(e)]
+                if order:
+                    out.append((order, kind, f"party:{party}", key))
+                    break
+    return out
 
 
 def _companion_gaps(c: CaseFile, h: Hypothesis, ctx: _Ctx) -> list[tuple[list[str], str, str, str]]:
@@ -953,6 +1075,10 @@ def _reason(cand: _Cand, ctx: _Ctx) -> str:
             return (f"Entry {cand.entry_id} cites the document of entry {held} of {subject} from another part of the "
                     f"books; the {kind.replace('_', ' ')} that {held}'s own paperwork lacked should come with it, "
                     f"which the case against {who} over {words} still needs.")
+        if person.startswith("accomplice:"):
+            other = person.removeprefix("accomplice:")
+            return (f"Entry {cand.entry_id} of {subject} should return the {kind.replace('_', ' ')} that would settle "
+                    f"whether {other} acted with {who} over {words}; their part is not examined yet.")
         if person.startswith("party:"):
             return (f"Entry {cand.entry_id} of {subject} should return the {kind.replace('_', ' ')} of "
                     f"{person.removeprefix('party:')}, which the case against {who} over {words} still needs.")
@@ -976,17 +1102,24 @@ def _reason(cand: _Cand, ctx: _Ctx) -> str:
 
 
 def breaker_key(tier: str, finder: str = "") -> str:
-    """The circuit-breaker unit of a request: a T2 request's finder, otherwise its tier ('' for a tier the breaker
-    does not pause, see BREAKER_TIERS)."""
+    """The circuit-breaker unit of a request: a T2 request's finder, a T1 request's finder pair ("T1:a+b"; task 51:
+    one noisy pair must not pause every intersection), otherwise its tier ('' for a tier the breaker does not pause,
+    see BREAKER_TIERS)."""
     if tier not in BREAKER_TIERS:
         return ""
-    return finder if tier == "T2" and finder else tier
+    if tier == "T1":
+        return f"T1:{finder}" if finder else "T1"
+    return finder if finder else tier
 
 
 def choice_breaker_key(choice: "Choice | dict") -> str:
     tier = choice.tier if isinstance(choice, Choice) else str(choice.get("tier") or "")
     j = choice.justification if isinstance(choice, Choice) else (choice.get("justification") or {})
+    if j.get("breaker"):
+        return str(j["breaker"])
     signals = j.get("signals") or []
+    if tier == "T1":
+        return breaker_key(tier, pair_key(str(x.get("finder") or "") for x in signals if x.get("finder")))
     return breaker_key(tier, str(signals[0].get("finder") or "") if signals else "")
 
 
@@ -995,13 +1128,20 @@ def _solved_only(cand: _Cand, ctx: _Ctx) -> str:
     if not ctx.solved or cand.tier in ("T4", "T_COVER"):
         return ""
     if cand.tier == "T3":
-        c, kind, subject, _ = cand.finishing
-        h = cand.hyps[0]
-        examined = c.person_id if (kind == "knowledge" or subject.startswith(("party:", "companion:")) or not subject) \
-            else subject
-        key = subject_key(h, ctx.lead_map)
-        if (key, examined) in ctx.solved:
-            return f"{examined} already has a ready case on {key}; this gap only examines them again"
+        c, kind, subject, gap = cand.finishing
+        key = subject_key(cand.hyps[0], ctx.lead_map)
+        if gap.startswith("accomplice|"):  # the second person of a pair is examined, whoever asks
+            examined = gap.removeprefix("accomplice|")
+            if (key, examined) in ctx.solved:
+                return f"{examined} already has a ready case on {key}; this gap only examines them again"
+            return ""
+        # task 51 (review carbon 5): a gap stays while any case asking it is of a person not ready on its subject (an
+        # open case of a second person may need the ready person's file to rule out a household link)
+        askers = cand.askers or {(key, c.person_id)}
+        if all(a in ctx.solved for a in askers):
+            names = ", ".join(sorted({p for _, p in askers}))
+            return f"{names} already {'has' if len(askers) == 1 else 'have'} a ready case on {key}; this gap only " \
+                   f"examines them again"
         return ""
     if not cand.hyps:
         return ""
@@ -1019,7 +1159,9 @@ def _solved_only(cand: _Cand, ctx: _Ctx) -> str:
 def _tiered(leads, cases, held, held_kinds, person_entries, parked, signals) -> tuple[_Ctx, list[_Cand]]:
     ctx = _Ctx(leads, cases, held, held_kinds, person_entries, parked, signals)
     out, seen = [], set()
-    for tier, build in (("T1", _t1), ("T2", _t2), ("T3", _t3), ("T_COVER", _tcover), ("T4", _t4), ("T5", _t5)):
+    builders = {"T1": _t1, "T2": _t2, "T3": _t3, "T4": _t4, "T5": _t5, "T_COVER": _tcover}
+    for tier in ORDER:
+        build = builders[tier]
         for cand in sorted(build(ctx), key=lambda c: c.rank):
             if cand.entry_id in seen:
                 continue
@@ -1049,6 +1191,8 @@ def _choice(cand: _Cand, ctx: _Ctx) -> Choice:
     }
     if cand.note:
         justification["note"] = cand.note
+    if breaker_key(cand.tier, cand.finder):
+        justification["breaker"] = breaker_key(cand.tier, cand.finder)
     return Choice(entry_id=cand.entry_id, hypothesis_id=hyp_ids[0], lead_ids=list(dict.fromkeys(cand.lead_ids)),
                   score=round(cand.score, 4), reason=cand.reason, expected_document_kinds=list(cand.expected),
                   hypothesis_ids=list(dict.fromkeys(hyp_ids)), finishing=cand.finishing is not None,
@@ -1056,13 +1200,15 @@ def _choice(cand: _Cand, ctx: _Ctx) -> Choice:
 
 
 def _select(cands: list[_Cand], ctx: _Ctx, n: int, batch: int) -> list[_Cand]:
-    """Up to n candidates in tier order: one per hypothesis, at most per_finder(batch) T2 per finder, T4 within the
-    sweep budget."""
+    """Up to n candidates in tier order: one per hypothesis, at most per_finder(batch) T2 per finder and T1 per finder
+    pair (and `pair_cap` T1 per pair over the run), T4/T_COVER/T5 within their budgets."""
     out: list[_Cand] = []
     hyps: set[str] = set()
     targets: set[str] = set()
     finders: dict[str, int] = {}
+    pairs: dict[str, int] = {}
     sweep = cover = rest = 0
+    cap, used = ctx.signals.pair_cap, ctx.signals.pair_used
     for cand in cands:
         if len(out) >= n:
             break
@@ -1077,6 +1223,11 @@ def _select(cands: list[_Cand], ctx: _Ctx, n: int, batch: int) -> list[_Cand]:
             rest += 1
         if cand.tier == "T2" and finders.get(cand.finder, 0) >= per_finder(batch):
             continue
+        if cand.tier == "T1":
+            mine = pairs.get(cand.finder, 0)
+            if mine >= per_finder(batch) or (cap and used.get(cand.finder, 0) + mine >= cap):
+                continue
+            pairs[cand.finder] = mine + 1
         if cand.tier == "T4":
             if sweep >= ctx.signals.sweep_budget:
                 continue
@@ -1262,11 +1413,12 @@ def plan(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *,
     parked = dict(parked or {})
     signals = signals or Signals()
     budget, cover, rest = signals.sweep_budget, signals.cover_budget, signals.rest_budget
+    pair_used = dict(signals.pair_used)
     out: list[Choice] = []
     first = True
     while len(out) < n:
         step_signals = Signals(**{**signals.__dict__, "sweep_budget": budget, "cover_budget": cover,
-                                  "rest_budget": rest})
+                                  "rest_budget": rest, "pair_used": dict(pair_used)})
         found = batch(leads, cases, sim, min(batch_size, n - len(out)), strategy=strategy, seed=seed,
                       held_kinds=held_kinds, person_entries=person_entries, parked=parked, signals=step_signals,
                       probe=probe and first and strategy == "utility")
@@ -1284,7 +1436,15 @@ def plan(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, n: int, *,
                 cover -= 1
             if choice.tier == "T5":
                 rest -= 1
+            if choice.tier == "T1":
+                pair = choice_pair(choice)
+                pair_used[pair] = pair_used.get(pair, 0) + 1
     return out
+
+
+def choice_pair(choice: "Choice | dict") -> str:
+    """The finder pair of a T1 request (the key `Signals.pair_used` counts)."""
+    return choice_breaker_key(choice).removeprefix("T1:")
 
 
 def skipped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
@@ -1330,10 +1490,13 @@ def skipped(leads: list[Lead], cases: list[CaseFile], gateway: HeldLike, *,
     return out
 
 
-def breaker_state(events: list[dict], units: int = BREAKER_UNITS) -> dict[str, str]:
-    """Breaker key -> why it is paused, from the unit outcomes in order: `{"key", "productive"}` per requested unit,
-    `{"unpause": key}` when a human resumes it. A key is paused after `units` consecutive dry units (no established
-    contradiction and no new own-act fact on any case); a productive unit or an unpause resets its count."""
+def breaker_state(events: list[dict], units: int = BREAKER_UNITS, *,
+                  credited: set[str] | None = None) -> dict[str, str]:
+    """Breaker key -> why it is paused, from the unit outcomes in order: `{"key", "productive", "entry_id"}` per
+    requested unit, `{"unpause": key}` when a human resumes it. A key is paused after `units` consecutive dry units (no
+    established contradiction, no new own-act fact and no follow-up request on any case); a productive unit or an
+    unpause resets its count. Task 51: a unit whose documents are not read yet (`productive` None) is not counted, and
+    a unit in `credited` (its documents are cited by a case now) counts as productive."""
     streak: dict[str, int] = {}
     for ev in events:
         if ev.get("unpause"):
@@ -1342,18 +1505,50 @@ def breaker_state(events: list[dict], units: int = BREAKER_UNITS) -> dict[str, s
         key = str(ev.get("key") or "")
         if not key:
             continue
-        streak[key] = 0 if ev.get("productive") else streak.get(key, 0) + 1
+        good = ev.get("productive") or (credited is not None and ev.get("entry_id") in credited)
+        if "productive" in ev and ev["productive"] is None and not good:
+            continue  # pending: its documents are not on disk or not read
+        streak[key] = 0 if good else streak.get(key, 0) + 1
     if units <= 0:
         return {}
     return {k: f"paused: {k} after {n} dry units (resume with --unpause {k})"
             for k, n in sorted(streak.items()) if n >= units}
 
 
-def unit_productive(entry_docs: set[str], before: list[CaseFile], after: list[CaseFile], facts: dict) -> bool:
-    """Whether one requested unit produced an established contradiction or a new own-act fact on any case: a
-    component citation that is new after the batch, of a fact read from this entry's documents, that is a
-    contradiction, or a fact that names the case's own person (resolved)."""
+def unit_productive(entry_docs: set[str], before: list[CaseFile], after: list[CaseFile], facts: dict, *,
+                    entry_id: str = "", followups: set[str] | None = None) -> bool:
+    """Whether one requested unit produced an established contradiction, a new own-act fact or a follow-up request on
+    any case: a component citation that is new after the batch, of a fact read from this entry's documents, that is a
+    contradiction, or a fact that names the case's own person (resolved); (task 51: the first hop of a two-step L1/L2
+    link establishes nothing yet) a new role citing such a fact of the case's own person; a new document request
+    raised by this entry's documents (the request names one of them, or the case holds one); or the entry in
+    `followups` (the loop: a T3 link check it opened)."""
     from auditclue.roles import resolved
+
+    if entry_id and followups and entry_id in followups:
+        return True
+
+    def role_cites(cases):
+        return {(c.person_id, c.hypothesis_id, r.role, fid) for c in cases for r in c.roles for fid in r.fact_ids}
+
+    for person, _, _, fid in sorted(role_cites(after) - role_cites(before)):
+        fact = facts.get(fid)
+        if fact is not None and fact.document_id in entry_docs and resolved(fact) and fact.person_id == person:
+            return True
+
+    def asks(c):
+        return {(str(r.get("kind")), str(r.get("subject_person") or r.get("subject_party") or ""))
+                for r in getattr(c, "document_requests", None) or []}
+
+    old = {(c.person_id, c.hypothesis_id): asks(c) for c in before}
+    for c in after:
+        new = asks(c) - old.get((c.person_id, c.hypothesis_id), set())
+        if not new:
+            continue
+        if set(c.received) & entry_docs or any(
+                str(r.get("document_id") or "") in entry_docs for r in c.document_requests
+                if (str(r.get("kind")), str(r.get("subject_person") or r.get("subject_party") or "")) in new):
+            return True
 
     def cites(cases):
         out = set()

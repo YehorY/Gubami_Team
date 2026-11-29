@@ -41,6 +41,7 @@ from auditclue.people import PeopleGraph
 from auditclue.roles import established, resolved
 from auditclue.selector import Choice, Signals, Strategy, batch as select_batch, ranking, subject_key, why_stopped
 from auditclue.selector import BREAKER_UNITS, batch_ranked, breaker_state, choice_breaker_key, unit_productive
+from auditclue.selector import _link_gap, choice_pair
 
 STEPS_LOG = "steps.jsonl"
 REFUSED_LOG = "refused.jsonl"
@@ -50,11 +51,16 @@ ALL_REFUSED_BATCHES = 2  # consecutive batches whose every entry was refused bef
 MISMATCH_PROGRESS = 0.3  # a new mismatch at least this severe is progress
 # automatic budgets of the tiers that spend when the reasons above run out (task 39, training suite: companies with few
 # leads left 70-100% of the units unspent): up to two coverage picks per ledger stratum found (at most AUTO_COVER_MAX)
-# and AUTO_REST of the single signals T2 does not take. Both are bought last; `cover_budget=0` / `rest_budget=0` turn
-# them off.
+# and one look at every finder's best lead T2 does not take (task 51: at least AUTO_REST, at most a tenth of the unit
+# cap). They are served after T1-T3 and the explicit sweep, T5 (a signal) before T_COVER (a blind look); an explicit
+# `cover_budget` / `rest_budget` is authoritative (0 turns a tier off).
 AUTO_COVER_PER_STRATUM = 2
 AUTO_COVER_MAX = 12
 AUTO_REST = 5
+AUTO_REST_CAP_SHARE = 0.1
+# task 51: T1 requests of one finder pair over the run, at most max(BREAKER_UNITS, T1_PAIR_BATCHES * batch)
+T1_PAIR_BATCHES = 2
+BLIND_TIERS = ("T4", "T5", "T_COVER")  # budgeted looks without a case reason: a dry batch of only these is not counted
 
 
 class StepResult(BaseModel):
@@ -317,14 +323,42 @@ class Investigation:
             self.cover_strata, self.reversed = found["strata"], found["reversed"]
             if self._cover_auto:
                 self.cover_budget = min(AUTO_COVER_MAX, AUTO_COVER_PER_STRATUM * len(self.cover_strata))
+            self._auto_rest()
             entries = sorted({e for lead in self.leads for e in lead.entry_ids})
             self.companions = cover.companions(self.db, entries)
             self.cover_notes = list(found["notes"]) + [
                 f"{len(found['reversed'])} entries cleanly reversed are not requested by T2/T_COVER; "
-                f"{len(found['kept'])} revenue reversal(s) across a period end kept"]
+                f"{len(found['kept'])} profit-raising reversal(s) across a period end kept (cut-off)"]
         except Exception as exc:  # noqa: BLE001
             self.cover_strata, self.reversed = [], {}
             self.notes.append(f"selector: coverage strata not loaded ({type(exc).__name__}: {str(exc)[:160]})")
+
+    def _auto_rest(self) -> None:
+        """Task 51: the automatic T5 budget is one look at every finder that has a lead T2 does not take, at least
+        AUTO_REST and at most AUTO_REST_CAP_SHARE of the unit cap (never below AUTO_REST)."""
+        if not self._rest_auto:
+            return
+        from auditclue.cases import ledger_finder, strong_leads
+
+        strong = strong_leads(self.leads)
+        finders = {lead.pattern for lead in self.leads if ledger_finder(lead.pattern) and lead.lead_id not in strong}
+        cap = int(AUTO_REST_CAP_SHARE * self.gateway.unit_cap) if self.gateway.unit_cap else len(finders)
+        self.rest_budget = max(AUTO_REST, min(len(finders), cap))
+
+    def pair_cap(self) -> int:
+        return max(BREAKER_UNITS, T1_PAIR_BATCHES * self.batch)
+
+    def pair_used(self) -> dict[str, int]:
+        """T1 requests per finder pair so far, from the step log (task 51)."""
+        used: dict[str, int] = {}
+        for row in self._log_lines():
+            if row.get("type", "step") != "step":
+                continue
+            requested = set(row.get("requested") or [])
+            for c in row.get("choices") or []:
+                if c.get("tier") == "T1" and c.get("entry_id") in requested:
+                    used[choice_pair(c)] = used.get(choice_pair(c), 0) + 1
+        return used
 
     def reload_counts(self) -> None:
         """Budgets used and gap requests, again from the step log (after `finish_open_steps` wrote the steps a crash
@@ -345,7 +379,19 @@ class Investigation:
         return out
 
     def paused(self) -> dict[str, str]:
-        return breaker_state(self.unit_events(), self.breaker_units)
+        return breaker_state(self.unit_events(), self.breaker_units, credited=self._credited())
+
+    def _credited(self) -> set[str]:
+        """Task 51: requested entries whose documents a case's components or roles cite now (a unit judged dry when its
+        documents arrived - the first hop of a two-step link - that a later document made count)."""
+        cited = {d for c in self.cases for comp in c.components for d in comp.document_ids}
+        facts = {f.fact_id: f.document_id for f in self.facts}
+        cited |= {facts[fid] for c in self.cases for comp in c.components for fid in comp.fact_ids if fid in facts}
+        cited |= {facts[fid] for c in self.cases for r in c.roles for fid in r.fact_ids if fid in facts}
+        if not cited:
+            return set()
+        return {e for record in self.gateway.log() for e in record.get("entry_ids") or []
+                if any(d.get("document_id") in cited for d in record.get("documents") or [])}
 
     def unpause(self, key: str) -> None:
         """Resume a paused finder or tier (a human decision, logged)."""
@@ -416,7 +462,8 @@ class Investigation:
                        companions=self.companions,
                        cover=self.cover_strata, cover_budget=max(0, self.cover_budget - self.cover_used),
                        rest_budget=max(0, self.rest_budget - self.rest_used),
-                       reversed=self.reversed, paused=self.paused())
+                       reversed=self.reversed, paused=self.paused(), pair_cap=self.pair_cap(),
+                       pair_used=self.pair_used())
 
     def _load_parked(self) -> dict[str, int]:
         counts: dict[str, int] = {}
@@ -540,6 +587,20 @@ class Investigation:
                 out.append(row)
         return out
 
+    def replay_pending(self) -> list[str]:
+        """Task 51 (review neon 7 / carbon 8): a crash mid-request leaves an open intent in pbc.pending.jsonl; it is
+        replayed (same key, free if it was served) before the step log closes the crashed step, so that step records
+        what it bought. A failure is a note: the gateway replays it before its next request anyway."""
+        from auditclue.pbc import PbcError
+
+        if self.dry_run or not hasattr(self.gateway, "replay_pending"):
+            return []
+        try:
+            return self.gateway.replay_pending()
+        except PbcError as exc:
+            self.notes.append(f"pending request not replayed on restart: {str(exc)[:200]}")
+            return []
+
     def finish_open_steps(self) -> list[int]:
         """Steps with an intent line but no completion (a crash or interrupt after choosing): finish them from
         the logs without a new request. Their documents were read by `prepare()`."""
@@ -595,6 +656,7 @@ class Investigation:
         with self._timed(timing, "motives"):
             self._load_motives()
         with self._timed(timing, "download"):
+            self.replay_pending()
             self.download_errors = self.fetch_missing()
         with self._timed(timing, "read"):
             self.facts = self._read()
@@ -711,6 +773,7 @@ class Investigation:
                            "choices": choice_rows, "units_before": units_before, "ranking_before": before_rank})
         before = self._statuses()
         cases_before = list(self.cases)
+        links_before = self._link_asks()
         known_docs = {f.document_id for f in self.facts}
         known_facts = {f.fact_id for f in self.facts}
         known_mismatches = {(m.check, m.description) for m in self.mismatches}
@@ -753,7 +816,7 @@ class Investigation:
                 self.rest_used += 1
             if c.tier == "T_COVER" and c.entry_id in requested:
                 self.cover_used += 1
-        outcomes = self._unit_outcomes(choices, requested, cases_before)
+        outcomes = self._unit_outcomes(choices, requested, cases_before, self._followups(links_before, requested))
         after = self._statuses()
         changes = []
         for key, case in after.items():
@@ -789,18 +852,45 @@ class Investigation:
             self.export()
         return result
 
-    def _unit_outcomes(self, choices: list[Choice], requested: list[str], cases_before: list[CaseFile]) -> list[dict]:
-        """Task 39: per requested unit, whether its documents produced an established contradiction or a new own-act
-        fact on any case (`auditclue.selector.unit_productive`), keyed for the circuit breaker."""
+    def _link_asks(self) -> set[tuple[str, str]]:
+        """(person, hypothesis) of every case whose L1/L2 link check (`selector._link_gap`) is open now."""
+        held, kinds = self._held(), self.held_kinds()
+        lead_map = {lead.lead_id: lead for lead in self.leads}
+        return {(c.person_id, c.hypothesis_id) for c in self.cases if c.roles
+                and _link_gap(c, c.hypothesis, held, kinds, lead_map) is not None}
+
+    def _followups(self, links_before: set[tuple[str, str]], requested: list[str]) -> set[str]:
+        """Task 51: requested entries of a hypothesis whose L1/L2 link check this batch opened (a T3 follow-up)."""
+        opened = self._link_asks() - links_before
+        if not opened:
+            return set()
+        hyps = {h for _, h in opened}
+        wanted = set(requested)
+        return {e for c in self.cases if c.hypothesis_id in hyps for e in c.hypothesis.entry_ids if e in wanted}
+
+    def _unit_outcomes(self, choices: list[Choice], requested: list[str], cases_before: list[CaseFile],
+                       followups: set[str] | None = None) -> list[dict]:
+        """Task 39: per requested unit, whether its documents produced an established contradiction, a new own-act
+        fact or a follow-up request on any case (`auditclue.selector.unit_productive`), keyed for the circuit breaker.
+        Task 51: a unit with a document not on disk or not read yet is pending (`productive` None), never dry."""
         docs: dict[str, set[str]] = {}
         for record in self.gateway.log():
             entries = record.get("entry_ids") or []
             if len(entries) == 1:
                 docs.setdefault(entries[0], set()).update(d.get("document_id") for d in record.get("documents") or [])
         facts = {f.fact_id: f for f in self.facts}
-        return [{"entry_id": c.entry_id, "key": choice_breaker_key(c),
-                 "productive": unit_productive(docs.get(c.entry_id, set()), cases_before, self.cases, facts)}
-                for c in choices if c.entry_id in requested]
+        read = {f.document_id for f in self.facts}
+        out = []
+        for c in choices:
+            if c.entry_id not in requested:
+                continue
+            mine = docs.get(c.entry_id, set())
+            productive = unit_productive(mine, cases_before, self.cases, facts, entry_id=c.entry_id,
+                                         followups=followups)
+            if not productive and (c.entry_id in self._missing or any(d not in read for d in mine)):
+                productive = None
+            out.append({"entry_id": c.entry_id, "key": choice_breaker_key(c), "productive": productive})
+        return out
 
     def _progress(self, before: dict, after: dict, changes: list[dict], known_facts: set[str],
                   known_mismatches: set) -> dict[str, int]:
@@ -870,7 +960,12 @@ class Investigation:
                     break
                 continue
             refused = []
-            dry = [] if any(result.progress.values()) else dry + [{"step": result.step, **result.progress}]
+            tiers = [c.get("tier") for c in result.choices if c.get("entry_id") in result.requested]
+            blind = bool(tiers) and all(t in BLIND_TIERS for t in tiers)
+            if any(result.progress.values()):
+                dry = []
+            elif not blind:  # task 51: a batch of budgeted blind looks only is bounded by its budgets, not counted
+                dry = dry + [{"step": result.step, **result.progress}]
             if len(dry) >= self.dry_batches:
                 if self._missing:
                     self._stop("downloads pending", f"{len(dry)} consecutive batches without progress while "

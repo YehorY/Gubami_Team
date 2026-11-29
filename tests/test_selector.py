@@ -472,7 +472,7 @@ def test_every_planned_request_has_a_justification(leads):
 def test_a_t1_entry_follows_the_finders_own_order_on_ties():
     wires = ["WR-03", "WR-09", "WR-05"]
     leads = [lead("self-W", "self_approval", wires, 0.6, "Ferrow Counsel", request="WR-09"),
-             lead("unreg-W", "unregistered_payee", wires, 0.55, "Ferrow Counsel", request="WR-09")]
+             lead("dup-W", "duplicate_payment", wires, 0.55, "Ferrow Counsel", request="WR-09")]
     assert leads[0].entry_ids[0] == "WR-03"  # the helper keeps the given order; the request entry is named apart
     leads[0].entry_ids = ["WR-09", "WR-03", "WR-05"]
     choice = next_request(leads, [], FakeGateway())

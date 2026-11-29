@@ -91,7 +91,7 @@ def test_the_l1_follow_up_is_planned_after_the_first_document_arrives():
 
 # neon 6: a lead naming several counterparties stamped all its entries with the first one
 def test_a_lead_naming_several_payees_does_not_mask_another_payees_intersection():
-    over = lead("ol-1", "approval_over_limit", ["E-1", "E-2"], 0.55, None)
+    over = lead("ol-1", "fast_payment", ["E-1", "E-2"], 0.55, None)  # (task 51: a finder of another signal family)
     over.counterparties = [SUP_A, "Brask Studio"]
     sweep = [dict(SWEEP[0], first_entry_id="E-2", entry_ids=["E-2"])]
     choice = next_request([over], [], Held({"E-1"}), held_kinds={"supplier-001": {"supplier_invoice"}},
@@ -107,10 +107,11 @@ def test_two_weak_dependent_signals_are_no_intersection():
     picks = plan([u, s, strong], [], Held(), 1)
     assert picks[0].entry_id == "EC-1"
     assert "WR-1" not in {c.entry_id for c in plan([u, s, strong], [], Held(), 10)}
-    # a dependent pair with a lead at the floor stays an intersection (the practice Holwick case)
+    # task 51 (gemreview2 carbon 2): a dependent pair is one signal however strong (practice's Holwick, no culprit, was
+    # kept in T1 by a 0.5 floor that let every strong split or payee lead skip T2's decile)
     u2 = lead("unreg-H", "unregistered_payee", ["WR-7"], 0.5, "Holwick Estates LLC")
     o2 = lead("over-H", "approval_over_limit", ["WR-7"], 0.32, "Holwick Estates LLC")
-    assert (next_request([u2, o2], [], Held()).entry_id, next_request([u2, o2], [], Held()).tier) == ("WR-7", "T1")
+    assert next_request([u2, o2], [], Held()) is None or next_request([u2, o2], [], Held()).tier != "T1"
 
 
 # carbon 4: one batch bought several entries of one target through different tiers
