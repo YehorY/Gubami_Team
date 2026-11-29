@@ -68,7 +68,7 @@ def test_the_instructed_preparer_prepared_the_unsupported_entry_on_the_superiors
     assert case.accomplice_of["kind"] == "instructed_preparer"
     assert text.splitlines()[0] == (
         f"Ola H. Ledger (p-211), accountant, prepared the journal entry {entry}, which the documents do not support, "
-        f"on the written instruction of Sam K. Chief (p-220) [corr-{entry}, jv-{entry}].")
+        f"on the written instruction of Sam K. Chief [corr-{entry}, jv-{entry}].")  # task 63: one id, the accused's
     assert "confirmed what the documents contradict" not in text and "together with" not in text
     assert text.endswith(
         "The documents show that Ola H. Ledger prepared the journal entry on Sam K. Chief's written instruction and "
@@ -83,7 +83,7 @@ def test_the_instructed_preparer_of_three_journals_names_each_entry_and_cites_in
     first = text.splitlines()[0]
     assert first.startswith(
         "Inge P. Marwood (p-94903), assistant controller, prepared the journal entries GJ-9-4910, GJ-9-4911 and "
-        "GJ-9-4912, which the documents do not support, on the written instruction of Ottilie V. Brandt (p-94901) [")
+        "GJ-9-4912, which the documents do not support, on the written instruction of Ottilie V. Brandt [")
     assert "d-msg-GJ-9-4910" in first and "d-jv-GJ-9-4910" in first
     assert ("The documents show that Inge P. Marwood prepared the journal entries on Ottilie V. Brandt's written "
             "instruction and the record that contradicts them; that Inge P. Marwood knew the booking was unsupported "
@@ -95,7 +95,7 @@ def test_the_instructing_superior_as_primary_names_the_preparer_who_booked_it_on
     (case, text, unrendered), e = reserve[0]["p-220"], reserve[1]
     entry = e["release"]
     assert case.accomplice_of is None
-    assert f"Ola H. Ledger (p-211) prepared the journal entry {entry} on Sam K. Chief's written instruction [" in text
+    assert f"Ola H. Ledger prepared the journal entry {entry} on Sam K. Chief's written instruction [" in text
     line = next(ln for ln in text.splitlines() if "on Sam K. Chief's written instruction" in ln)
     assert f"jv-{entry}" in line and f"corr-{entry}" in line
     assert unrendered == []

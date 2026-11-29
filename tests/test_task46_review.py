@@ -278,9 +278,9 @@ BATCH = [
 def test_a_batch_payment_of_two_cited_invoices_counts_no_negative_payments():
     case, facts, _ = ta.routed_case()
     s = story(case, facts, BATCH)
-    line = s.amount_line()
+    line = s.scale_line([])  # task 63: the total is the scale line's
     assert "-1" not in line
-    assert line == "Amount: 300.00 documented over 2 invoices and their payment (1 Feb–10 Feb 2025)."
+    assert line.startswith("Scale: 300.00 documented over 2 invoices and their payment (1 Feb–10 Feb 2025)")
     assert "It happened twice between 1 Feb 2025 and 10 Feb 2025." in s.why()  # two invoices, paid together
 
 
@@ -288,7 +288,7 @@ def test_claims_next_to_payments_are_named_in_the_amount():
     case, facts, _ = ta.routed_case()
     rows = [BATCH[2], {"entry_number": "EC-5", "posting_date": "2025-02-12", "source": "Expense Claims",
                        "document_number": "EC-5", "memo": "Expense claim EC-5 employee 700001", "amount": "40"}]
-    assert "1 expense claim" in story(case, facts, rows).amount_line()
+    assert "1 expense claim" in story(case, facts, rows).scale_line([])  # task 63: in the scale line
 
 
 # ------------------------------------------------------------------ server 4: a withdrawn finding never buries others
@@ -464,11 +464,16 @@ def test_task50_each_cleared_person_keeps_their_own_source_and_an_uncited_reason
     case, facts, around = ta.routed_case()
     case.received += ["doc-gr3", "doc-gr4"]
     facts += [fact(d, "goods_receipt", "logged_by", [ta.ROUTED_PAY], label="Logged by", value="x") for d in ("doc-gr3", "doc-gr4")]
+    # task 63: each log names its order and day, so each clearing says which delivery it is about
+    facts += [fact(d, "goods_receipt", "logged_by", [ta.ROUTED_PAY], p, label="Logged by", counterparty=po,
+                   date=day) for d, p, po, day in (("doc-gr3", CLERK, "PO-3", "2025-03-03"),
+                                                   ("doc-gr4", ta.APPROVER, "PO-4", "2025-03-04"))]
     case.accomplices = [_verdict(CLERK, "Odo T. Marrick", "logged the delivery for stores", "doc-gr3"),
                         _verdict(ta.APPROVER, "Basil K. Thorne", "logged the delivery for stores", "doc-gr4"),
                         _verdict(GHOST, "Kenji Q. Shade", "approved it as their job", "")]
     blame = accuse.write_reasoning(case, people(), facts=facts, around=around).split("Not to blame:", 1)[1]
-    assert "logged the delivery for stores [doc-gr3, doc-gr4]." in blame
+    assert "Odo T. Marrick logged the delivery on order PO-3 for stores on 3 Mar 2025 [doc-gr3]." in blame
+    assert "Basil K. Thorne logged the delivery on order PO-4 for stores on 4 Mar 2025 [doc-gr4]." in blame
     assert "approved it as their job" not in blame
 
 

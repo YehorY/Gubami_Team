@@ -73,26 +73,31 @@ def mixed_case():
 def test_each_entry_follows_its_own_check_in_the_opening_the_entries_and_the_amount():
     case, facts, ledger = mixed_case()
     text = accuse.write_reasoning(case, people(), facts=facts, ledger=ledger)
-    assert text.splitlines()[0] == (f"Lior S. Benwick (p-90001), HR business partner, had the same goods billed and paid a "
-                                    f"second time, and had the company pay {SUP}, which the registry shows is owned by "
-                                    "their partner, without declaring the interest.")
-    assert f"- {E1}: the invoice INV-55-A of {SUP} for 4000.00, billed a second time and paid to a company owned by " \
+    # task 63: only invoices are cited, so the money is billed, not paid
+    assert text.splitlines()[0] == (f"Lior S. Benwick (p-90001), HR business partner, had the same goods billed a "
+                                    f"second time, and had the company buy from {SUP}, which the registry shows is owned "
+                                    "by their partner, without declaring the interest.")
+    assert text.splitlines()[1].startswith("Scale: 10,000.00 documented over 2 invoices (20 Mar–2 Jun 2025)")
+    assert f"- {E1}: the invoice INV-55-A of {SUP} for 4,000.00, billed a second time by a company owned by " \
            "their partner" in text
-    assert f"- {E2}: the invoice INV-80 of {SUP} for 6000.00, paid to a company owned by their partner" in text
+    assert f"- {E2}: the invoice INV-80 of {SUP} for 6,000.00, billed by a company owned by their partner" in text
     assert "billed a second time" not in text.split(f"- {E2}:", 1)[1].split("\n", 1)[0]
-    assert (f"Of this, 4,000.00 ({E1}) billed a second time and paid to a company owned by their partner; 6,000.00 ({E2}) "
-            "paid to a company owned by their partner.") in text
+    assert (f"Of the amount: 4,000.00 ({E1}) billed a second time by a company owned by their partner; 6,000.00 ({E2}) "
+            "billed by a company owned by their partner.") in text
+    assert "It happened" not in text  # task 63: entries of two different checks are not one thing repeated
     assert accuse.unrendered_facts(case, people(), facts=facts, ledger=ledger) == []
 
 
 def test_an_undisclosed_related_party_reads_like_the_worked_example_each_line_cited_by_its_own_document():
     case, facts, ledger = mixed_case()
     lines = ta.numbered(accuse.write_reasoning(case, people(), facts=facts, ledger=ledger))
-    assert any(ln.endswith(f"{SUP} was paid 4,000.00 on the purchase order that Lior S. Benwick requested [doc-po1].")
+    # task 63: the order's own figure, never "paid" without a payment; the register as the company records hold it
+    assert any(ln.endswith(f"The purchase order that Lior S. Benwick requested gives 4,000.00 for {SUP} [doc-po1].")
                for ln in lines)
     assert any(ln.endswith(f"The company registry names Mei R. Oaks as owner of {SUP}; Lior S. Benwick's personnel file "
-                           "lists Mei R. Oaks as their partner [doc-reg, doc-pf].") for ln in lines)
-    assert any(ln.endswith(f"Lior S. Benwick declared no interest in {SUP} on the disclosures register.") for ln in lines)
+                           "lists Mei R. Oaks as partner [doc-reg, doc-pf].") for ln in lines)
+    assert any(ln.endswith(f"The disclosures register in the company records has no timely entry for Lior S. Benwick "
+                           f"declaring an interest in {SUP}.") for ln in lines)
     assert sum("The company registry names" in ln for ln in lines) == 1  # said once, not once per payment
     assert any(f"bills again what {E0} billed" in ln and "(p-90001, HR" not in ln for ln in lines)
 
@@ -126,10 +131,10 @@ def test_a_reserve_release_says_what_the_ledger_shows_and_the_entry_is_the_journ
     assert text.splitlines()[0].endswith("had a reserve released into profit at a period end although the ledger shows "
                                          "no cost was ever charged against it.")
     assert (f"{E1} on 30 Sep 2025 (the last day of 2025-Q3) releases 300,000.00 of 2300 Contingencies into 6100 Fees "
-            "(voucher JV-9, reason 'no longer required'); 2300 Contingencies was built by 2 journal(s) totalling "
+            "(voucher JV-9, reason 'no longer required'); 2300 Contingencies was built by 2 journals totalling "
             "800,000.00 (GJ-1, GJ-2) and no invoice or payment ever used it [doc-jv].") in text
     assert "No written instruction" not in text
-    assert f"- {E1}: the journal entry of 300000.00 on 30 Sep 2025 ('Release of contingencies'), a reserve released " \
+    assert f"- {E1}: the journal entry of 300,000.00 on 30 Sep 2025 ('Release of contingencies'), a reserve released " \
            "into profit [doc-jv]." in text
 
 

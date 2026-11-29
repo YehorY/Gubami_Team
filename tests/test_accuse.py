@@ -719,7 +719,7 @@ def test_reasoning_order_did_then_documents_then_not_an_error_then_not_to_blame(
     case, facts, clerk = two_leg_case()
     _, text = built(case, facts, clerk)
     did, shows = text.index("Lior S. Benwick created the staff records"), text.index("own payslip")
-    knew, blame = text.index("Why this is not an error:"), text.index("Odo T. Marrick (p-90002) keyed")
+    knew, blame = text.index("Why this is not an error:"), text.index("Odo T. Marrick keyed")
     assert did < shows < knew < blame
     assert "Further documents" not in text
 
@@ -737,7 +737,7 @@ def test_names_not_internal_ids():
     known = {p.person_id for p in people().persons()}
     for rid in set(re.findall(r"p-9000\d", outside_quotes)) & known:
         assert re.search(r"[A-Z][a-z]+ [A-Z]\. [A-Z][a-z]+ \(" + rid + r"[,)]", outside_quotes), rid
-    assert "Kenji Q. Shade (p-90004)" in outside_quotes
+    assert "Kenji Q. Shade" in outside_quotes and "p-90004" not in outside_quotes  # task 63: the name, no id
 
 
 def test_compact_mode_keeps_the_act_and_every_leg():
@@ -747,7 +747,7 @@ def test_compact_mode_keeps_the_act_and_every_leg():
     text = accuse._template(case, people(), by_id, entries, [], [clerk], [], None, compact=4)
     assert "Lior S. Benwick created the staff records" in text and "ACCT-555" in text and "p-90005" in text
     assert "own payslip" in text  # the tie between the person and the money stays
-    assert "Odo T. Marrick (p-90002) keyed the entries as their job" in text  # shortened, not dropped
+    assert "Odo T. Marrick keyed the entries as their job" in text  # shortened, not dropped (task 63: no id)
 
 
 def test_a_forbidden_word_in_a_quote_drops_the_sentence_not_letters():
@@ -934,7 +934,7 @@ def test_references_are_unambiguous():
     case, facts, clerk, _ = judged_case()
     _, text = built(case, facts, clerk)
     assert "household contact" not in text and "their household" not in text.split("Why this is not an error:")[0]
-    assert "Kenji Q. Shade (p-90004)" in text and "p-90004's" not in text
+    assert "Kenji Q. Shade" in text and "p-90004" not in text  # task 63: other people by name only
 
 
 def test_one_sentence_on_extent_from_the_ledger():
@@ -943,7 +943,8 @@ def test_one_sentence_on_extent_from_the_ledger():
                            "source": "Payroll", "document_number": f"PAYSLIP-8{i}",
                            "memo": f"Payroll employee 700004"} for i in range(3)]
     text = accuse.write_reasoning(case, people(), facts=facts, around=[clerk], ledger=accuse.ListLedger(rows))
-    assert re.search(r"the ledger shows (3|three) further", text), text
+    # task 63: the extent is in the scale line, as unexamined ledger entries of the same pattern
+    assert re.search(r"the ledger has (3|three) further entries of the same pattern", text.split("\n")[1]), text
     payload = accuse.build_payload(case, people(), text, facts=facts, received=set(case.received),
                                    ledger=accuse.ListLedger(rows))
     assert not set(payload["transaction_ids"]) & {"PR-080", "PR-081", "PR-082", "PR-0000"}
@@ -1097,7 +1098,8 @@ def test_t22_sections_are_present_and_in_order():
     heads = ["What the records show:", "Why this is not an error:", "Entries:", "Not to blame:"]
     where = [text.index(h) for h in heads]
     assert where == sorted(where), where
-    opening = text[:where[0]].strip()
+    opening, scale = text[:where[0]].strip().split("\n")  # task 63: the scale line right under the opening
+    assert scale.startswith("Scale: ")
     assert opening.startswith("Lior S. Benwick (p-90001), HR business partner, ")
     assert len(accuse._sentences(opening)) == 1 and opening.endswith(".")  # one sentence
     assert "Mei R. Oaks" in opening and "Brackwell Tools Ltd" in opening
@@ -1124,7 +1126,7 @@ def test_t22_every_cited_document_sits_next_to_a_fact():
 def test_t22_the_persons_words_are_quoted_verbatim_and_in_full():
     text = routed_reasoning()
     assert f'"{ROUTED_WORDS}"' in text
-    assert "On 9 Feb 2025 Lior S. Benwick wrote to Odo T. Marrick (p-90002): " in text
+    assert "On 9 Feb 2025 Lior S. Benwick wrote to Odo T. Marrick: " in text
 
 
 def test_t22_no_forbidden_or_internal_words_and_no_raw_rows():
@@ -1148,14 +1150,15 @@ def test_t22_change_log_row_as_a_sentence():
 
 def test_t22_the_tie_between_person_and_money():
     text = routed_reasoning()
-    assert "The account holder record for ACCT-777 names Mei R. Oaks, at 12 Quarry Lane; Eastmere [doc-ah]." in text
+    assert "The account holder record for ACCT-777 names Mei R. Oaks, at 12 Quarry Lane, Eastmere [doc-ah]." in text
     assert "Lior S. Benwick's personnel file names Mei R. Oaks as partner, at the same address [doc-pf]." in text
 
 
 def test_t22_names_first_with_their_id_then_by_name_only():
     text = outside_quotes(routed_reasoning())
-    for rid in ("p-90001", "p-90002", SUPPLIER):
-        assert text.count(f"({rid}") == 1, rid
+    assert text.count("(p-90001") == 1  # task 63: the accused person's id once, at the first mention
+    for rid in ("p-90002", SUPPLIER):  # task 63: no other internal id in prose
+        assert text.count(f"({rid}") == 0, rid
     assert re.search(r"(?<![\w(-])supplier-90010", text) is None  # never a bare id
 
 
@@ -1163,14 +1166,14 @@ def test_t22_entries_each_with_what_it_is():
     text = routed_reasoning()
     entries = text.split("Entries:", 1)[1].split("Not to blame:", 1)[0]
     assert "AP-0101: the entry for Brackwell Tools Ltd [doc-pi]" in entries  # no ledger row: kind unknown
-    assert "AP-0102: the payment of 1200.00 to Brackwell Tools Ltd on 1 Mar 2025 [doc-bs]" in entries  # its bank row
+    assert "AP-0102: the payment of 1,200.00 to Brackwell Tools Ltd on 1 Mar 2025 [doc-bs]" in entries  # its bank row
 
 
 def test_t22_not_to_blame_and_the_look_alike_with_its_records_path():
     text = routed_reasoning()
     blame = text.split("Not to blame:", 1)[1]
     assert "Odo T. Marrick" in blame and "Basil K. Thorne" in blame
-    assert ("Kenji Q. Shade (p-90004) also has an interest in Brackwell Tools Ltd, but declared it on the disclosures "
+    assert ("Kenji Q. Shade also has an interest in Brackwell Tools Ltd, but declared it on the disclosures "
             "register on 8 Jun 2024 [disclosures/all.csv row 4].") in blame
 
 
@@ -1186,7 +1189,7 @@ def test_t22_why_it_is_not_an_error():
     text = routed_reasoning()
     why = text.split("Why this is not an error:", 1)[1].split("Entries:", 1)[0]
     assert "Lior S. Benwick changed the bank details personally, and the money went to an account of their household." in why
-    assert len(accuse._sentences(why.strip())) <= 2
+    assert len(accuse._sentences(why.strip())) <= 3  # task 63: the act, the words, then the repetition
 
 
 def test_t22_asked_and_kept_it():
@@ -1204,7 +1207,7 @@ def test_t22_asked_and_kept_it():
                                 route="told_or_asserted"))
     case.received.append("doc-mail")
     _, text = built(case, facts, clerk)
-    assert f'On 11 Oct 2025 Odo T. Marrick (p-90002) wrote to Lior S. Benwick: "{asked}" [doc-mail].' in text
+    assert f'On 11 Oct 2025 Odo T. Marrick wrote to Lior S. Benwick: "{asked}" [doc-mail].' in text
     assert f'On 12 Oct 2025 Lior S. Benwick replied: "{words}" [doc-mail].' in text
     assert "The same messages were sent again on 11 Dec 2025 and 12 Dec 2025 [doc-mail]." in text
     assert "Lior S. Benwick was asked about it twice and stood by it each time." in text
@@ -1228,7 +1231,7 @@ def test_t22_approvals_recorded_in_another_name_make_that_person_the_trap():
     case.received += ["doc-ap0", "doc-ap1"]
     text = accuse.write_reasoning(case, people(), facts=facts, around=around)
     assert ("On 14 Jan 2025 and 17 Jan 2025 Lior S. Benwick changed the approval of entries AP-0101 and AP-0102 from "
-            "pending to approved as Basil K. Thorne (p-90003) [doc-ap0, doc-ap1].") in text
+            "pending to approved as Basil K. Thorne [doc-ap0, doc-ap1].") in text
     assert ("Basil K. Thorne's name is on the approvals, but the change log shows Lior S. Benwick recorded them "
             "[doc-ap0, doc-ap1].") in text
 
@@ -1261,7 +1264,7 @@ def test_t22_a_promoted_finding_keeps_its_ending():
     text = accuse.write_reasoning(case, people(), facts=facts, around=around, promotion=promo)
     ending = accuse.judgement_sentence(case, promo, "Lior S. Benwick")
     assert text.endswith("\n" + ending) and text.endswith(accuse.own_words(promo.reason))
-    assert text.count("judgement") == 1 and len(text) <= accuse.MAX_REASONING
+    assert text.count("is the auditor's") == 1 and len(text) <= accuse.MAX_REASONING  # task 63: one conclusion
 
 
 def test_t22_length_pressure_keeps_the_words_and_the_tie():
@@ -1353,7 +1356,7 @@ def test_t22b_a_payee_on_no_list_is_not_owed_money():
     text = accuse.write_reasoning(case, people(), facts=facts)
     opening = text.split("\n", 1)[0]
     assert opening == ("Lior S. Benwick (p-90001), HR business partner, paid company money to a payee named Larkspur "
-                       "Counsel whose bank account was their own payroll account.")
+                       "Counsel whose bank account was Benwick's own payroll account.")
     assert "owed to" not in text
     assert ("The payee setup record for ACCT-888 gives no address and was set up from a payee setup form; the first "
             "payment into the account, on 27 Jan 2025, was Lior S. Benwick's own payslip PAYSLIP-2025-01-1 "
@@ -1362,7 +1365,7 @@ def test_t22b_a_payee_on_no_list_is_not_owed_money():
 
 def test_t22b_a_listed_payee_is_still_owed_the_money():
     opening = routed_reasoning().split("\n", 1)[0]
-    assert "had payments owed to Brackwell Tools Ltd (supplier-90010) paid into" in opening
+    assert "had payments owed to Brackwell Tools Ltd paid into" in opening  # task 63: no supplier id in prose
 
 
 def test_t22b_the_whole_message_body_is_quoted():
@@ -1441,7 +1444,7 @@ def motive_case(summary_ref):
 
 def test_t22c_a_target_motive_cites_its_records_file_by_path_and_row():
     text = motive_case("covenant_certificate/FY2025.csv row 2")
-    assert ("Lior S. Benwick certifies, is measured by or is paid on covenant net leverage (FY2025); without the cited "
+    assert ("Lior S. Benwick is measured against covenant net leverage (FY2025); without the cited "
             "entries the threshold would have been missed [covenant_certificate/FY2025.csv row 2].") in text
     assert "()" not in text and "[]" not in text
 
@@ -1465,18 +1468,19 @@ def test_t22c_cleared_people_with_their_reason_and_source_ahead_of_the_generic_s
                                         "(payments)")]
     text = accuse.write_reasoning(case, people(), facts=facts, around=around)
     blame = text.split("Not to blame:", 1)[1]
-    cleared = ("Basil K. Thorne (p-90003): approved under a delegation from Ines Q. Dorr valid on 1 of 1 approval "
-               "date(s) (payments) [delegations/all.csv row 3].")
+    cleared = ("Basil K. Thorne approved under a delegation from Ines Q. Dorr valid on 1 of 1 approval "
+               "date (payments) [delegations/all.csv row 3].")
     assert cleared in blame and blame.index(cleared) < blame.index("keyed the entries as their job")
-    assert "Basil K. Thorne approved" not in blame  # not listed again in the generic sentence
+    assert "Basil K. Thorne approved them" not in blame and "Basil K. Thorne approved the entries" not in blame  # not
+    # listed again in the generic sentence
 
 
 def test_t22c_amount_of_invoices_and_their_payments_counted_once():
     case, facts, around = routed_with_entry_documents()
     text = accuse.write_reasoning(case, people(), facts=facts, around=around, ledger=accuse.ListLedger(ROUTED_LEDGER))
-    amount = [ln for ln in text.splitlines() if ln.startswith("Amount:")]
-    assert amount == ["Amount: 500.00 documented over 1 invoice and its payment (20 Feb–1 Mar 2025)."]
-    assert text.index("Entries:") < text.index("Amount:")
+    scale = text.splitlines()[1]  # task 63: the total is the scale line's, right under the opening
+    assert scale.startswith("Scale: 500.00 documented over 1 invoice and its payment (20 Feb–1 Mar 2025)")
+    assert "Amount:" not in text
 
 
 def test_t22c_amount_is_left_out_when_the_ledger_cannot_be_read():
@@ -1504,4 +1508,4 @@ def test_t22c_amount_of_an_overclaim_is_the_excess_and_the_claim_total():
     rows = [{"entry_number": GHOST_PAY, "posting_date": "2025-04-29", "source": "Expense Claims",
              "document_number": "EC-1", "memo": "Expense claim EC-1 employee 700001", "amount": "239.94"}]
     text = accuse.write_reasoning(case, people(), facts=facts, around=[clerk], ledger=accuse.ListLedger(rows))
-    assert "Amount: 25.22 above the receipt, on expense claim EC-1 of 239.94 in all." in text.splitlines()
+    assert text.splitlines()[1].startswith("Scale: 25.22 claimed above the receipt, on expense claim EC-1 of 239.94")

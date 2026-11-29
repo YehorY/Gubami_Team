@@ -67,6 +67,25 @@ def _rows(db: chs.Session, table: str, columns: dict[str, set[str]]) -> list[dic
     return [json.loads(line) for line in data.splitlines()]
 
 
+def _register_paths(db: chs.Session, columns: dict[str, set[str]]) -> dict[str, str]:
+    """Task 63: register -> its path in the records zip, as the records index lists it (`disclosures` ->
+    `disclosures/all.csv`), only for a register table that was loaded; {} when there is no index."""
+    out: dict[str, str] = {}
+    if "records_index" not in columns:
+        return out
+    for row in _rows(db, "records_index", columns):
+        path, kind = str(row.get("path") or "").strip(), str(row.get("kind") or "").strip()
+        if not path or not re.fullmatch(r"[\w./-]+\.\w+", path) or ".." in path:
+            continue
+        for register in ("disclosures", "delegations", "authority_matrix"):
+            if register in columns and (kind == register or path.split("/", 1)[0] == register):
+                best = out.get(register)
+                key = (not path.endswith("/all.csv"), not path.endswith(".csv"), path)
+                if best is None or key < (not best.endswith("/all.csv"), not best.endswith(".csv"), best):
+                    out[register] = path
+    return out
+
+
 def parse_limit(text: str) -> Decimal | None:
     """'250000.00' -> Decimal, 'Unlimited' -> Infinity, anything else -> None."""
     cleaned = (text or "").replace(",", "").replace("$", "").strip()
@@ -90,6 +109,7 @@ class PeopleGraph:
         for person in persons:
             self._by_name.setdefault(normalise(person.name), []).append(person)
         self.register_problems: dict[str, str] = {}  # register -> why it is present but cannot be read
+        self.register_paths: dict[str, str] = {}  # task 63: register -> the records-zip path it was read from
         self.disclosures, problem = read_disclosures(list(disclosures), self._person_of)
         if problem:
             self.register_problems["disclosures"] = problem
@@ -128,6 +148,7 @@ class PeopleGraph:
         problem = access_rights_problem(columns.get("access_rights"))
         if problem:
             graph.register_problems["access_rights"] = problem
+        graph.register_paths = _register_paths(db, columns)
         for register, why in sorted(graph.register_problems.items()):
             print(f"WARNING: the {register} register is present but cannot be read ({why}); it is NOT read as "
                   f"empty: every case it could clear is HELD until someone reads it", file=sys.stderr)

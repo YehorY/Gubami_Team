@@ -473,13 +473,19 @@ def _title(title: str) -> str:
 
 
 def _money(value) -> str:
-    """'1695.4' -> '1695.40' (as written when it is not a number)."""
+    """'1695.4' -> '1,695.40' (task 63: thousands separators; as written when it is not a number)."""
     from decimal import Decimal, InvalidOperation
 
     try:
-        return f"{Decimal(str(value).replace(',', '')):.2f}"
+        number = Decimal(str(value).replace(',', ''))
+        return f"{number:,.2f}" if number.is_finite() else str(value or "").strip()
     except (InvalidOperation, ValueError):
         return str(value or "").strip()
+
+
+def _addr(value) -> str:
+    """Task 63: an address as a reader writes it ('7454 Quarry Lane; Eastmere' -> '7454 Quarry Lane, Eastmere')."""
+    return re.sub(r"\s*;\s*", ", ", str(value or "").strip())
 
 
 def _entry_kind(row: dict | None) -> str:
@@ -527,6 +533,18 @@ def _span(days: list[str]) -> str:
     if days[0][:4] == days[-1][:4]:
         first = first.rsplit(" ", 1)[0]
     return f" ({first}–{last})"
+
+
+def _surname(name: str, others: Iterable[str] = ()) -> str:
+    """Task 63: 'Callum E. Northwood' -> 'Northwood'; the full name when another person the text can name (`others`)
+    has that surname."""
+    parts = (name or "").split()
+    if len(parts) < 2:
+        return name or ""
+    last = parts[-1]
+    if any((o or "").split()[-1:] == [last] and not _same(o, name) for o in others):
+        return name
+    return last
 
 
 def _poss(name: str) -> str:
@@ -611,6 +629,9 @@ class _Story:
                     if i not in self.subject:
                         self.subject[i] = c.hypothesis.subject_name or self.who(c.hypothesis.subject_id)
                         raw.append(f)
+        # task 63: the surname after the first mention, unless another person of these facts shares it
+        named = [self.names.get(f.person_id or "", "") for f in raw] + [f.subject_name or "" for f in raw]
+        self.short = _surname(self.name, named)
         self.on_doc: dict[str, list[Fact]] = {}
         for f in raw:
             self.on_doc.setdefault(f.document_id, []).append(f)
@@ -805,6 +826,8 @@ class _Story:
             refs = list(dict.fromkeys(f.counterparty for f in facts if f.counterparty))[:3]
             shown = [f for f in facts if f.counterparty in refs] or facts[:3]
             payees = _join(self.payee(f) for f in shown)
+            if not payees.strip() or _acct_of(payees) == account:  # task 63: no name, or the account as its name
+                payees = "an unlisted payee"
             n = len(refs)
             self.used.update(f.fact_id for f in shown)
             if doc_kind == "payslip":
@@ -870,7 +893,7 @@ class _Story:
                     holder, holder_addr = name, (addr.value if addr else "")
                     self.used.update([f.fact_id] + ([addr.fact_id] if addr else []))
                     lines.append(_Line(f"The account holder record for {account} names {self.who(name)}"
-                                       + (f", at {holder_addr}" if holder_addr else ""), [f.document_id]))
+                                       + (f", at {_addr(holder_addr)}" if holder_addr else ""), [f.document_id]))
                     break
             keyed_name, keyed_addr, keyed = "", "", []
             for f in self.facts:
@@ -891,7 +914,7 @@ class _Story:
                         or _same(addr, keyed_addr)):
                     continue
                 where = ", at the same address" if _same(addr, holder_addr) or _same(addr, keyed_addr) else \
-                    (f", at {addr}" if addr else "")
+                    (f", at {_addr(addr)}" if addr else "")
                 rel = f.value or "household contact"
                 self.used.add(f.fact_id)
                 lines.append(_Line(f"{self.name}'s personnel file names {contact} as {rel}{where}", [f.document_id]))
@@ -900,7 +923,7 @@ class _Story:
                 break
             if keyed and (not holder or keyed_addr and not _same(keyed_addr, holder_addr)):
                 parts = ([f"the name {keyed_name}"] if keyed_name and not _same(keyed_name, holder) else []) + \
-                        ([f"the address {keyed_addr}"] if keyed_addr else [])
+                        ([f"the address {_addr(keyed_addr)}"] if keyed_addr else [])
                 if parts:
                     self.used.update(f.fact_id for f in keyed)
                     lines.append(_Line(f"The payee setup for {account} gives {_join(parts)}", self.docs(keyed),
@@ -908,7 +931,7 @@ class _Story:
             for f in home:
                 if _same(f.value, holder_addr) or _same(f.value, keyed_addr):
                     self.used.add(f.fact_id)
-                    lines.append(_Line(f"{self.name}'s personnel file gives {f.value} as their home address",
+                    lines.append(_Line(f"{self.name}'s personnel file gives {_addr(f.value)} as their home address",
                                        [f.document_id], weight=2 if tie else 0))  # with a household tie: detail
                     tie = tie or "home"
                     break
@@ -918,17 +941,25 @@ class _Story:
                 for f in registered[:1]:
                     self.used.add(f.fact_id)
                     whose = _poss(payees[0]) if len(payees) == 1 else "the payee's"
-                    lines.append(_Line(f"The {_kind(f.doc_kind)} gives {whose} registered address as {f.value}",
+                    lines.append(_Line(f"The {_kind(f.doc_kind)} gives {whose} registered address as {_addr(f.value)}",
                                        [f.document_id]))
             setup = self.setup_line(account)
+            pay_lines: list[tuple[_Line, str]] = []  # task 63: the former payroll account's records, said once
             if setup is not None:
                 lines.append(setup)
+                pay_lines.append((setup, setup.text.replace(f"The payee setup record for {account} gives",
+                                                            "its payee setup record gives", 1)
+                                  .replace("; the first payment into the account", ", and the first payment into it")))
             own = [f for f in self.mine("payee_account") if _acct_of(f.value) == account and f.doc_kind == "payslip"]
             if own:
                 refs = [f.counterparty for f in own if f.counterparty]
                 self.used.update(f.fact_id for f in own)
                 lines.append(_Line(f"{self.name}'s own {_many('payslip', len(own))} {_join(refs)} sent their pay to "
                                    f"{account}".replace("  ", " "), self.docs(own)))
+                said = setup is not None and refs and all(r in setup.text for r in refs)
+                pay_lines.append((lines[-1], "" if said else  # the setup clause already names that payslip
+                                  f"{_poss(self.short)} own {_many('payslip', len(own))} {_join(refs)} "
+                                  f"paid into it".replace("  ", " ")))
                 tie = tie or "own"
             for f in self.mine("bank_account"):
                 if f.doc_kind != "bank_change_history" or _acct_of(f.value) != account:
@@ -945,6 +976,9 @@ class _Story:
                     text = f"{self.name}'s bank change history lists {account} as their account"
                 self.used.add(f.fact_id)
                 lines.append(_Line(text, [f.document_id]))
+                pay_lines.append((lines[-1], text.replace(f"{self.name}'s bank change history",
+                                                          f"{_poss(self.short)} bank change history", 1)
+                                  .replace(f" {account} ", " it ", 1)))
                 tie = tie or "own"
             rows = [f for f in self.facts if f.kind == "bank_account" and f.doc_kind == "bank_statement"
                     and _acct_of(f.value) == account and self.own_row(f)]
@@ -956,7 +990,16 @@ class _Story:
                 when = _days(f.details.get("Date") or f.date for f in rows)
                 lines.append(_Line(f"The bank {_many('statement', len(rows))} {verb} {self.name}'s own pay paid into "
                                    f"{account} on {when}", self.docs(rows), weight=1))
+                pay_lines.append((lines[-1], f"the bank {_many('statement', len(rows))} {verb} {_poss(self.short)} "
+                                             f"own pay arriving in it on {when}"))
                 tie = tie or "own"
+            if sum(1 for _, c in pay_lines if c) >= 2:  # task 63: one sentence, all their citations, in the same order
+                merged = _Line(f"{account} is tied to {_poss(self.name)} own pay: " + "; ".join(c for _, c in pay_lines
+                                                                                           if c),
+                               list(dict.fromkeys(d for ln, _ in pay_lines for d in ln.docs)))
+                first = lines.index(pay_lines[0][0])
+                lines = [ln for ln in lines if all(ln is not p for p, _ in pay_lines)]
+                lines.insert(first, merged)
             if tie:
                 self.tie_of[account] = tie
             for ln in lines:
@@ -1151,54 +1194,103 @@ class _Story:
     # -------------------------------------------------- why it is not an error
 
     def why(self) -> list[str]:
+        """Task 63: the deliberate act (a bypassed control first) and where the money or goods went, then what shows
+        the person knew (their own words, an interest not declared); the repetition only after those, with the count
+        of distinct occurrences (an invoice and its own payment once; entries of different checks are not one)."""
         out = []
         tie = next((self.tie_of[a] for a in self.tie_of), "")
         mine = {f.kind for f in self.facts if f.person_id == self.pid}
         change_fields = " ".join(f.details.get("Field", "") or f.value or "" for f in self.mine("changed_by")).lower()
+        acts = []
+        other = self.recorded_as()
+        if other:
+            acts.append(f"recorded the approvals in {_poss(other)} name")
         if "created" in " ".join(f.quote for f in self.mine("changed_by")):
-            act = "created the records"
+            acts.append("created the records")
         elif "bank" in change_fields:
-            act = "changed the bank details"
-        elif "entered_by" in mine:
-            act = "entered the account"
-        elif {"prepared_by", "approved_by"} <= mine or {"prepared_by", "approval_recorded_by"} <= mine:
+            acts.append("changed the bank details")
+        elif any(c == "count_not_supported" for _, c, _ in self.ledger_findings()):
+            acts.append("raised the counted quantity after the count was signed")
+        if "entered_by" in mine:
+            acts.append("entered the account")
+        if {"prepared_by", "approved_by"} <= mine or {"prepared_by", "approval_recorded_by"} <= mine and not other:
             prepared = self.mine("prepared_by")
             n = len({f.document_id for f in prepared})
             paying = self.gains() or any(re.search(r"pay|wire|cheque|remit", f.doc_kind or "") for f in prepared)
-            act = f"prepared and approved the {_many('payment' if paying else 'entry', n)}"  # task 46: a voucher too
+            acts.append(f"prepared and approved the {_many('payment' if paying else 'entry', n)}")  # task 46
         elif {"requested_by", "received_by"} <= mine:
-            act = "requested the orders and accepted the goods"
+            acts.append("requested the orders and accepted the goods")
         elif "overridden_by" in mine:  # task 26
             thing = re.sub(r"\s*overridden by\s*$", "", self.mine("overridden_by")[0].label or "",
                            flags=re.IGNORECASE).strip().lower()
-            act = f"overrode the {thing or 'control'}"
-        elif not self.gains() and "requested_by" in mine and len(self.mine("requested_by")) > 1:
-            act = "requested each of the orders"
+            acts.append(f"overrode the {thing or 'control'}")
+        elif "requested_by" in mine and len(self.mine("requested_by")) > 1:
+            acts.append("requested each of the orders")
+        elif "requested_by" in mine:
+            acts.append("requested the order")
         elif not self.gains() and len({f.document_id for f in self.mine("claimed_by")}) > 1:
-            act = "submitted both claims"
-        else:
-            act = ""
+            acts.append("submitted both claims")
+        elif "prepared_by" in mine and not acts:
+            prepared = self.mine("prepared_by")
+            n = len({f.document_id for f in prepared})
+            paying = self.gains() or any(re.search(r"pay|wire|cheque|remit", f.doc_kind or "") for f in prepared)
+            acts.append(f"prepared the {_many('payment' if paying else 'entry', n)}")
+        elif "approved_by" in mine and not acts:
+            approved = self.mine("approved_by")
+            kinds = list(dict.fromkeys(_kind(f.doc_kind) for f in approved))
+            n = len({f.document_id for f in approved})
+            acts.append(f"approved the {_many(kinds[0], n)}" if len(kinds) == 1 else "approved the entries")
+        elif "released_by" in mine and not acts:
+            acts.append("released the goods")
         where = {"own": "their own account", "household": "an account of their household",
                  "home": "an account at their home address"}.get(tie, "")
+        if not where and any(_same(h, self.name) for h in self.account_holders()):
+            where = "an account held in their own name"
+        went = "the money went to"
+        related = next((m for _, c, m in self.ledger_findings() if c == "undisclosed_related_party"), None)
+        if not where and related is not None:
+            short = self.check_words("undisclosed_related_party", 1).split("company ", 1)[-1]
+            if self.paid_entries(e for e, c, _ in self.ledger_findings() if c == "undisclosed_related_party"):
+                where = f"a company {short}"
+            else:
+                went, where = "the supplier is", f"a company {short}"
+        home_goods = any(re.search(rf"home address of {re.escape(self.name)}", m.description or "")
+                         for _, c, m in self.ledger_findings() if c == "scrapped_stock_issued_out")
+        if not where and home_goods:
+            went, where = "the goods went to", "their home address"
+        act = _join(acts)
+        if where == "their home address" and not act:
+            where = f"{_poss(self.short)} home address"
+        lead = f"{self.name} personally {act}" if " after " in act else f"{self.name} {act} personally"
         if act and where:
-            out.append(f"{self.name} {act} personally, and the money went to {where}.")
-        elif act and not self.gains():  # task 26: no money moved to the person; the act is theirs
-            out.append(f"{self.name} {act} personally.")
-        instructed = any(INSTRUCTION.search(f.quote or "") for f in self.messages() if f.person_id == self.pid)
+            out.append(f"{lead}, and {went} {where}.")
+        elif act:
+            out.append(f"{lead}.")
+        elif where:
+            out.append(f"{went[0].upper()}{went[1:]} {where}.")
+        instructed = any(INSTRUCTION.search(f.quote or "") or IMPERATIVE.match((f.quote or "").strip())
+                         for f in self.messages() if f.person_id == self.pid)
         if getattr(self, "spoke", False) and instructed and not self.gains() and not self.asked:
             out.append(f"{self.name} gave the instruction in writing.")
         elif getattr(self, "spoke", False):
             out.append(f"{self.name} was asked about it {_times(self.asked)} and stood by it each time."
                        if self.asked > 1 else f"{self.name} was asked about it and stood by it." if self.asked
                        else f"{self.name} vouched for it in writing.")
+        if related is not None:
+            party = re.search(r"of (?P<entity>[^;]+?), who is", related.description or "")
+            if party:
+                out.append(f"{self.name} made no timely declaration of the interest in {party.group('entity').strip()}.")
         repeat = self.repeated()
         if repeat:  # task 54: the count and the period are said once, by the repetition itself
-            return out[:1] + [repeat]
+            return (out[:2] + [repeat]) if out else [repeat]
+        if not out:  # task 63: a repetition alone says nothing about intent
+            return out
         times = len(self.entries)
+        groups = {tuple(self.entry_tails(e)) for e in self.entries}
         if times > 1 and self.ledger is not None:  # task 46: an invoice and its own payment happened once
             rows = self.ledger.rows(self.entries)
             times -= len(_paid_pairs(rows, {e: _entry_kind(r) for e, r in rows.items()})[1])
-        if times > 1:
+        if times > 1 and len(groups) == 1:  # task 63: entries of different checks are not one thing repeated
             days = []
             if self.ledger is not None:
                 days = [str(r.get("posting_date", ""))[:10] for r in self.ledger.rows(self.entries).values()]
@@ -1206,7 +1298,13 @@ class _Story:
             span = f" between {_day_text(days[0])} and {_day_text(days[-1])}" if len(days) > 1 and days[0] != days[-1] \
                 else ""
             out.append(f"It happened {_times(times)}{span}.")
-        return out[:2]
+        return out[:3]
+
+    def account_holders(self) -> list[str]:
+        """The names the held account-holder records give for the accounts paid."""
+        accounts = set(self.accounts())
+        return [_after_colon(f.quote) for f in self.facts if f.kind == "account_holder"
+                and _acct_of(f.counterparty) in accounts and not NOT_A_NAME.search(_after_colon(f.quote))]
 
     def repeated(self) -> str:
         """Task 54: route-B knowledge by repetition (gate, task 49): the person's own act on N contradicted entries,
@@ -1323,6 +1421,120 @@ class _Story:
                        key=lambda dk: rank(*dk))
         return alone[0][0] if alone else ""
 
+    def controls(self) -> list[str]:
+        """Task 63: the controls the person's own facts show bypassed (self-approval, an approval recorded in another's
+        name, a duplicate check or billing release overridden, an account keyed manually, a count changed after it was
+        signed), in that order; [] when no fact shows one."""
+        out = []
+        acts = [f for f in self.facts if f.person_id == self.pid]
+        kinds = {f.kind for f in acts}
+        prepared = {f.document_id for f in acts if f.kind == "prepared_by"}
+        if prepared & {f.document_id for f in acts if f.kind == "approved_by"}:
+            out.append("self-approval")
+        other = self.recorded_as()
+        if other:
+            out.append(f"approval recorded in {_poss(other)} name")
+        elif "approval_recorded_by" in kinds:
+            out.append("approval recorded by the person themselves")
+        for f in (f for f in acts if f.kind == "overridden_by"):
+            thing = re.sub(r"\s*overridden by\s*$", "", f.label or "", flags=re.IGNORECASE).strip().lower()
+            out.append(f"{thing or 'control'} overridden")
+        if any(f.kind == "entered_by" and re.search(r"manual|keyed", f.label or "", re.IGNORECASE) for f in acts):
+            out.append("payee account keyed manually")
+        if any(c == "count_not_supported" for _, c, _ in self.ledger_findings()):
+            out.append("count changed after it was signed")
+        return list(dict.fromkeys(out))
+
+    def recorded_as(self) -> str:
+        """Task 63: the other person in whose name the person recorded an approval (a change-log row), or ''."""
+        for f in self.mine("changed_by"):
+            if (f.details.get("Field") or f.value) != "approval":
+                continue
+            for pid in re.findall(PARTY_ID, f.details.get("New value", "") or f.quote or ""):
+                if pid != self.pid and pid in self.names:
+                    return self.names[pid]
+        return ""
+
+    def documented(self, entries: list[str]) -> tuple[object, str, str] | None:
+        """Task 63: (total, what it is over, period) of `entries` from their ledger rows, money counted once (an
+        invoice and its own payment once); an entry that moves no money (a sale, a journal) by its absolute amount."""
+        from decimal import Decimal, InvalidOperation
+
+        if self.ledger is None or not entries:
+            return None
+        rows = self.ledger.rows(entries)
+        if not rows:
+            return None
+        try:
+            amounts = {e: abs(Decimal(str(r.get("amount")).replace(",", ""))) for e, r in rows.items()}
+        except (InvalidOperation, ValueError):
+            return None
+        if not all(a.is_finite() for a in amounts.values()):
+            return None
+        kinds = {e: _entry_kind(r) for e, r in rows.items()}
+        paid, paying = _paid_pairs(rows, kinds)
+        total = sum(a for e, a in amounts.items() if kinds[e] != "invoice" or
+                    str(rows[e].get("document_number") or "") not in paid)
+        names = {"invoice": "invoice", "payment": "payment", "payroll": "payroll entry", "claim": "expense claim",
+                 "sale": "sales invoice", "credit": "credit note"}
+        count: dict[str, int] = {}
+        for e, k in kinds.items():
+            noun = names.get(k) or ("journal entry" if str(rows[e].get("document_number") or "").lower()
+                                    .startswith("not applicable") else "entry")
+            count[noun] = count.get(noun, 0) + 1
+        parts = []
+        if paid:
+            n = len(paid)
+            pays = "their payments" if len(paying) > 1 else "their payment" if n > 1 else "its payment"
+            parts.append(f"{n} {_many('invoice', n)} and {pays}")
+            count["invoice"] = count.get("invoice", 0) - n
+            count["payment"] = count.get("payment", 0) - len(paying)
+        parts += [f"{n} {_many(noun, n) if noun != 'entry' else ('entry' if n == 1 else 'entries')}"
+                  for noun, n in count.items() if n > 0]
+        days = [str(r.get("posting_date") or "") for r in rows.values()]
+        return total, _join(parts), _span(days).strip()
+
+    def scale_line(self, further: list[str]) -> str:
+        """Task 63: directly under the opening, how large the case is, from the numbers it already has: the documented
+        amount over the cited entries and their period, the further ledger entries of the same pattern (not examined),
+        the person's role and the control a fact shows bypassed."""
+        from decimal import Decimal, InvalidOperation
+
+        parts = []
+        found = self.documented(self.entries)
+        claims = [f for f in self.mine("amount") if f.doc_kind == "claim_form"]
+        receipts = [f for f in self.facts if f.kind == "amount" and f.doc_kind == "expense_receipt"]
+        if found:
+            total, over, span = found
+            rows = self.ledger.rows(self.entries)
+            if len(rows) == 1 and len(claims) == 1 and len(receipts) == 1 and \
+                    {_entry_kind(r) for r in rows.values()} == {"claim"}:
+                try:
+                    excess = Decimal(claims[0].value) - Decimal(receipts[0].value)
+                except (InvalidOperation, TypeError):
+                    excess = Decimal(0)
+                if excess > 0:
+                    number = next(iter(rows.values())).get("document_number") or ""
+                    parts.append(f"{excess:,.2f} claimed above the receipt, on expense claim {number} of {total:,.2f}"
+                                 + (f" {span}" if span else ""))
+            if not parts:
+                parts.append(f"{total:,.2f} documented over {over}" + (f" {span}" if span else ""))
+        elif self.entries:
+            n = len(self.entries)
+            parts.append(f"{n} {'entry' if n == 1 else 'entries'} cited")
+        more = [e for e in further if e not in self.entries]
+        extra = self.documented(more) if more else None
+        if more:
+            n = len(more)
+            parts.append(f"the ledger has {n} further {'entry' if n == 1 else 'entries'} of the same pattern, "
+                         + (f"{extra[0]:,.2f} in all, " if extra else "") + "whose documents were not examined")
+        if self.title:
+            parts.append(f"role: {self.title}")
+        bypassed = self.controls()
+        if bypassed:
+            parts.append(f"control bypassed: {_join(bypassed)}")
+        return "Scale: " + "; ".join(parts) + "." if parts else ""
+
     def amount_line(self) -> str:
         """The documented total of the cited entries that represent money leaving (an invoice and its own payment
         once), or for an overclaim the excess and the claim total; '' when the ledger amounts cannot be read."""
@@ -1344,18 +1556,7 @@ class _Story:
             return ""  # task 26: sales and credit notes move no money out; no amount line
         days = [str(r.get("posting_date") or "") for r in rows.values()]
         if set(kinds.values()) == {"claim"}:
-            claimed = [f for f in self.mine("amount") if f.doc_kind == "claim_form"]
-            receipts = [f for f in self.facts if f.kind == "amount" and f.doc_kind == "expense_receipt"]
-            total = sum(amounts.values())
-            if len(rows) == 1 and len(claimed) == 1 and len(receipts) == 1:
-                try:
-                    excess = Decimal(claimed[0].value) - Decimal(receipts[0].value)
-                except (InvalidOperation, TypeError):
-                    excess = Decimal(0)
-                if excess > 0:
-                    number = next(iter(rows.values())).get("document_number") or ""
-                    return f"Amount: {excess:,.2f} above the receipt, on expense claim {number} of {total:,.2f} in all."
-            return f"Amount: {total:,.2f} documented over {len(rows)} {_many('expense claim', len(rows))}{_span(days)}."
+            return ""  # task 63: a claim's total and its excess over the receipt are the scale line's
         paid, paying = _paid_pairs(rows, kinds)
         total = sum(a for e, a in amounts.items() if kinds[e] != "invoice" or
                     str(rows[e].get("document_number") or "") not in paid)
@@ -1377,11 +1578,11 @@ class _Story:
         groups: dict[tuple, list[str]] = {}  # task 50: entries of different checks are not one scheme's total
         for e in rows:
             groups.setdefault(tuple(self.entry_tails(e)), []).append(e)
-        if len(groups) > 1 and all(groups):
-            line += " Of this, " + "; ".join(
+        if len(groups) > 1 and all(groups):  # task 63: the total is the scale line's; this line only splits it
+            return "Of the amount: " + "; ".join(
                 f"{sum(amounts[e] for e in es):,.2f} ({_join(es)}) " + (_join(list(tails)) if tails else "the rest")
                 for tails, es in groups.items()) + "."
-        return line
+        return ""
 
     def motive_lines(self) -> list[_Line]:
         """A documented target the cited entries were needed to reach (route B), cited by its records path and row
@@ -1401,7 +1602,7 @@ class _Story:
                 # task 46: a statement held as a document (documents/<doc_id>__<name>) is cited by its document ID
                 docs = [held.group(1)] if held and held.group(1) in self.allowed else []
                 records = f"{ref.group('path')} {where}".strip() if ref and not held else ""
-                out.append(_Line(f"{self.name} certifies, is measured by or is paid on {m.group('what')}; without the "
+                out.append(_Line(f"{self.name} is measured against {m.group('what')}; without the "
                                  f"cited entries the threshold would have been missed", docs, records=records))
         return out
 
@@ -1431,25 +1632,34 @@ class _Story:
             out.append(trap)
             approved = [a for a in approved if a != trapped]
         cleared = self.cleared(around, body)
+        base: dict[str, str] = {}  # task 63: plain reason -> the reason it was written from (one group, one reason)
         if verdicts is not None:  # task 37: the others only with the reason the documents give, never "their job"
             for pid, row in sorted(verdicts.items()):
                 who = self.who(pid) if pid in self.names else row.get("name") or pid
                 if row["classification"] == "cleared" and row.get("source") != "gate" and row.get("reason") \
                         and row.get("source") and who != trapped:  # task 50: a cleared reason is always cited
-                    names, source = cleared.setdefault(row["reason"], ([], row["source"]))
+                    reason = self.plain_reason(pid, row["reason"], row["source"])
+                    if not reason:  # task 63: a reason the documents do not let us say unambiguously is left out
+                        continue
+                    base.setdefault(reason, row["reason"])
+                    names, source = cleared.setdefault(reason, ([], row["source"]))
                     new = [x for x in row["source"].split(", ") if x not in source.split(", ")]
                     if new:  # each person's own source, not only the first one's
-                        cleared[row["reason"]] = (names, ", ".join([source, *new]))
+                        cleared[reason] = (names, ", ".join([source, *new]))
                     if who not in names:
                         names.append(who)
             keyed, approved, changed = [], [], []
         cleared = {k: v for k, v in cleared.items() if v[1]}  # task 50: no citation, no clearing sentence
-        printed = 0
+        printed, first = 0, None
         for because, (names, source) in cleared.items():
-            if short and (printed or len(names) > 2):  # task 57: named, never "and N others"; else the group is left out
+            # task 57: named, never "and N others"; else the group is left out. Task 63: people cleared by one reason,
+            # each said with their own order or record, stay together (at most two)
+            if short and (len(names) > 2 or printed >= 2 or printed and (first is None or base.get(because) != first)):
                 continue
+            first = base.get(because) if not printed else first
             printed += 1
-            out.append(f"{_join(names)}: {because}" + (f" [{source}]." if source else "."))
+            sep = " " if ACT_START.match(because) else ": "  # task 63: "X approved within ...", "X: the stores log ..."
+            out.append(f"{_join(names)}{sep}{because}" + (f" [{source}]." if source else "."))
         named = {n for names, _ in cleared.values() for n in names}
         keyed, approved, changed = ([n for n in group if n not in named] for group in (keyed, approved, changed))
         if short:  # the detail goes first: one name per group and no look-alike
@@ -1466,18 +1676,64 @@ class _Story:
             staff = {p.person_id: p.name for p in self.people.persons()}
             holders = [h for h in holders if not any(_same(staff.get(pid, ""), h) and row["classification"] != "cleared"
                                                      for pid, row in verdicts.items())]
-        if holders:
-            parts.append(f"{_join(holders[:1])} only holds the account")
         if parts:
-            people = "any of them" if len(keyed + approved + changed + holders[:1]) > 1 else "them"
+            people = "any of them" if len(keyed + approved + changed) > 1 else "them"
             if self.gains():
-                out.append(_join(parts) + f"; no document shows {people} arranging the payments or gaining from them.")
+                out.append(_join(parts) + f"; no document shows {people} arranging the payments.")
             else:  # task 26: no money moved to anyone; what clears them is that they did not make or ask for it
                 out.append(_join(parts) + f"; no document shows {people} making or instructing them.")
+        if holders:  # task 63: the holder did receive the money; what no document shows is that they knew
+            out.append(f"{holders[0]} only holds the account; no document shows them arranging the payments or "
+                       f"knowing of them.")
         look = "" if short else self.look_alike(around, body)
         if look:
             out.append(look)
         return " ".join(out)
+
+    def plain_reason(self, pid: str, reason: str, source: str) -> str:
+        """Task 63: a clearing reason as what the person did, in plain words: "updated the bank details of X on X's
+        written request of 28 Feb 2025", "logged the delivery on order PO-1 for stores on 3 Jun 2025"; '' when the
+        documents do not say what the person did or which delivery it was (the clearing is then left out)."""
+        docs = [d for d in source.split(", ") if d]
+        asked = re.match(r"^acted on (?P<who>.+?)'s written request(?: of (?P<day>[\w-]+))?$", reason.strip())
+        if asked:
+            acts = sorted((f for fs in self.held.values() for f in fs if f.person_id == pid
+                           and f.kind in ("changed_by", "entered_by", "prepared_by", "approved_by")),
+                          key=lambda f: ((f.date or "")[:16], f.fact_id))
+            day = _day_text(asked.group("day") or "")
+            did = ""
+            for f in acts:
+                d = dict(f.details)
+                cells = [c.strip() for c in f.quote.split("|")]
+                if not d and len(cells) == 7:
+                    d = {"Record": cells[2], "Field": cells[4]}
+                field = (d.get("Field") or f.value or "").lower()
+                record = self.who(d.get("Record") or f.counterparty or "")
+                record = re.sub(rf"\s*\({PARTY_ID}\)", "", record)
+                if f.kind == "changed_by" and "bank" in field and record:
+                    what = "expense bank details" if "expense" in field else "bank details"
+                    did = f"updated the {what} of {record}"
+                elif f.kind == "changed_by" and field and record:
+                    did = f"updated the {field.replace('_', ' ')} of {record}"
+                elif f.kind in ("entered_by", "prepared_by") and f.counterparty:
+                    did = f"{'keyed' if f.kind == 'entered_by' else 'prepared'} the {_kind(f.doc_kind)} {f.counterparty}"
+                if did:
+                    break
+            if not did:
+                return ""
+            asker = re.sub(rf"\s*\({PARTY_ID}\)", "", asked.group("who")).strip()
+            if asker in did:  # "... of Emil K. Merwood on Merwood's written request"
+                asker = _surname(asker)
+            return f"{did} on {_poss(asker)} written request" + (f" of {day}" if day else "")
+        if reason.strip() == "logged the delivery for stores":
+            logs = [f for d in docs for f in self.held.get(d, []) if f.person_id == pid and f.kind == "logged_by"]
+            refs = list(dict.fromkeys(f.counterparty for f in logs if f.counterparty))
+            days = _days((f.date or "")[:10] for f in logs)
+            if not refs:
+                return ""
+            return f"logged the delivery on {_many('order', len(refs))} {_join(refs)} for stores" + \
+                (f" on {days}" if days else "")
+        return reason
 
     def verdicts(self, around: list[CaseFile] = ()) -> dict[str, dict] | None:
         """Task 37 (`auditclue.accomplices`): person -> the strictest verdict of the pair examination on these cases
@@ -1632,9 +1888,24 @@ class _Story:
             self._ledger_findings = out
         return self._ledger_findings
 
-    def check_words(self, check: str, which: int) -> str:
-        """The opening phrase (0) or the entry phrase (1) of a LEDGER_CHECKS check, with the related party named."""
+    def paid_entries(self, entries: Iterable[str]) -> set[str]:
+        """Task 63: the cited entries that are payments (a payment or payroll entry in the ledger): only for these is
+        money said to be paid; an invoice is billed."""
+        if self.ledger is None:
+            return set()
+        rows = self.ledger.rows([e for e in entries if e in self.entries])
+        return {e for e, r in rows.items() if _entry_kind(r) in ("payment", "payroll")}
+
+    def check_words(self, check: str, which: int, entry: str = "") -> str:
+        """The opening phrase (0) or the entry phrase (1) of a LEDGER_CHECKS check, with the related party named.
+        Task 63: "paid" only where a payment entry is cited (the check's entries for the opening, `entry` for its
+        phrase); otherwise "billed"."""
         text = LEDGER_CHECKS[check][which]
+        on = [entry] if which == 1 and entry else [e for e, c, _ in self.ledger_findings() if c == check]
+        if not self.paid_entries(on):
+            text = text.replace("billed and paid a second time", "billed a second time") \
+                .replace("had the company pay {party}", "had the company buy from {party}") \
+                .replace("paid to a company {short}", "billed by a company {short}")
         if "{" in text:
             m = next((RELATED_OWNER.search(x.description) for _, c, x in self.ledger_findings() if c == check), None)
             party = m.group("entity").strip() if m else (self.case.hypothesis.subject_name or "the payee")
@@ -1686,12 +1957,19 @@ class _Story:
                 cited = [d for d in dict.fromkeys(ranked) if d in self.allowed]
                 text = clause.split(" ", 1)[1] if clause.split(" ", 1)[0] in LINE_KINDS else clause
                 cited = list(dict.fromkeys(cited[:3] + [d for d in inline if d in self.allowed]))  # named inline: cited
-                out.append(_Line(text[0].upper() + text[1:], cited))
+                records = (getattr(self.people, "register_paths", None) or {}).get("disclosures", "") \
+                    if marker == "@declared" else ""  # task 63: the register by its records-zip path
+                out.append(_Line(text[0].upper() + text[1:], cited, records=records))
                 self.used.update(i for i in m.fact_ids if self.doc_of_fact.get(i) in cited)  # said by this line
         return out
 
     def entry_tails(self, entry: str) -> list[str]:
-        return list(dict.fromkeys(self.check_words(c, 1) for e, c, _ in self.ledger_findings() if e == entry))
+        tails = list(dict.fromkeys(self.check_words(c, 1, entry) for e, c, _ in self.ledger_findings() if e == entry))
+        billed = [t for t in tails if t.startswith("billed ")]
+        if len(billed) > 1:  # task 63: "billed a second time by a company owned by ...", one verb
+            merged = "billed " + " ".join(t.removeprefix("billed ") for t in billed)
+            tails = [merged if t == billed[0] else t for t in tails if t not in billed[1:]]
+        return tails
 
     def kind_of(self, doc: str) -> str:
         return next((f.doc_kind for f in self.held.get(doc, [])), "")
@@ -1714,13 +1992,19 @@ class _Story:
             act = x.group("act").strip().lower()
             amount = f" {x.group('amount')}" if x.group("amount") else ""
             verb = re.sub(r"\s*by$", "", act)
-            out.append(f"@act {x.group('entity')} was paid{amount} on the {x.group('doc')} that {who} {verb}")
+            # task 63: the figure is the act document's own (an order or voucher), never a payment unless one is cited
+            out.append(f"@act The {x.group('doc')} that {who} {verb} gives{amount} for {x.group('entity')}"
+                       if amount else f"@act {who} {verb} the {x.group('doc')} for {x.group('entity')}")
             rel = re.search(r"listed as (\w[\w ]*?) in their personnel file", x.group("rel"))
             owner = x.group("owner").strip()
             out.append(f"@registry The company registry names {owner} as {x.group('role')} of {x.group('entity')}"
-                       + (f"; {_poss(who)} personnel file lists {owner} as their {rel.group(1)}" if rel else
+                       + (f"; {_poss(who)} personnel file lists {owner} as {rel.group(1)}" if rel else
                           f"; {owner} is {who}" if _same(owner, who) else ""))
-            out.append(f"@declared {who} declared no interest in {x.group('entity')} on the disclosures register")
+            path = (getattr(self.people, "register_paths", None) or {}).get("disclosures", "")
+            out.append(f"@declared The disclosures register holds no timely declaration by {who} of an interest in "
+                       f"{x.group('entity')}" if path else
+                       f"@declared The disclosures register in the company records has no timely entry for {who} "
+                       f"declaring an interest in {x.group('entity')}")
         return out
 
     # -------------------------------------------------- the opening
@@ -1745,24 +2029,27 @@ class _Story:
         for account in self.accounts():
             payees = _join(self.payee(f) for f in self.payments() if _acct_of(f.value) == account) or \
                 _join(p for a, p in self.reason_pays() if a == account)
+            if _acct_of(payees) == account:  # task 63: the account is no payee's name
+                payees = "an unlisted payee"
             pay = "pay" if any(f.doc_kind == "payslip" for f in self.payments() if _acct_of(f.value) == account) \
                 else "payments"
             tie = self.tie_of.get(account)
+            whose = _poss(self.short)  # task 63: never "their" after another name in the same sentence
             if tie == "household":
                 holder, rel = self.holder_of[account]
-                dest = f"an account held by {holder}, their {rel}"
+                dest = f"an account held by {whose} {rel}, {holder}"
             elif tie == "own":
-                dest = "their own former payroll account" if getattr(self, "former", False) else \
-                    "their own payroll account"
+                dest = f"{whose} own former payroll account" if getattr(self, "former", False) else \
+                    f"{whose} own payroll account"
             elif tie == "home":
-                dest = "an account held at their own home address"
+                dest = f"an account held at {whose} own home address"
             else:
                 continue
             names = [p for p in dict.fromkeys(
                 [self.payee(f) for f in self.payments() if _acct_of(f.value) == account]
                 + [p for a, p in self.reason_pays() if a == account]) if p]
             if names and not any(self.registered(n) for n in names):  # a payee on no list: nothing was owed to it
-                was = "was " + dest.removeprefix("an account ")  # "was held by ...", "was their own ... account"
+                was = "was " + dest.removeprefix("an account ")  # "was held by ...", "was <surname>'s own ... account"
                 listed.append(False)
                 legs.append(f"company money paid to a payee named {_join(names)} whose bank account {was}")
                 continue
@@ -1810,6 +2097,75 @@ LINE_KINDS = {"@act": ("purchase_order", "journal_voucher", "ap_voucher", "wire_
               "@registry": ("registry_extract", "personnel_file"), "@declared": ()}  # a register row is no document
 RELATED_OWNER = re.compile(r"names (?P<owner>[^;]+?) as (?P<role>[\w ]+?) of (?P<entity>[^;]+?), who is (?P<who>[^;]+?);")
 INSTRUCTION = re.compile(r"\b(please|kindly|bitte)\b", re.IGNORECASE)
+ACT_START = re.compile(r"^(?:approved|keyed|logged|updated|changed|prepared|recorded|entered|released|signed)\b")
+# task 63: a message that opens with an order ("Release 300,000.00 ...", "Book the ...") is an instruction too
+IMPERATIVE = re.compile(r"^(?:Release|Book|Post|Pay|Process|Override|Move|Raise|Approve|Change|Use|Record|Reverse|"
+                        r"Transfer|Adjust|Capitali[sz]e|Write|Issue|Ship|Invoice|Bill|Accrue|Defer|Recognise|Recognize)"
+                        r"\b")
+
+
+ISO_DAY = re.compile(r"(?<![\w-])(\d{4}-\d{2}-\d{2})(?:T[\d:.]+Z?)?(?![\w-])")
+RAW_AMOUNT = re.compile(r"(?<![\w.,-])(\d{4,})\.(\d{2})(?![\w.])")
+STREET = r"(?:Lane|Street|Avenue|Road|Way|Drive|Close|Court|Place|Row|Terrace|Crescent|Boulevard|Park|Hill|Square|" \
+         r"Gardens|Walk|Grove|Mews|Parade|Quay|Wharf|Yard|St|Rd|Ave)"
+ADDRESS_SEMI = re.compile(rf"(\b\d+[A-Za-z]? (?:[A-Z][\w'-]* )*{STREET}); (?=[A-Z])")
+SOURCE_ACCOUNT = re.compile(r"\bSource account (?P<code>[A-Z][A-Z&/-]*(?: [A-Z][A-Z&/-]*)* \d+) "
+                            r"(?P<name>[A-Z][a-z][\w-]*(?: (?!(?:into|was|is|and|by|from|to|for|of|on)\b)[a-z][\w-]*)*)")
+CITATION = re.compile(r"\[[^\]\n]*\]")
+
+
+def _qty(value: str) -> str:
+    """'1930' -> '1,930' (an integer of four or more digits); anything else as written."""
+    return f"{int(value):,}" if re.fullmatch(r"\d{4,}", value) else value
+
+
+def _hygiene(text: str, pid: str) -> str:
+    """Task 63: the reader's forms everywhere outside quotations and citations: dates as '28 Feb 2025', amounts with
+    thousands separators, addresses with commas, no supplier/customer ids, a person id only at the accused's first
+    mention, no bare document id in prose, 'from 130 to 1,930', plural forms, account codes with their names."""
+    first = {"seen": False}
+
+    def ids(m: re.Match) -> str:
+        if m.group(1) == pid and not first["seen"]:
+            first["seen"] = True
+            return m.group(0)
+        return ""
+
+    def prose(seg: str) -> str:
+        seg = ISO_DAY.sub(lambda m: _day_text(m.group(1)) or m.group(0), seg)
+        seg = RAW_AMOUNT.sub(lambda m: f"{int(m.group(1)):,}.{m.group(2)}", seg)
+        seg = ADDRESS_SEMI.sub(r"\1, ", seg)
+        seg = re.sub(r" \((?:supplier|customer|vendor|landlord|lender)-\d+\)", "", seg)
+        seg = re.sub(r" \((p-\d+)\)", ids, seg)
+        seg = re.sub(r"\b(\d+)((?: (?:of \d+|[a-z]+)){0,3}) ([a-z]+)\(s\)",
+                     lambda m: f"{m.group(1)}{m.group(2)} {_many(m.group(3), int(m.group(1)))}", seg)
+        seg = re.sub(r"\((\d[\d,.]*) -> (\d[\d,.]*)\)", lambda m: f"from {_qty(m.group(1))} to {_qty(m.group(2))}",
+                     seg)
+        seg = re.sub(r"\bfrom (\d{4,}) to (\d{4,}|\d+)\b(?![\w.,-])", lambda m: f"from {_qty(m.group(1))} to "
+                     f"{_qty(m.group(2))}", seg)
+        seg = re.sub(r"\bfrom (\d+) to (\d{4,})\b(?![\w.,-])", lambda m: f"from {m.group(1)} to {_qty(m.group(2))}",
+                     seg)
+        seg = re.sub(r"\brecords (\d{4,}) of\b", lambda m: f"records {_qty(m.group(1))} of", seg)
+        seg = re.sub(r": (\d{4,}) more\b", lambda m: f": {_qty(m.group(1))} more", seg)
+        seg = re.sub(r"\bchanged the counted quantity (\S+) of (\S+)", r"changed the counted quantity of item \1 on "
+                     r"count \2", seg)
+        seg = SOURCE_ACCOUNT.sub(lambda m: f"{m.group('code')} ({m.group('name')})", seg)
+        seg = re.sub(r"\bgives shipped on\b", "shows the goods shipped on", seg)
+        seg = re.sub(r"\bgive shipped on\b", "show the goods shipped on", seg)
+        seg = re.sub(r"\bcertifies, is measured by or is paid on\b", "is measured against", seg)
+        seg = re.sub(r"\s+doc-[0-9a-z]+\b", "", seg)  # cited in its brackets; never a bare id in prose
+        return seg
+
+    def outside_citations(seg: str) -> str:
+        out, start = [], 0
+        for m in CITATION.finditer(seg):
+            out.append(prose(seg[start:m.start()]))
+            out.append(m.group(0))
+            start = m.end()
+        out.append(prose(seg[start:]))
+        return "".join(out)
+
+    return _outside_quotes(text, outside_citations)
 
 
 def _strip_unlisted(text: str, keep: set[str]) -> str:
@@ -1823,7 +2179,8 @@ def _strip_unlisted(text: str, keep: set[str]) -> str:
 
 def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entries: list[CitedEntry],
               docs: list[str], around: list[CaseFile], also: list[CaseFile], ledger: LedgerLike | None,
-              compact: int = 0, extent: str = "", received: set[str] | None = None) -> str:
+              compact: int = 0, extent: str = "", received: set[str] | None = None,
+              further: list[str] | None = None) -> str:
     """The reasoning, in the organiser's shape: an opening sentence; "What the records show:" one numbered fact per
     sentence, each ending with its document; "Why this is not an error:"; "Entries:"; "Amount:"; "Extent:"; "Not to
     blame:". `compact` 1 shortens who is not to blame, 2 also drops detail lines (a tie already shown another way), 3
@@ -1857,6 +2214,9 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
         tails = story.entry_tails(e)  # task 50: what this entry's own check says of it
         items.append([e, clause + (f", {_join(tails)}" if tails else ""), story.entry_doc])
     out = [story.opening(case.hypothesis.scheme)]
+    scale = story.scale_line(list(further or []))  # task 63: how large it is, right under the opening
+    if scale:
+        out.append(scale)
     why = [s for s in story.why() if not FORBIDDEN.search(s)]
     amount = story.amount_line()
     head = "\n".join([out[0], *(ln.text for ln in lines)])
@@ -1912,8 +2272,6 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
                                              for e, clause, doc in items))
     if amount:
         out.append(amount)
-    if extent and compact < 3:
-        out.append("Extent: " + _sentence(extent))
     if blame:
         out.append("Not to blame: " + blame)
     text = "\n".join(line for part in out for line in part.split("\n") if not FORBIDDEN.search(line))
@@ -1921,7 +2279,7 @@ def _template(case: CaseFile, people: PeopleGraph, by_id: dict[str, Fact], entri
     names_now, originals_now = _id_names(people, [case, *also], facts_now), _id_originals(facts_now)
     text = _outside_quotes(text, lambda s: _with_names(_restore_ids(s, facts_now, originals_now), names_now))
     listed = [d for d in dict.fromkeys(DOC_REF.findall(text)) if d in story.allowed][:MAX_DOCUMENTS]
-    return _ids_once(_strip_unlisted(text, set(listed)))
+    return _hygiene(_ids_once(_strip_unlisted(text, set(listed))), case.person_id)
 
 
 def unrendered_facts(case: CaseFile, people: PeopleGraph, *, facts: Iterable[Fact] | dict[str, Fact],
@@ -2099,8 +2457,8 @@ def _fit(lines: list[str], limit: int, name: str = "") -> str:
         if size(lines) <= limit:
             break
         lines = [QUOTED.sub(lambda m: f'"{_cut(m.group(1), cap)}"', ln) for ln in lines]
-    if size(lines) > limit:  # (2)
-        lines = _tidy([ln for ln in lines if not ln.startswith(("Amount:", "Extent:"))])
+    if size(lines) > limit:  # (2) task 63: the scale line stays (it goes only with the last-resort cut)
+        lines = _tidy([ln for ln in lines if not ln.startswith(("Amount:", "Of the amount:", "Extent:"))])
     for mine in (False, True):  # (3), then (5) after (4)
         if mine and size(lines) > limit:  # (4)
             lines = [re.sub(r"^(- [^:\s]+): .*?((?: \[[^\]]*\])?\.)$", r"\1\2", ln) if ln.startswith("- ") else ln
@@ -2137,10 +2495,10 @@ def write_reasoning(case: CaseFile, people: PeopleGraph, llm=None, *, facts: Ite
     limit = MAX_REASONING - (len(judgement) + 1 if judgement else 0)
     entries = select_entries(case, by_id, people, also=also, ledger=ledger)
     docs = select_documents(case, by_id, received, also=also)
-    extent = extent_sentence(case, people, by_id, [e.entry_id for e in entries], also=also, ledger=ledger)
+    further = extent_entries(case, people, by_id, [e.entry_id for e in entries], also=also, ledger=ledger)
     for compact in (0, 1, 2, 3, 4):  # past the target: shorter "not to blame", then detail; past the limit: more
-        text = _template(case, people, by_id, entries, docs, around, also, ledger, compact=compact, extent=extent,
-                         received=received)
+        text = _template(case, people, by_id, entries, docs, around, also, ledger, compact=compact,
+                         received=received, further=further)
         if len(text) <= (min(limit, TARGET_REASONING) if compact < 2 else limit):
             break
     if len(text) > limit:  # still too long: task 50, `_fit` shortens in its order and never drops the case's facts
@@ -2762,6 +3120,22 @@ def _instructed_booking(case: CaseFile) -> tuple[str, str]:
     return verb, _many(noun, max(1, len(case.scheme_entry_ids)))
 
 
+def _own_written(case: CaseFile) -> str:
+    """Task 63: 'instruction' when the case's facts hold the person's own written instruction, 'words' for another
+    own written statement, '' for none."""
+    said = [f for f in case.component_facts if f.person_id == case.person_id and f.kind in WORD_KINDS
+            and established(f)]
+    if any(INSTRUCTION.search(f.quote or "") or IMPERATIVE.match((f.quote or "").strip()) for f in said):
+        return "instruction"
+    return "words" if said else ""
+
+
+def _goods_home(case: CaseFile, name: str) -> bool:
+    """Task 63: a finding on the case shows goods leaving for the person's own home address."""
+    return any(case.person_id in m.persons and re.search(rf"home address of {re.escape(name)}", m.description or "")
+               for m in case.hypothesis.mismatches)
+
+
 def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
     """The closing part: what rests on the auditor's judgement, in plain words, then their reason as the last element."""
     keys = _missing_keys(case)
@@ -2781,7 +3155,7 @@ def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
         phrases = list(dict.fromkeys(element_wording(k, name) for k in keys if k != "second_document"))
         if phrases:
             joined = phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + " or " + phrases[-1]
-            parts.append(f"No document shows {joined}.")
+            parts.append(f"The documents do not by themselves establish {joined}.")
         verb, noun = _instructed_booking(case)
         it = "them" if noun.endswith("ies") else "it"
         parts.append(f"The documents show that {name} {verb} the {noun} on {_poss(_other(case))} written instruction and "
@@ -2798,12 +3172,24 @@ def judgement_sentence(case: CaseFile, promotion: Promotion, name: str) -> str:
                      f"shows a payment to {name}.")
         parts.append("This type of misstatement is not accused automatically; an auditor reviewed the documents above "
                      f"and concluded that {name} is responsible.")
-    else:
-        phrases = list(dict.fromkeys(element_wording(k, name) for k in keys if k != "second_document"))
+    else:  # task 63: what the documents show, then what they do not establish by themselves, never denying either
+        own, home = _own_written(case), _goods_home(case, name)
+        shown = ["the entries set out above" if "contradiction" in keys else "the entries and the records that "
+                 "contradict them"]
+        if own:
+            shown.append(f"{_poss(name)} own written {'instruction' if own == 'instruction' else 'words'}, quoted above")
+        if home:
+            shown.append(f"the goods leaving for {_poss(name)} own home address")
+        drop = ({"decision"} if own == "instruction" else set()) | ({"own_benefit"} if home else set())
+        phrases = list(dict.fromkeys(element_wording(k, name) for k in keys if k != "second_document"
+                                     and k not in drop))
+        parts.append(f"The documents show {_join(shown)}.")
         if phrases:
             joined = phrases[0] if len(phrases) == 1 else ", ".join(phrases[:-1]) + " or " + phrases[-1]
-            parts.append(f"No document shows {joined}.")
-        parts.append(f"That {name} is responsible therefore rests on the auditor's judgement.")
+            parts.append(f"They do not by themselves establish {joined}; that conclusion, and that {name} is "
+                         f"responsible, is the auditor's, for the reason given below.")
+        else:
+            parts.append(f"That {name} is responsible is the auditor's conclusion, for the reason given below.")
     parts.append(own_words(promotion.reason))
     return " ".join(parts)
 

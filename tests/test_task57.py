@@ -57,11 +57,15 @@ def test_staff_cleared_with_their_own_examined_reason_keep_it_and_the_owner_reas
     around += [_outside(ta.CLERK, "Odo T. Marrick", case.hypothesis, "preparer")]
     facts.append(ta.fact("doc-req", "entry_correspondence", "sent_message", [ta.ROUTED_PAY], ta.CULPRIT,
                          quote="Please pay it.", label="From"))
+    # task 63: what the clerk did, so the clearing can say it in plain words
+    facts.append(ta.fact("doc-req", "entry_correspondence", "entered_by", [ta.ROUTED_PAY], ta.CLERK,
+                         counterparty="PAYREF-7", label="Keyed by"))
     case.received = sorted({*case.received, "doc-req"})
     case.accomplices = [{"person_id": ta.CLERK, "name": "Odo T. Marrick", "classification": "cleared",
                          "reason": "acted on Lior S. Benwick's written request of 2025-02-09", "source": "doc-req"}]
     blame = accuse.write_reasoning(case, ta.people(), facts=facts, around=around).split("Not to blame:", 1)[1]
-    assert "Odo T. Marrick: acted on Lior S. Benwick's written request of 2025-02-09 [doc-req]." in blame
+    assert ("Odo T. Marrick keyed the entry correspondence PAYREF-7 on Lior S. Benwick's written request of 9 Feb 2025 "
+            "[doc-req].") in blame  # task 63: what they did, the date in words
     assert "owners per the registry" not in blame
 
 
@@ -72,6 +76,8 @@ def test_everyone_cleared_with_the_same_reason_is_named_never_and_n_others():
                            for i, (p, n) in enumerate(extra))], [], [], [])
     case, facts, around = ta.routed_case()
     facts.append(ta.fact("doc-gr", "goods_receipt", "logged_by", [ta.ROUTED_PAY], label="Logged by", value="x"))
+    facts += [ta.fact("doc-gr", "goods_receipt", "logged_by", [ta.ROUTED_PAY], p, label="Logged by",
+                      counterparty="PO-7", date="2025-03-01", value=p) for p, _ in extra]  # task 63: which delivery
     case.received = sorted({*case.received, "doc-gr"})
     case.accomplices = [{"person_id": p, "name": n, "classification": "cleared",
                          "reason": "logged the delivery for stores", "source": "doc-gr"} for p, n in extra]

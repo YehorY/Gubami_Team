@@ -8,6 +8,8 @@ name someone else recorded on the approval (change log), a colleague who only as
 line manager who recurs with the primary only because they approve every claim of the department.
 """
 
+import re
+
 import pytest
 
 from auditclue import accuse
@@ -204,7 +206,7 @@ def test_promotion_payload_and_reasoning_of_the_accomplice_end_to_end():
     assert payload["employee_id"] == "7" + RECV[-3:] and payload["name"] == "Ivo K. Brannock"
     first = text.split("What the records show:\n", 1)[1].split("\n", 1)[0]
     assert text.startswith(f"Ivo K. Brannock ({RECV}), stores receiver, confirmed what the documents contradict, "
-                           f"together with Wren P. Halvard ({MGR}).")
+                           f"together with Wren P. Halvard.")  # task 63: another person's id is not repeated
     assert first == ("1. Ivo K. Brannock acted with Wren P. Halvard: Wren P. Halvard requested order PO-1 of "
                      "Ketterby Bearings LLC and Ivo K. Brannock accepted the goods on it; the goods receipt shows no "
                      "stores log entry for it [d-gr1, d-gr2, d-po1].")
@@ -282,7 +284,7 @@ def test_task50_an_instructing_superior_is_never_said_to_have_confirmed_anything
     around = [c for c in cases if c.hypothesis_id == boss.hypothesis_id and c.person_id != BOSS]
     text = accuse.write_reasoning(boss, graph, facts={f.fact_id: f for f in facts}, around=around, promotion=promotion)
     assert "confirmed what the documents contradict" not in text
-    assert text.splitlines()[0].endswith(f"instructed Wren P. Halvard ({MGR}) in writing to make the booking the "
+    assert text.splitlines()[0].endswith(f"instructed Wren P. Halvard in writing to make the booking the "
                                          "documents contradict.")
 
 
@@ -413,13 +415,14 @@ def test_not_to_blame_lists_only_people_cleared_with_their_documented_reason():
     blame = primary_text(cases, facts).split("Not to blame:", 1)[1]
     for pid in (RECV, TESS):  # the accomplice candidate and the person not examined are never cleared
         assert f"{NAMES[pid][0]} ({pid}):" not in blame and f"{NAMES[pid][0]}:" not in blame, blame
+        assert not re.search(rf"(?:^|\. ){re.escape(NAMES[pid][0])} ", blame.strip()), blame  # task 63: "Name did ..."
     assert "Tess A. Varden" not in blame
     assert "keyed the entries as their job" not in blame and "ordinary chain" not in blame
-    assert f"Basil K. Thorne ({APPR}): approved within the authority matrix limit for Finance manager" in blame
-    assert f"Rhea M. Colder ({RHEA}): the stores log confirms the receipt [d-gr3]." in blame
-    assert (f"Mara J. Quell ({MARA}): their name is on the approval, but the change log shows Wren P. Halvard "
+    assert f"Basil K. Thorne approved within the authority matrix limit for Finance manager" in blame  # task 63
+    assert f"Rhea M. Colder: the stores log confirms the receipt [d-gr3]." in blame
+    assert (f"Mara J. Quell: their name is on the approval, but the change log shows Wren P. Halvard "
             "recorded it [d-jv, d-jvch].") in blame
-    assert f"Odo T. Marrick ({CLERK}): keyed the entries after" in blame
+    assert f"Odo T. Marrick keyed the entries after" in blame
 
 
 def test_without_an_examination_the_text_is_as_before():

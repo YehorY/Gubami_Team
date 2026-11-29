@@ -147,9 +147,10 @@ def test_a_promoted_strong_candidate_gets_a_payload_whose_reasoning_names_the_ju
     assert case.status == "strong_candidate"  # the gate's status never changes
     assert payload["transaction_ids"] == [ta.GHOST_PAY, ta.GHOST_PAY2] and payload["document_ids"]
     assert reasoning.endswith(f"The auditor's stated reason, in the auditor's own words: {REASON}")  # verbatim, last
-    assert f"No document shows {KNEW}. That Lior S. Benwick is responsible therefore rests on the auditor's " \
-           "judgement." in reasoning
-    assert reasoning.count("judgement") == 1
+    # task 63: what the documents do not establish by themselves, worded as the auditor's conclusion
+    assert f"They do not by themselves establish {KNEW}; that conclusion, and that Lior S. Benwick is responsible, is " \
+           "the auditor's, for the reason given below." in reasoning
+    assert reasoning.count("is the auditor's") == 1 and "No document shows" not in reasoning
     assert not accuse.FORBIDDEN.search(reasoning)
     assert "_" not in re.sub(r"[\w.-]*\d[\w.-]*", "", reasoning)  # no internal names
     assert "Avery" not in reasoning  # the auditor's own name is not sent
@@ -161,8 +162,8 @@ def test_a_promoted_strong_candidate_gets_a_payload_whose_reasoning_names_the_ju
 def test_route_b_says_no_document_shows_the_target():
     case, facts, clerk = strong_case(scheme="period_shift")
     _, reasoning = promoted_built(case, facts, clerk)
-    assert "No document shows a documented target that depended on these entries. That Lior S. Benwick is responsible therefore rests on the auditor's " \
-           "judgement." in reasoning
+    assert "They do not by themselves establish a documented target that depended on these entries; that conclusion, " \
+           "and that Lior S. Benwick is responsible, is the auditor's, for the reason given below." in reasoning
 
 
 def test_without_a_promotion_a_strong_candidate_gets_no_payload():
