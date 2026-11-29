@@ -147,6 +147,8 @@ export interface Backend {
   sayAudio?(text: string, replay?: boolean): Promise<Blob>;
   /** Task 67: the operating agent's last spoken lines. */
   voiceSaid?(): Promise<{ said: SaidLine[]; available: boolean }>;
+  /** Task 69: a requisition slip (one document, one reason, one unit) for the running loop's inbox. */
+  operatorRequest?(entryId: string, reason: string): Promise<DeskRequestResult>;
   /** Task 67: a spoken question (wav, base64) transcribed by Gradium, then asked like a typed one. */
   askAudio?(
     hypothesisId: string,
@@ -154,6 +156,17 @@ export interface Backend {
     contentType: string,
     person?: string | null,
   ): Promise<{ transcript: string; answer: CaseAnswer | null; note?: string }>;
+}
+
+/** `202` from `POST /operator/request` (task 69): the inbox line written for the running loop. */
+export interface DeskRequestResult {
+  inbox_id: string;
+  at: string;
+  dataset: string;
+  entry_id: string;
+  reason: string;
+  by: string;
+  units: number;
 }
 
 /** Where the start screen keeps the access token: this browser tab only, one entry per backend origin. */
@@ -424,6 +437,9 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
     },
     async voiceSaid() {
       return (await (await request(`${root}/voice/said`)).json()) as { said: SaidLine[]; available: boolean };
+    },
+    async operatorRequest(entryId, reason) {
+      return (await (await json("POST", "/operator/request", { entry_id: entryId, reason })).json()) as DeskRequestResult;
     },
     async askAudio(hypothesisId, audioBase64, contentType, person) {
       const path = `/cases/${encodeURIComponent(hypothesisId)}/ask/audio`;
@@ -773,6 +789,10 @@ export function createMockBackend(
     },
     async voiceSaid() {
       return { said: [], available: true };
+    },
+    // Task 69: the sample board has no loop; the slip is answered like the server would, and nothing is bought.
+    async operatorRequest(entryId, reason) {
+      return { inbox_id: `mock-${Date.now().toString(16)}`, at: new Date().toISOString(), dataset: snapshot.dataset, entry_id: entryId, reason, by: "human-desk", units: 1 };
     },
     async askAudio(hypothesisId) {
       const b = mockBriefing(snapshot, hypothesisId);

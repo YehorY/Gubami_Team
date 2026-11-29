@@ -163,6 +163,15 @@ export interface Shift {
   slips: number;
   /** Stamps that the server confirmed (the authorisation was in the snapshot). */
   closed: { findingId: string; ms: number; at: number }[];
+  /** Requisition slips the server accepted (202): each asks the loop for one unit. */
+  requisitions: Requisition[];
+}
+
+export interface Requisition {
+  inboxId: string;
+  entryId: string;
+  reason: string;
+  at: number;
 }
 
 export const newShift = (now: number, units: number): Shift => ({
@@ -172,6 +181,7 @@ export const newShift = (now: number, units: number): Shift => ({
   deferred: [],
   slips: 0,
   closed: [],
+  requisitions: [],
 });
 
 export const progressKey = (f: Pick<Finding, "finding_id" | "fingerprint">) => `${f.finding_id}:${f.fingerprint ?? "-"}`;
@@ -279,6 +289,7 @@ export interface ShiftReport {
   slips: number;
   units: number;
   unitsPerClosed: number | null;
+  requisitions: number;
   wrongful: string;
 }
 
@@ -293,6 +304,7 @@ export function shiftReport(shift: Shift, unitsNow: number): ShiftReport {
     slips: shift.slips,
     units,
     unitsPerClosed: shift.closed.length ? Math.round((10 * units) / shift.closed.length) / 10 : null,
+    requisitions: (shift.requisitions ?? []).length,
     wrongful: "unknown until the organiser reports",
   };
 }
@@ -319,6 +331,7 @@ export function parseShift(raw: string | null, now: number, units: number): Shif
       deferred: Array.isArray(s.deferred) ? s.deferred.map(String) : [],
       slips: typeof s.slips === "number" ? s.slips : 0,
       closed: Array.isArray(s.closed) ? (s.closed as Shift["closed"]) : [],
+      requisitions: Array.isArray(s.requisitions) ? (s.requisitions as Requisition[]) : [],
     };
   } catch {
     return newShift(now, units);
@@ -386,4 +399,63 @@ export function pulledSlips(snapshot: Snapshot, limit = 4): PulledSlip[] {
           status: d.status,
         })),
     }));
+}
+
+// ---- the requisition slip (task 69 addition B): one document, one reason, one unit ----
+
+export const REASON_MIN = 15;
+export const REASON_MAX = 200;
+const ENTRY_ID = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
+
+export const oneLine = (text: string) => text.split(/\s+/).filter(Boolean).join(" ");
+
+/** Why a slip cannot go (same rules as POST /operator/request), or null. */
+export function requisitionProblem(entryId: string, reason: string): string | null {
+  if (!ENTRY_ID.test(entryId.trim())) return "Name the entry (a ledger entry id such as GJ-2025-0001234).";
+  const r = oneLine(reason);
+  if (r.length < REASON_MIN) return "No reason, no document.";
+  if (r.length > REASON_MAX) return `Keep the reason to one line of at most ${REASON_MAX} characters.`;
+  return null;
+}
+
+/** The plain line shown before a slip is sent; on the Final it names the dataset and the units left. */
+export function requisitionConfirmation(entryId: string, reason: string, dataset: string, profile: string, unitsLeft: number | null): string {
+  const base = `This asks the running loop to buy 1 unit: ${entryId.trim()}. Reason: ${oneLine(reason)}`;
+  return profile === "final"
+    ? `${base} Dataset: ${dataset} (FINAL, a real unit; ${unitsLeft ?? "unknown"} units left).`
+    : `${base} Dataset: ${dataset}.`;
+}
+
+/** The entries of the file on the desk that have no document yet (the slip's picker). */
+export function entriesWithoutDocument(snapshot: Snapshot, finding: Finding | null, hypothesis: Hypothesis | undefined): string[] {
+  if (!finding) return [];
+  const ids = [...new Set([...(finding.accusation.transaction_ids ?? []), ...(hypothesis?.entry_ids ?? [])])];
+  const withDoc = new Set(snapshot.documents.filter((d) => d.status !== "unavailable").map((d) => d.entry_id));
+  return ids.filter((id) => !withDoc.has(id));
+}
+
+export interface RequisitionView {
+  req: Requisition;
+  state: "requested" | "acknowledged" | "pulled";
+  returned: PulledSlip["returned"];
+}
+
+/**
+ * Where a slip is: "requested" while the loop's inbox still lists it (or no status is known yet), "acknowledged"
+ * once the loop took it, "pulled" once the snapshot carries a request for that entry with the slip's reason.
+ */
+export function requisitionViews(snapshot: Snapshot, reqs: readonly Requisition[], pendingIds: readonly string[] | null): RequisitionView[] {
+  return [...reqs].reverse().map((req) => {
+    const bought = [...(snapshot.requests ?? [])]
+      .reverse()
+      .find((r) => r.entry_ids.includes(req.entryId) && oneLine(r.selection_reason ?? "").includes(oneLine(req.reason)));
+    if (bought) {
+      const returned = snapshot.documents
+        .filter((d) => d.request_id === bought.request_id)
+        .map((d) => ({ documentId: d.document_id, label: (d.filename ?? d.document_id ?? "document").replace(/^doc-[0-9a-f]{20}__/, ""), status: d.status }));
+      return { req, state: "pulled" as const, returned };
+    }
+    const waiting = pendingIds === null || pendingIds.includes(req.inboxId);
+    return { req, state: waiting ? ("requested" as const) : ("acknowledged" as const), returned: [] };
+  });
 }

@@ -996,3 +996,87 @@
   transform: rotate(-8deg);
   opacity: 0.85;
 }
+
+/* The requisition slip: a form on the desk, plain paper. */
+.desk-req {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 12px 16px 14px;
+  background: #fbfaf3;
+  color: var(--d-paper-ink);
+  border-top: 6px solid #3f6b5a;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.55);
+  font-size: 0.9375rem;
+  animation: desk-settle 220ms ease-out;
+}
+.desk-req-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: Georgia, "Liberation Serif", serif;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+.desk-req-head button {
+  margin-left: auto;
+  font-family: var(--font-sans);
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.desk-req-sub {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--d-paper-ink2);
+}
+.desk-req-row {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+}
+.desk-req-row > span {
+  padding-top: 5px;
+  color: var(--d-paper-ink2);
+}
+.desk-req-input {
+  width: 100%;
+  border: 1.5px solid #8f8774;
+  border-radius: 4px;
+  padding: 4px 8px;
+  background: #fff;
+  font-size: 0.9375rem;
+}
+.desk-req-hint {
+  margin-left: 78px;
+  font-size: 0.8125rem;
+  color: var(--d-paper-ink2);
+}
+.desk-req-confirm {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border: 1.5px dashed var(--d-paper-ink);
+  padding: 8px 10px;
+}
+.desk-pslip.is-mine {
+  border-top-color: #b0231b;
+  background: #fbf3e2;
+}
+.desk-pslip.is-mine .desk-pslip-stamp {
+  color: #b0231b;
+  border-color: #b0231b;
+}
+.desk-pslip.is-mine.is-pulled .desk-pslip-stamp {
+  color: #3f6b5a;
+  border-color: #3f6b5a;
+}

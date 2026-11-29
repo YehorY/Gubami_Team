@@ -12,6 +12,10 @@ import {
   newShift,
   parseShift,
   progressOf,
+  requisitionConfirmation,
+  requisitionProblem,
+  requisitionViews,
+  entriesWithoutDocument,
   pulledSlips,
   queuedSlips,
   tierWords,
@@ -188,5 +192,41 @@ describe("the partner's tray", () => {
     expect(p[0].requestId).toBe("R-2");
     expect(p[0].returned).toEqual([{ documentId: "doc-00000000000000000001", label: "invoice-7.html", status: "served" }]);
     expect(p[1].returned).toEqual([]);
+  });
+});
+
+describe("the requisition slip", () => {
+  it("no reason, no document", () => {
+    expect(requisitionProblem("GJ-1", "")).toBe("No reason, no document.");
+    expect(requisitionProblem("GJ-1", "  too   short  ")).toBe("No reason, no document.");
+    expect(requisitionProblem("../x", "a reason long enough to pass")).toMatch(/Name the entry/);
+    expect(requisitionProblem("GJ-1", "x".repeat(201))).toMatch(/at most 200/);
+    expect(requisitionProblem("GJ-2025-0001", "The payslip shows the account before the change.")).toBeNull();
+  });
+  it("the confirmation names the unit, and on the Final the dataset and the units left", () => {
+    expect(requisitionConfirmation("GJ-1", "why  this one", "practice", "practice", 3)).toBe(
+      "This asks the running loop to buy 1 unit: GJ-1. Reason: why this one Dataset: practice.",
+    );
+    expect(requisitionConfirmation("GJ-1", "why", "final", "final", 12)).toMatch(/FINAL, a real unit; 12 units left/);
+  });
+  it("the picker lists the file's entries without a document", () => {
+    const s = createMockSnapshot();
+    const f = s.findings[0];
+    const h = s.hypotheses.find((x) => x.hypothesis_id === f.hypothesis_id);
+    const ids = entriesWithoutDocument(s, f, h);
+    const withDoc = new Set(s.documents.filter((d) => d.status !== "unavailable").map((d) => d.entry_id));
+    for (const id of ids) expect(withDoc.has(id)).toBe(false);
+  });
+  it("a slip is requested, then acknowledged, then pulled with what came back", () => {
+    const s = createMockSnapshot();
+    const req = { inboxId: "abc", entryId: "GJ-9", reason: "The payslip shows the account.", at: 0 };
+    expect(requisitionViews(s, [req], ["abc"])[0].state).toBe("requested");
+    expect(requisitionViews(s, [req], null)[0].state).toBe("requested");
+    expect(requisitionViews(s, [req], [])[0].state).toBe("acknowledged");
+    s.requests = [{ request_id: "R-9", api_request_id: null, step: 9, entry_ids: ["GJ-9"], hypothesis_ids: [], selection_reason: "MANUAL: The payslip shows the account.", units: 1, charged: true, cache_hit: false, is_control: false }];
+    s.documents = [...s.documents, { document_id: "doc-00000000000000000009", request_id: "R-9", entry_id: "GJ-9", filename: "payslip.pdf", content_type: "application/pdf", status: "served" }];
+    const v = requisitionViews(s, [req], []);
+    expect(v[0].state).toBe("pulled");
+    expect(v[0].returned[0].label).toBe("payslip.pdf");
   });
 });

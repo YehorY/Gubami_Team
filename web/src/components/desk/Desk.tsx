@@ -24,6 +24,7 @@ import {
   pulledSlips,
   queuedSlips,
   recordClosed,
+  requisitionViews,
   tierWords,
   shiftReport,
   startFile,
@@ -32,6 +33,7 @@ import {
   type DeskFile,
   type Exhibit,
   type LampKey,
+  type Requisition,
   type Shift,
 } from "@/domain/desk";
 import { countdown, nextBatch, type OperatorStatus } from "@/domain/operator";
@@ -40,6 +42,7 @@ import { Briefing } from "../Briefing";
 import { DocViewer } from "../DocViewer";
 import type { ViewerTarget } from "../ui";
 import { knockSound, playBlob, stampSound, unlockAudio } from "./sound";
+import { RequisitionSlip } from "./Requisition";
 import { StampDialog } from "./StampDialog";
 import { useDeskData } from "./useDeskData";
 import "./desk.css";
@@ -145,6 +148,7 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
   const [slip, setSlip] = useState<{ text: string; n: number } | null>(null);
   const [stamping, setStamping] = useState(false);
   const [rundown, setRundown] = useState(false);
+  const [requisition, setRequisition] = useState(false);
   const [rules, setRules] = useState(false);
   const [report, setReport] = useState(false);
   const [pulse, setPulse] = useState<string[]>([]);
@@ -252,6 +256,7 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
     setViewer(null);
     setSlip(null);
     setRundown(false);
+    setRequisition(false);
   };
 
   const accuse = () => {
@@ -318,6 +323,7 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
     } else if (k === "b") setTab("blame");
     else if (k === "w") setTab("words");
     else if (k === "r") setRundown((v) => !v);
+    else if (k === "q" && backend.operatorRequest && !backend.readOnly) setRequisition((v) => !v);
     else if (k === "a") accuse();
     else if (k === "n") notYet();
     else if (k === "?") setRules((v) => !v);
@@ -442,9 +448,16 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
                       <span className="font-mono">{f!.finding_id}</span>
                     </div>
                   </div>
-                  <button type="button" className="desk-btn-quiet" onClick={() => setRundown((v) => !v)}>
-                    Rundown (R)
-                  </button>
+                  <div className="flex flex-none gap-2">
+                    {backend.operatorRequest && !backend.readOnly && (
+                      <button type="button" className="desk-btn-quiet" onClick={() => setRequisition((v) => !v)}>
+                        Requisition (Q)
+                      </button>
+                    )}
+                    <button type="button" className="desk-btn-quiet" onClick={() => setRundown((v) => !v)}>
+                      Rundown (R)
+                    </button>
+                  </div>
                 </div>
                 {sendNote(f!) && (
                   <div className="desk-card-stale" role="status">
@@ -514,6 +527,24 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
                     notes={notes}
                     ticked={progress?.ticked ?? []}
                     onTick={(n) => setShift((s) => toggleNote(s, f!, n))}
+                  />
+                )}
+                {requisition && (
+                  <RequisitionSlip
+                    key={current.finding.finding_id}
+                    snapshot={snapshot}
+                    backend={backend}
+                    file={current}
+                    unitsLeft={operator?.units?.left ?? (cap != null ? cap - units : null)}
+                    onSent={(req: Requisition) => {
+                      setShift((s) => ({ ...s, requisitions: [...(s.requisitions ?? []), req] }));
+                      setRequisition(false);
+                    }}
+                    onException={(text) => {
+                      setShift((s) => ({ ...s, slips: s.slips + 1 }));
+                      setSlip({ text: `Exception ${String(shift.slips + 1).padStart(2, "0")}: ${text}`, n: shift.slips + 1 });
+                    }}
+                    onClose={() => setRequisition(false)}
                   />
                 )}
                 {stamped && (
@@ -591,7 +622,7 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
               <li>Your phone decides: no code, no accusation.</li>
             </ol>
           </section>
-          <PartnerTray snapshot={snapshot} operator={operator} />
+          <PartnerTray snapshot={snapshot} operator={operator} requisitions={shift.requisitions ?? []} />
           <section className="desk-tray" aria-label="Closed tray">
             <div className="desk-label">Closed tray</div>
             {tray.length === 0 && <p className="desk-empty">Nothing stamped yet tonight.</p>}
@@ -604,7 +635,7 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
               </div>
             ))}
           </section>
-          <div className="desk-keys">1 2 3 exhibits · B blame · W words · R rundown · A accuse · N not yet · ? rules</div>
+          <div className="desk-keys">1 2 3 exhibits · B blame · W words · R rundown · Q requisition · A accuse · N not yet · ? rules</div>
         </aside>
 
         {rundown && f && (
@@ -812,6 +843,7 @@ function ShiftReportCard({
     ["Review exceptions", String(report.slips)],
     ["Units your partner spent", String(report.units)],
     ["Units per closed file", report.unitsPerClosed == null ? "—" : String(report.unitsPerClosed)],
+    ["Requisition slips (1 unit each)", String(report.requisitions)],
   ];
   return (
     <div role="dialog" aria-modal="true" aria-label="Shift report" className="desk-scrim" onClick={onClose}>
@@ -848,13 +880,42 @@ function ShiftReportCard({
 }
 
 /** The partner's tray: what the loop will buy next (each one unit, each with its reason) and what it pulled. */
-function PartnerTray({ snapshot, operator }: { snapshot: Snapshot; operator: OperatorStatus | null }) {
+function PartnerTray({
+  snapshot,
+  operator,
+  requisitions,
+}: {
+  snapshot: Snapshot;
+  operator: OperatorStatus | null;
+  requisitions: Requisition[];
+}) {
   const queued = queuedSlips(nextBatch(snapshot, operator), 4);
   const pulled = pulledSlips(snapshot, 3);
+  // GET /operator lists the inbox lines the loop has not acknowledged yet (absent: no status known).
+  const inbox = (operator as (OperatorStatus & { inbox?: { pending?: { id: string }[] } }) | null)?.inbox;
+  const mine = requisitionViews(snapshot, requisitions, inbox?.pending ? inbox.pending.map((p) => p.id) : null);
+  const mineIds = new Set(mine.filter((m) => m.state === "pulled").map((m) => m.req.entryId));
   return (
     <section className="desk-ptray" aria-label="Your partner's tray" data-testid="partner-tray">
       <div className="desk-label">Your partner&apos;s tray</div>
-      {queued.length === 0 && <p className="desk-empty">Nothing queued. Your partner buys nothing without a reason.</p>}
+      {mine.map((m) => (
+        <div key={m.req.inboxId} className={`desk-pslip is-mine is-${m.state}`} data-testid={`req-${m.req.inboxId}`}>
+          <span className="desk-pslip-stamp">
+            {m.state === "pulled" ? "PULLED · ASKED BY YOU" : m.state === "acknowledged" ? "TAKEN BY YOUR PARTNER" : "REQUESTED BY YOU"}
+          </span>
+          <div className="desk-pslip-top">
+            <span className="font-mono">{m.req.entryId}</span>
+            <span className="desk-pslip-unit">1 unit</span>
+          </div>
+          <div className="desk-pslip-why">{m.req.reason}</div>
+          {m.state === "pulled" && (
+            <div className="desk-pslip-back">
+              {m.returned.length ? m.returned.map((r) => `${r.label} (${r.status.replaceAll("_", " ")})`).join(" · ") : "nothing came back"}
+            </div>
+          )}
+        </div>
+      ))}
+      {queued.length === 0 && mine.length === 0 && <p className="desk-empty">Nothing queued. Your partner buys nothing without a reason.</p>}
       {queued.map((q) => (
         <div key={`q-${q.entryId}`} className="desk-pslip">
           <div className="desk-pslip-top">
@@ -865,7 +926,7 @@ function PartnerTray({ snapshot, operator }: { snapshot: Snapshot; operator: Ope
           <div className="desk-pslip-why">{q.why}</div>
         </div>
       ))}
-      {pulled.map((p) => (
+      {pulled.filter((p) => !(p.entryIds.length === 1 && mineIds.has(p.entryIds[0]))).map((p) => (
         <div key={p.requestId} className="desk-pslip is-pulled">
           <span className="desk-pslip-stamp">PULLED</span>
           <div className="desk-pslip-top">
