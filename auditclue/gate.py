@@ -1639,6 +1639,37 @@ def judged_contradiction(case: "CaseFile") -> bool:
     return len({d for c in comps for d in c.document_ids if d in received}) >= 2
 
 
+ROUTING_CHECKS = {"payee_account_held_by_other", "payee_account_vs_master", "bank_change_before_payment"}
+NO_BENEFIT_CHECK = "benefit (human decision): "
+
+
+def own_routing_without_benefit(case: "CaseFile", have: set[str], structural: list[str]) -> str | None:
+    """Task 77: route A with a routing contradiction (money paid to an account held by someone else) established by
+    the person's own act and knowledge by the same contradiction repeated by their own act (the repetition rule only
+    counts contradictions with the person's own act among the facts), but no own benefit. Only a strong candidate for a
+    human: returns the reviewer's note, or None. A preparer-only or approver-only person never qualifies."""
+    if case.hypothesis.no_cash or "own_benefit" in have or not {"contradiction", "knowledge"} <= have:
+        return None
+    if any(r.startswith("preparer only") or r == APPROVER_ONLY for r in structural):
+        return None
+    received = set(case.received)
+    routing = [c for c in case.components if c.name == "contradiction" and c.route in ROUTING_CHECKS
+               and c.scheme_entry_ids and _held(c, received)]
+    repeated = [c for c in case.components if c.name == "knowledge" and c.route == "repetition"
+                and c.scheme_entry_ids and _held(c, received)]
+    pair = next((r for r in routing for k in repeated if set(k.fact_ids) == set(r.fact_ids)), None)
+    if pair is None:
+        return None
+    by_id = {f.fact_id: f for f in case.component_facts}
+    holders = sorted({by_id[i].subject_name for i in pair.fact_ids if i in by_id
+                      and by_id[i].kind == "account_holder" and by_id[i].subject_name})
+    holder = ", ".join(holders) or "someone other than the payee"
+    who = case.person_name or case.person_id
+    staff = ", who is not on the staff list" if "not on the staff list" in (pair.summary or "") else ""
+    return (f"money went to an account held by {holder}{staff}; no document held ties {holder} to {who} or to "
+            f"{who}'s documented household, and no document shows {who}'s own benefit: a human must decide")
+
+
 def refresh(case: "CaseFile") -> "CaseFile":
     """Re-evaluate status, reasons, knowledge gaps and the not-to-blame sentence."""
     from auditclue.gate_evidence import not_to_blame
@@ -1647,7 +1678,8 @@ def refresh(case: "CaseFile") -> "CaseFile":
     have = present(case)
     open_counters = unanswered(case)
     structural = [r for r in reasons if not r.startswith(("clearing counter-fact", "unanswered counter-fact"))]
-    case.gaps = [g for g in case.gaps if not g.startswith(("knowledge:", "motive:"))]
+    case.gaps = [g for g in case.gaps if not g.startswith(("knowledge:", "motive:", NO_BENEFIT_CHECK))]
+    case.open_checks = [c for c in case.open_checks if not c.startswith(NO_BENEFIT_CHECK)]
     case.scheme_entry_ids = sorted({e for c in case.components if c.name in CORE for e in c.scheme_entry_ids})
     hyp_entries = list(dict.fromkeys(case.hypothesis.entry_ids + [e for m in case.hypothesis.mismatches
                                                                  for e in m.entry_ids + m.context_entry_ids]))
@@ -1680,6 +1712,10 @@ def refresh(case: "CaseFile") -> "CaseFile":
         case.gaps.append(f"knowledge: a cross-check of correspondence for {entries} showing {case.person_name or case.person_id} "
                          f"was told and maintained it, or the same material contradiction by their own act on "
                          f"{REPEAT_MIN} scheme entries")
+    elif note := own_routing_without_benefit(case, have, structural):
+        case.status = "strong_candidate"  # task 77: never ready, never automatic; benefit is the human's call
+        case.gaps.append(NO_BENEFIT_CHECK + note)
+        case.open_checks.append(NO_BENEFIT_CHECK + note)
     elif judged_contradiction(case):
         case.status = "strong_candidate"  # task 26: a judgement finding by the person's own act, for a human only
         case.gaps.append("judgement: the documents show the contradiction and the person's own act; no document shows "
