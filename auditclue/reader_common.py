@@ -101,6 +101,17 @@ def document_day_order(text: str) -> bool | None:
     return day if day != month else None
 
 
+def fallback_day_first(dotted: bool) -> bool:
+    """Task 49 (review 2): the one precedence for a numeric date whose own value and document show no order, shared by
+    the readers and the registers: dotted dates are day first (no one writes month.day.year), else the ledger's
+    detected order (ingest_summary.json), else month first."""
+    if dotted:
+        return True
+    from auditclue.registers import _LEDGER  # the ledger's detected order
+
+    return bool(_LEDGER["day_first"]) if _LEDGER["day_first"] is not None else False
+
+
 @contextmanager
 def reading_order(day_first: bool | None):
     """Numeric dates read while inside follow `day_first` when their own value does not show the order."""
@@ -123,10 +134,7 @@ def _numeric_date(value: str) -> str | None:
     else:
         day_first = _READING_ORDER.get()
         if day_first is None:
-            from auditclue.registers import _LEDGER  # the ledger's detected order (ingest_summary.json)
-
-            ledger = _LEDGER["day_first"]  # None: slashes month first, as before; dots day first (registers' rule)
-            day_first = ledger if ledger is not None else match.group(2) == "."
+            day_first = fallback_day_first(match.group(2) == ".")
     day, month = (a, b) if day_first else (b, a)
     try:
         return datetime(year, month, day).date().isoformat()

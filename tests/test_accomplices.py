@@ -378,21 +378,24 @@ def test_twin_6_the_line_manager_who_approves_every_claim_recurs_but_stays_out()
     for primary in primaries:
         v = verdicts(primary)[APPR]
         assert v["classification"] == "not_examined", v
-        assert "only as their line manager" in v.get("note", "")
+        # task 49 (review 2): the claims of one claimant are one subject, so no pair repetition is even found
+        assert "no recurrence" in v["reason"]
     assert {c.status for c in cases if c.person_id == APPR} == {"open"}
 
 
 def test_twin_6b_the_only_approver_of_the_department_recurs_but_stays_out():
     primary = next(c for c in claim_scenario(approver_is_manager=False) if c.person_id == MGR and c.status == "ready")
     v = verdicts(primary)[APPR]
-    assert v["classification"] == "not_examined" and "only approver of the department" in v.get("note", "")
+    assert v["classification"] == "not_examined" and "no recurrence" in v["reason"]
 
 
-def test_twin_6c_the_same_approver_outside_the_line_with_other_approvers_is_a_candidate():
+def test_twin_6c_a_pool_approver_of_one_claimants_overclaims_is_not_a_pair_by_repetition():
+    # task 49 (review 2, carbon 3): an approver from a pool who approved several overclaimed claims of the SAME
+    # claimant has one subject, not two: approving is their routine; only an own message or a benefit link raises them
     cases = claim_scenario(approver_is_manager=False, other_approver=True)
     primary = next(c for c in cases if c.person_id == MGR and c.status == "ready")
     v = verdicts(primary)[APPR]
-    assert v["classification"] == "accomplice_candidate" and [c["kind"] for c in v["corroboration"]] == ["REP"]
+    assert v["classification"] == "not_examined" and not v["corroboration"]
     assert {c.person_id for c in cases if c.status == "ready"} == {MGR}
 
 

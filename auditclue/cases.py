@@ -448,9 +448,15 @@ def build_cases(leads: list[Lead], facts: list[Fact], people: PeopleGraph, *,
         built += examine(hyp, built, ctx, received)
         # task 44: never a case the selector's L1/L2 link request waits on (selector._link_gap: the person prepared and
         # approved an entry, or keyed the payee's account, and a document of it is held)
-        link_pending = [c for c in built if c.received and ("changed_master_data" in c.role_names() or (
-            {e for r in c.roles if r.role == "preparer" for e in r.entry_ids}
-            & {e for r in c.roles if r.role == "approver" for e in r.entry_ids}))]
+        # task 49 (review 2): a ledger self-approval counts when a document of that entry is held, even where the held
+        # documents carry no Prepared by / Approved by field of the person's (a payment instruction)
+        def _self_approved_held(c) -> bool:
+            both = ({e for r in c.roles if r.role == "preparer" for e in r.entry_ids}
+                    & {e for r in c.roles if r.role == "approver" for e in r.entry_ids})
+            return any(set(ctx.index.entry_docs.get(e, ())) & received for e in both)
+
+        link_pending = [c for c in built if (c.received and "changed_master_data" in c.role_names())
+                        or _self_approved_held(c)]
         if weak and built and not link_pending and all(c.status == "open" and not c.components
                                                        and not c.document_requests for c in built):
             pruned_pairs += len(built)

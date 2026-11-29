@@ -19,7 +19,7 @@ from collections.abc import Callable
 from datetime import date
 from pathlib import Path
 
-from auditclue.reader_common import normalise_date
+from auditclue.reader_common import fallback_day_first, normalise_date
 
 LEDGER_DAY_FIRST = False  # without an ingest summary: month first, as ingest read the practice ledger
 # task 44: the ledger's day/month order as ingest detected it (state/ingest_summary.json, `adopt_ledger_order`)
@@ -100,11 +100,9 @@ def day_order(values) -> bool | None:
         return None
     if first or second:
         return first
-    if _LEDGER["day_first"] is not None:
-        return _LEDGER["day_first"]
-    if any("." in m.group(0) for m in parts):
-        return True
-    return LEDGER_DAY_FIRST
+    # task 49 (review 2): one precedence with the readers (reader_common.fallback_day_first): dotted day first, else the
+    # ledger's order, else month first
+    return fallback_day_first(any("." in m.group(0) for m in parts))
 
 
 def parse_date(text, day_first: bool = False) -> date | None:

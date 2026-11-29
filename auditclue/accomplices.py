@@ -71,6 +71,7 @@ from auditclue.gate import (
     read_mismatch,
 )
 from auditclue.people import normalise, ref_id
+from auditclue.instructions import asked_to_check
 from auditclue.roles import KIND_ROLE, Role, established, resolved
 
 if TYPE_CHECKING:  # pragma: no cover
@@ -136,7 +137,8 @@ def own_sentences(f: Fact) -> list[str]:
     if said:
         return said
     sender = f.details.get("From") or ""
-    if sender and f.person_id and f.person_id not in sender and normalise(f.subject_name or "") not in normalise(sender):
+    name = normalise(f.subject_name or "")  # task 49 (review 2): an empty name never matches every sender
+    if sender and f.person_id and f.person_id not in sender and (not name or name not in normalise(sender)):
         return []
     subject = (f.details.get("Subject") or "").strip()
     body = f.quote or ""
@@ -145,7 +147,8 @@ def own_sentences(f: Fact) -> list[str]:
     cut = QUOTED_TAIL.search(body)
     body = QUOTED.sub(" ", body[:cut.start()] if cut else body)
     kept = [s.strip() for s in SENTENCE_END.split(body) if s and s.strip()]
-    kept = [s for s in kept if not QUESTION.search(s) and not NEGATED.search(s) and not ACKNOWLEDGED.search(s)]
+    kept = [s for s in kept if not QUESTION.search(s) and not NEGATED.search(s) and not ACKNOWLEDGED.search(s)
+            and not asked_to_check(s)]  # task 49 (review 2): a request only to check asserts nothing
     return [s for s in kept if ASSERTS.search(s) or instructs_or_asserts(s)]
 
 
@@ -326,8 +329,9 @@ class _Exam:
         if SERVICES.search(category or ""):
             return "services", None, []
         if category:
+            # task 49 (review 2): a peer receipt is an independent one: never one q accepted or a primary acted on
             peers = [d for d, facts in self.idx.by_doc.items() if d != f.document_id
-                     and any(g.kind == "received_by" for g in facts)
+                     and any(g.kind == "received_by" for g in facts) and self.independent(pid, facts)
                      and any(g.kind == "field" and (g.value or "") == category and "category" in (g.label or "").casefold()
                              for g in facts)]
             if peers and not any(any(g.kind == "logged_by" for g in self.idx.by_doc.get(d, [])) for d in peers):
@@ -342,6 +346,15 @@ class _Exam:
         po = [g for p in requesters for g in self.idx.by_person.get(p, []) if g.kind == "requested_by"
               and (g.counterparty or "") == ref and g.document_id in self.received]
         return "unsupported", Finding("FC", summary, [f, *po[:1]], list(f.entry_ids), supplier, ref), []
+
+    def independent(self, pid: str, facts: list[Fact]) -> bool:
+        """Task 49 (review 2): a receipt neither q nor a primary acted on, on an order no primary requested."""
+        actors = {pid} | self.primary_ids
+        if any(resolved(g) and g.person_id in actors for g in facts):
+            return False
+        refs = {g.counterparty for g in facts if g.kind == "received_by" and g.counterparty}
+        return not any(g.kind == "requested_by" and (g.counterparty or "") in refs
+                       for p in sorted(self.primary_ids) for g in self.idx.by_person.get(p, []))
 
     def supplier(self, doc: str) -> str:
         facts = list(self.idx.by_doc.get(doc, []))
@@ -376,7 +389,10 @@ class _Exam:
             summary = (f"{_name(self.ctx, pid)} {act.text().rsplit(' [', 1)[0]}; "
                        + (f"the {', '.join(kinds)} contradict{'s' if len(kinds) == 1 else ''} it" if kinds else
                           "another held record contradicts it"))
-            subject = (m.counterparties[0] if m.counterparties else "") or ",".join(sorted(m.entry_ids)[:1])
+            # task 49 (review 2): the subject of a claim finding is the claimant, never the claim number (two claims of one
+            # claimant are one subject for the pair's repetition)
+            claimant = next((f.subject_name or f.person_id for f in reading.facts if f.kind == "claimed_by" and resolved(f)), "")
+            subject = claimant or (m.counterparties[0] if m.counterparties else "") or ",".join(sorted(m.entry_ids)[:1])
             out.append(Finding("FC", summary, [*own, *others], list(reading.scheme or m.entry_ids), subject))
         return sorted(out, key=lambda x: (x.subject, x.summary))
 
@@ -409,9 +425,12 @@ class _Exam:
                 return over, "", []
             limit, where = self.limit(pid)
             amount = self.entry_amount(act.entries, act.fact.document_id if act.fact else "")
-            if limit is not None and amount is not None:
+            if limit is not None and amount is not None and amount <= limit:
                 shown = "no limit" if not limit.is_finite() else f"{limit:,.2f}"
                 return None, f"approved within {where} ({shown})", [act.fact] if act.fact else []
+            if limit is not None and amount is not None:  # task 49 (review 2): above the limit, under a delegation
+                return None, f"approved {amount:,.2f} above {where} under a delegation valid on its date", \
+                    [act.fact] if act.fact else []
             return None, "", []
         if act.kind == "received_by":
             state, fc, facts = self.receipt(pid, act.fact)
@@ -434,6 +453,20 @@ class _Exam:
         return next((m for m in self.ctx.all_mismatches if is_statement(m) and not m.explained
                      and set(m.entry_ids) & entries), None)
 
+    def questioned(self, pid: str, act: Act) -> Fact | None:
+        """Task 49: q's own message on the entry, on or before the act, that asks a question (where the support is): a
+        preparer who documented the doubt and was overruled is the honest look-alike, never raised automatically."""
+        when = _day(act.fact) or next((self.ctx.entry_people[e].posting_date for e in act.entries
+                                       if e in self.ctx.entry_people), "")
+        for f in _sorted(self.idx.by_person.get(pid, [])):
+            if f.kind not in ("sent_message", "statement") or not set(f.entry_ids) & set(act.entries):
+                continue
+            if when and _day(f) and _day(f) > when[:10]:
+                continue
+            if any(QUESTION.search(x.strip()) for x in SENTENCE_END.split(f.quote or "") if x.strip()):
+                return f
+        return None
+
     def instructed_act(self, pid: str, act: Act) -> tuple[Finding, Finding] | None:
         """Task 49: (FC, INS) when q prepared an entry a statement cross-check finds unsupported on someone's written
         instruction: the instruction never explains such an entry."""
@@ -445,6 +478,8 @@ class _Exam:
         reason, facts = self.written_request(pid, act)
         if not reason or not facts:
             return None
+        if self.questioned(pid, act):
+            return None  # they asked in writing for the support before booking: an auditor's question, not raised
         msg = facts[0]
         cited = [self.ctx.facts[i] for i in m.fact_ids if i in self.ctx.facts and established(self.ctx.facts[i])]
         entries = sorted(set(act.entries) & set(m.entry_ids)) or list(act.entries)
@@ -487,8 +522,9 @@ class _Exam:
             if ref_id(f.counterparty or "") != pid and pid not in (f.counterparty or ""):
                 continue
             said = own_assertions(f)
-            if not said or not (f.person_id == owner or self.about(" ".join(said) + " " + (f.details.get("Subject") or ""),
-                                                                    topic)):
+            on_entry = bool(set(f.entry_ids) & set(act.entries))  # task 49: filed on the entry's own correspondence
+            if not said or not (on_entry or f.person_id == owner
+                                or self.about(" ".join(said) + " " + (f.details.get("Subject") or ""), topic)):
                 continue
             if when and _day(f) and _day(f) > when[:10]:
                 continue
@@ -511,7 +547,8 @@ class _Exam:
     def explain(self, pid: str, act: Act) -> tuple[str, list[Fact], list[dict]]:
         """(documented reason, facts, documents that would settle it) for an act that is no false confirmation."""
         if act.kind in ("prepared_by", "ledger_preparer", "approval_recorded_by", "entered_by"):
-            if act.kind != "entered_by":
+            # task 49 (review 2): recording an approval in someone else's name is never explained by that approval
+            if act.kind not in ("entered_by", "approval_recorded_by"):
                 reason, facts = self.on_confirmation(pid, act)
                 if reason:
                     return reason, facts, []
@@ -597,7 +634,9 @@ class _Exam:
         if len(found) < 2:
             return None, ""
         fcs = [x for k in sorted(found) for x in found[k]]
-        approvals = all(f.kind == "approved_by" for x in fcs for f in x.facts if f.person_id == pid)
+        # task 49 (review 2): only q's confirmations decide whether every repeated act is an approval
+        approvals = all(f.kind == "approved_by" for x in fcs for f in x.facts
+                        if f.person_id == pid and f.kind in CONFIRM_KINDS)
         if approvals and (self.line_manager(primary, pid) or self.only_approver(primary, pid)):
             why = "line manager" if self.line_manager(primary, pid) else "only approver of the department"
             return None, (f"recurs with {_who(self.ctx, primary)} on {len(found)} subjects only as their {why}; "

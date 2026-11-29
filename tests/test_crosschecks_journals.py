@@ -354,7 +354,11 @@ def test_no_case_is_ever_ready_and_the_instructing_director_is_a_strong_candidat
     status = {(c.person_id, c.hypothesis.scheme): c.status for c in cases}
     # contradiction (the reserve check), decision (their approval of the release), motive (the target)
     assert status[("p-220", "reserve_released_without_exposure")] == "strong_candidate"
-    assert status[("p-211", "reserve_released_without_exposure")] == "open"  # the preparer: no act, no target
+    # task 49 (item 5): the preparer released the reserve on p-220's written instruction, an entry the reserve check finds
+    # unsupported: an accomplice candidate of p-220 (never automatic), no longer cleared by the request
+    preparer = next(c for c in cases if c.person_id == "p-211" and c.hypothesis.scheme == "reserve_released_without_exposure")
+    assert preparer.status == "strong_candidate"
+    assert preparer.accomplice_of["person_id"] == "p-220" and preparer.accomplice_of["kind"] == "instructed_preparer"
     assert status[("p-210", "topside_without_support")] == "open"
     assert status[("p-212", STOCK)] == "strong_candidate"  # judgement: the clerk's own write-off and release
 

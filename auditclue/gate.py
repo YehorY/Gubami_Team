@@ -310,9 +310,19 @@ class ChangeRow:
     requester: str  # text after "request of", if any
 
 
+ENVELOPE = {"from", "to", "cc", "bcc", "sent", "date", "subject", "at", "attachments"}
+
+
 def is_change_row(f: Fact) -> bool:
-    """A change-log row (old/new value columns, or a value labelled new/old/previous) is never a payment (R5)."""
+    """A change-log row (old/new value columns, or a value labelled new/old/previous) is never a payment (R5). Task 49:
+    a message's envelope (From / To / Subject) is no old/new pair: a message, or a row whose only old/new columns are a
+    bare From and To beside a subject or a time, is never a change row."""
+    if f.kind in MESSAGE_KINDS:
+        return False
     keys = list(f.details)
+    envelope = {k.strip().casefold() for k in keys} & ENVELOPE
+    if {"from", "to"} <= envelope and envelope & {"subject", "at", "sent", "cc", "bcc", "attachments"}:
+        keys = [k for k in keys if k.strip().casefold() not in ("from", "to")]
     if any(_is(k, OLD_WORDS) for k in keys) and any(_is(k, NEW_WORDS) for k in keys):
         return True
     return bool(f.label) and (_is(f.label, NEW_WORDS) or _is(f.label, OLD_WORDS))
@@ -480,7 +490,12 @@ class AccountIndex:
         payee setup, holder letter or master record."""
         if f.kind in ("bank_account", "bank_counterparty") and f.details:
             return True
-        return f.kind == "payee_account" and any(x.kind == "amount" for x in self.by_doc.get(f.document_id, []))
+        if f.kind != "payee_account":
+            return False
+        docs = self.__dict__.get("_amount_docs_cache")  # task 49, speed: the documents stating an amount, listed once
+        if docs is None:
+            docs = self._amount_docs_cache = {d for d, xs in self.by_doc.items() if any(x.kind == "amount" for x in xs)}
+        return f.document_id in docs
 
     def record_of(self, names: set[str]) -> str:
         """The record key for a party named by id or name: its id when a master record gives one, else the name."""

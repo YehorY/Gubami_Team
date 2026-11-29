@@ -167,7 +167,7 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                     question=f"{f.doc_kind} {f.document_id} explains the booking: \"{f.quote}\""))
     # approved HR action explaining the payment. Task 44: an HR action explains pay to the employee it concerns, never
     # pay that went into an account held by someone else
-    elsewhere = _paid_to_another_holder(ctx, set(hyp.entry_ids))
+    elsewhere = _paid_to_another_holder(ctx, frozenset(hyp.entry_ids))
     for f in ctx.related:
         text = " ".join([f.quote, *f.details.values()])
         if f.kind == "approved_by" and set(f.entry_ids) & set(hyp.entry_ids) and HR_WORDS.search(text) and not elsewhere:
@@ -183,7 +183,7 @@ def counters(case: "CaseFile", ctx: HypContext) -> list[CounterFact]:
                 if i in ctx.facts and ctx.facts[i].kind == "payee_account"}
     accounts |= {idx.account(ctx.facts[i].counterparty) for r in case.roles if r.role in ("account_holder", "payee")
                  for i in r.fact_ids if i in ctx.facts}
-    accounts |= {acc for acc, pays in idx.payments.items() if any(set(p.entry_ids) & set(hyp.entry_ids) for p in pays)}
+    accounts |= _accounts_paid_on(ctx, frozenset(hyp.entry_ids))
     for account in sorted(a for a in accounts if a and ownership_scheme):
         payees = {r for p in idx.payments.get(account, []) for r in idx.payment_records(p) if idx.is_staff(r)}
         for h in idx.holders.get(account, []):
@@ -349,14 +349,40 @@ def _account_parties(ctx: HypContext) -> dict[str, set[str]]:
     return out
 
 
-def _paid_to_another_holder(ctx: HypContext, entries: set[str]) -> bool:
+def _accounts_paid_on(ctx: HypContext, entries: frozenset[str]) -> set[str]:
+    """Accounts with a payment fact on any of these entries (task 49, speed: one answer per entry set and index)."""
+    idx = ctx.index
+    cache = idx.__dict__.setdefault("_accounts_paid_on_cache", {})
+    if entries not in cache:
+        by_entry = idx.__dict__.get("_accounts_by_entry_cache")
+        if by_entry is None:
+            by_entry = {}
+            for acc, pays in idx.payments.items():
+                for p in pays:
+                    for e in p.entry_ids:
+                        by_entry.setdefault(e, set()).add(acc)
+            idx.__dict__["_accounts_by_entry_cache"] = by_entry
+        cache[entries] = {a for e in entries for a in by_entry.get(e, ())}
+    return set(cache[entries])
+
+
+def _paid_to_another_holder(ctx: HypContext, entries: frozenset[str]) -> bool:
+    """Memoised per entry set and index (task 49, speed); see `_another_holder`."""
+    cache = ctx.index.__dict__.setdefault("_another_holder_cache", {})
+    if entries not in cache:
+        cache[entries] = _another_holder(ctx, entries)
+    return cache[entries]
+
+
+def _another_holder(ctx: HypContext, entries: frozenset[str]) -> bool:
     """A payment on these entries went into an account an established holder record names someone other than the
     person or party the payment is for (pay of one employee into another person's account). Task 49 (review 2): the
     holder may be an outsider the bank names only by name (a culprit's partner); the payee is read from the payment's
     own documents, never from a bank-statement row that names the receiving holder; a holder in the payee's own
     household (a joint account with their partner) is not someone else."""
     idx = ctx.index
-    for account, pays in idx.payments.items():
+    for account in sorted(_accounts_paid_on(ctx, entries)):
+        pays = idx.payments.get(account, [])
         mine = [p for p in pays if idx.is_payment_fact(p) and set(p.entry_ids) & entries]
         if not mine:
             continue
