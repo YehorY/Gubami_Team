@@ -3,7 +3,7 @@
  * `GET /operator` status (auditclue/status.py; API_CONTRACT.md "Additions 2026-11-29 (task 64)").
  * Nothing here approves or promotes: the humans do that in the case panel and the candidates list.
  */
-import type { Alert, AlertCase, OperatorNote, PlanItem, Snapshot } from "./contract";
+import type { Alert, AlertCase, CaseSeverity, OperatorNote, PlanItem, Snapshot } from "./contract";
 
 /** The day's fixed points (RUNBOOK.md "Seats and timeline"), local time. */
 export const DAY_POINTS: { at: string; label: string }[] = [
@@ -112,26 +112,44 @@ export function openAlerts(snapshot: Snapshot, status: OperatorStatus | null): (
 /** (b) "Needs you now": every open alert for a human, urgent first, then by amount; info last. */
 export function needsYou(snapshot: Snapshot, status: OperatorStatus | null): NeedRow[] {
   const byPerson = new Map(snapshot.findings.map((f) => [f.person_id, f.hypothesis_id]));
+  // Task 75: the alert's text is frozen when it is raised; the snapshot's case has the current scale.
+  const current = new Map<string, CaseSeverity>();
+  for (const c of snapshot.candidates ?? []) if (c.severity?.sentence) current.set(c.hypothesis_id, c.severity);
+  for (const f of snapshot.findings) if (f.severity?.sentence) current.set(f.hypothesis_id, f.severity);
   return openAlerts(snapshot, status)
     .filter((a) => a.who === "human")
     .map((a) => {
       const c = a.case ?? {};
+      const hypothesisId = c.hypothesis_id ?? (c.person_id ? (byPerson.get(c.person_id) ?? null) : null);
+      const now = hypothesisId ? current.get(hypothesisId) : undefined;
       return {
         id: a.alert_id,
         level: a.level,
         person: c.person ?? "the run",
         ask: a.key ? askOf(a.key) : a.message.split(":")[0].slice(0, 40),
         message: a.message,
-        scale: c.scale ?? (c.amount != null ? `${c.amount.toLocaleString("en")} over ${c.entries ?? "?"} entries` : ""),
-        hypothesisId: c.hypothesis_id ?? (c.person_id ? (byPerson.get(c.person_id) ?? null) : null),
-        amount: c.amount ?? 0,
+        scale:
+          now?.sentence ??
+          c.scale ??
+          (c.amount != null ? `${c.amount.toLocaleString("en")} over ${c.entries ?? "?"} entries` : ""),
+        hypothesisId,
+        amount: now?.documented_amount ?? c.amount ?? 0,
         acked: Boolean(a.acked_at),
       };
     })
     .sort((x, y) => LEVEL[x.level] - LEVEL[y.level] || y.amount - x.amount || x.id.localeCompare(y.id));
 }
 
-function hhmmss(iso: string | null | undefined): string {
+/**
+ * Task 75: the MCP server echoes every tool call as a note, `agent <tool>: <summary>` (auditclue/mcp_server.py),
+ * e.g. "agent tell_note: queued note (…) in …/inbox.jsonl; …". That is plumbing, not the agent speaking.
+ */
+export function isToolEcho(text: string): boolean {
+  return /^agent [a-z][a-z0-9_]*: /.test(text);
+}
+
+/** A clock time in the viewer's local time zone (like the run bar's clock), "–" when unknown. */
+export function hhmmss(iso: string | null | undefined): string {
   if (!iso) return "–";
   const d = new Date(iso);
   return Number.isNaN(d.getTime()) ? "–" : d.toTimeString().slice(0, 8);
@@ -150,6 +168,21 @@ export function operatorStrip(status: OperatorStatus | null): { text: string; st
     `last tick ${hhmmss(l.last_tick)}`,
   ];
   return { text: parts.filter(Boolean).join(" · "), stale, known: true };
+}
+
+/**
+ * Task 75: the desk's sign that the loop is not working for you: the board's strip text when the loop is
+ * lost or stopped, or when it is alive but has stopped buying (with the reason's first clause). Else null.
+ */
+export function loopSign(status: OperatorStatus | null): string | null {
+  if (!status) return null;
+  const strip = operatorStrip(status);
+  if (strip.stale) return strip.text;
+  if (status.buying && !status.buying.on) {
+    const why = status.buying.stop_reason.split(" - ")[0].trim();
+    return `${strip.text} · not buying${why ? ` (${why})` : ""}`;
+  }
+  return null;
 }
 
 /** Minutes until each fixed point of the day still ahead of `now` (local time). */
@@ -197,7 +230,11 @@ export function agentFeed(snapshot: Snapshot, status: OperatorStatus | null, lim
     ? status.notes.map((n) => ({ note_id: n.id, at: n.at, by: n.by === "operator" ? "operator" : "agent", text: n.text }))
     : (snapshot.notes ?? []);
   const lines: FeedLine[] = [
-    ...notes.map((n) => ({ at: n.at, kind: "note", text: n.text, speech: true })),
+    ...notes.map((n) =>
+      isToolEcho(n.text)
+        ? { at: n.at, kind: "tool", text: n.text, speech: false }
+        : { at: n.at, kind: "note", text: n.text, speech: true },
+    ),
     ...(status?.actions ?? []).map((a) => ({ at: a.at, kind: a.kind, text: a.text, tier: a.tier, speech: false })),
   ];
   return lines.sort((a, b) => b.at.localeCompare(a.at)).slice(0, limit);

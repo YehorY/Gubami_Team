@@ -6,6 +6,7 @@
  * comes from the browser tab, and it never stands in for a server state.
  */
 import type { Evidence, Finding, Hypothesis, Snapshot } from "./contract";
+import { isToolEcho } from "./operator";
 import { isSendBlocked, nextBatch, sendNote, type SendNote } from "./view";
 
 export type ExhibitKey = "ex1" | "ex2" | "ex3";
@@ -340,7 +341,8 @@ export function parseShift(raw: string | null, now: number, units: number): Shif
 
 /** The partner line: the operating agent's latest note, else a quiet line. Speech only, never an approval. */
 export function partnerLine(snapshot: Snapshot): string {
-  const notes = (snapshot.notes ?? []).filter((n) => n.by === "agent");
+  // Task 75: skip the MCP server's tool echoes ("agent tell_note: queued note …"); show what the agent said.
+  const notes = (snapshot.notes ?? []).filter((n) => n.by === "agent" && !isToolEcho(n.text));
   const last = notes[notes.length - 1];
   return last ? last.text : "out pulling files; no note on the desk yet.";
 }

@@ -12,6 +12,7 @@ import {
   agentFeed,
   countdown,
   efficiencyRows,
+  hhmmss,
   needsYou,
   nextBatch,
   operatorStrip,
@@ -141,8 +142,19 @@ function AgentDrawer({ snapshot, status }: { snapshot: Snapshot; status: Operato
       <div data-testid="agent-feed">
         <h3 className="font-semibold">What the agent is doing</h3>
         {feed.map((l, i) => (
-          <div key={i} className={l.speech ? "my-1 rounded-lg border border-line bg-surface px-2 py-1" : "py-0.5 text-ink2"}>
-            <span className="font-mono text-[13px]">{l.at.slice(11, 19)}</span>{" "}
+          <div
+            key={i}
+            data-kind={l.kind}
+            className={
+              l.speech
+                ? "my-1 rounded-lg border border-line bg-surface px-2 py-1"
+                : l.kind === "tool"
+                  ? "truncate py-0.5 text-[13px] text-ink2 opacity-70"
+                  : "py-0.5 text-ink2"
+            }
+            title={l.kind === "tool" ? l.text : undefined}
+          >
+            <span className="font-mono text-[13px]">{hhmmss(l.at)}</span>{" "}
             {l.speech ? <span>🤖 “{l.text}”</span> : <span>{l.tier ? `${l.tier} ` : ""}{l.text}</span>}
           </div>
         ))}

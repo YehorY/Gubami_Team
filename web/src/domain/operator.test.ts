@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createMockSnapshot } from "../data/mock";
 import { mockOperatorStatus } from "../data/operator";
-import { agentFeed, askOf, countdown, efficiencyRows, needsYou, nextBatch, operatorStrip, toFind } from "./operator";
+import { agentFeed, askOf, countdown, efficiencyRows, hhmmss, isToolEcho, loopSign, needsYou, nextBatch, operatorStrip, toFind } from "./operator";
+import { partnerLine } from "./desk";
 
 const snapshot = createMockSnapshot();
 const now = new Date("2026-11-29T10:45:00");
@@ -59,5 +60,45 @@ describe("agent panel", () => {
     const rows = efficiencyRows(status);
     expect(rows.map((r) => r.tier)).toEqual(["T1", "T2", "T3", "T5", "T_COVER"]);
     expect(rows[0]).toMatchObject({ units: 12, productive: 7, share: 58 });
+  });
+});
+
+describe("task 75 display fixes", () => {
+  const echo = "agent tell_note: queued note (91d48aa38359) in data/practice/state/inbox.jsonl; the running loop acts on it";
+  it("tells the MCP server's tool echoes from the agent's own notes", () => {
+    expect(isToolEcho(echo)).toBe(true);
+    expect(isToolEcho("agent backup_once: refused: needs human_said")).toBe(true);
+    expect(isToolEcho("Decision 1: human said 'cap 90, sweep 24'")).toBe(false);
+    expect(isToolEcho("agent of change: not a tool")).toBe(false);
+  });
+  it("the partner line skips the echo and the drawer shows it as plumbing, not speech", () => {
+    const notes = [
+      { note_id: "n1", at: "2026-11-29T06:01:44+00:00", by: "agent" as const, text: "Halworth is ready." },
+      { note_id: "n2", at: "2026-11-29T06:01:44+00:00", by: "agent" as const, text: echo },
+    ];
+    const snap = { ...snapshot, notes };
+    expect(partnerLine(snap)).toBe("Halworth is ready.");
+    const feed = agentFeed(snap, null);
+    expect(feed.find((l) => l.text === echo)).toMatchObject({ kind: "tool", speech: false });
+    expect(feed.find((l) => l.text === "Halworth is ready.")).toMatchObject({ kind: "note", speech: true });
+  });
+  it("renders times in local time", () => {
+    const d = new Date("2026-11-29T06:01:44+00:00");
+    expect(hhmmss("2026-11-29T06:01:44+00:00")).toBe(d.toTimeString().slice(0, 8));
+  });
+  it("signs a lost, stopped or not-buying loop for the desk", () => {
+    expect(loopSign(status)).toBeNull();
+    expect(loopSign(null)).toBeNull();
+    expect(loopSign({ ...status, loop: { ...status.loop, alive: false, phase: "lost" } })).toContain("LOOP NOT RESPONDING");
+    const idle = loopSign({ ...status, buying: { on: false, stop_reason: "stopped: no entry has a reason - long tail", paused: {} } });
+    expect(idle).toContain("not buying (stopped: no entry has a reason)");
+  });
+  it("shows a ready case's current scale, not the alert's frozen text", () => {
+    const f = snapshot.findings.find((x) => x.hypothesis_id === "H-021")!;
+    const grown = { ...f, severity: { ...(f.severity ?? { documented_entries: [], band: "high" }), documented_amount: 99999, sentence: "Documented 99,999.00 over 6 entries." } };
+    const snap = { ...snapshot, findings: snapshot.findings.map((x) => (x === f ? grown : x)) };
+    const row = needsYou(snap, status).find((r) => r.hypothesisId === "H-021")!;
+    expect(row.scale).toBe("Documented 99,999.00 over 6 entries.");
+    expect(row.amount).toBe(99999);
   });
 });

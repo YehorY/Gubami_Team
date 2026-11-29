@@ -36,7 +36,7 @@ import {
   type Requisition,
   type Shift,
 } from "@/domain/desk";
-import { countdown, nextBatch, type OperatorStatus } from "@/domain/operator";
+import { countdown, loopSign, nextBatch, type OperatorStatus } from "@/domain/operator";
 import { findNode, money, sendNote } from "@/domain/view";
 import { Briefing } from "../Briefing";
 import { DocViewer } from "../DocViewer";
@@ -388,6 +388,11 @@ function DeskTable({ backend, snapshot, operator, units, cap, error, reload, bac
       <div className="desk-partner" title="The operating agent's latest note: speech, never an approval">
         <span className="desk-label">your partner</span> {partnerLine(snapshot)}
       </div>
+      {loopSign(operator) && (
+        <div className="desk-error-strip" data-testid="desk-loop-sign" role="status">
+          {loopSign(operator)} · see the board
+        </div>
+      )}
       {error && <div className="desk-error-strip">Showing the last snapshot that loaded. Reload failed: {error}</div>}
 
       <div className="desk-body">
