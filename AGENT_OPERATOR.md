@@ -107,7 +107,7 @@ registers it for Claude Code as `auditclue` (`uv run python -m auditclue.mcp_ser
 
 **Fresh Claude Code session:** start `claude` in the repo root. Claude Code finds the project-scoped `.mcp.json` and
 asks once whether to use the project's MCP server `auditclue`: answer "Yes" (or "use this and all future MCP servers
-in this project"). `/mcp` shows it connected with 29 tools (named `mcp__auditclue__<tool>`). If it says failed:
+in this project"). `/mcp` shows it connected with 30 tools (named `mcp__auditclue__<tool>`). If it says failed:
 `uv sync --frozen`, then `/mcp` → reconnect. A previously declined server: `claude mcp reset-project-choices`.
 Long tools (ingest, opening, plan: minutes at 1M) block the call; raise the client timeout if needed
 (`MCP_TOOL_TIMEOUT=1800000 claude`).
@@ -147,6 +147,14 @@ keys). Every call goes to `out/<ds>/agent_actions.jsonl`; every call that change
 | `engine(dataset)` | the ClickHouse panel (never opens the database) |
 | `withdraw(dataset, accusation_or_person, human_said)` | `accuse --withdraw` (final: --allow-final --confirm) |
 | `mark_not_sent(dataset, person, employee_no, human_said)` | `accuse --mark-not-sent --employee-no` (final flags); then `tell_resend` |
+| `say(dataset, text)` | Task 67: speak one short line (≤ 400 characters, voice by Gradium) through the board server (`POST /voice/say`; the tab with "Announce new alerts" on plays it); no server: the audio is saved in out/<ds>/voice/ and the path returned |
+
+**Speaking (Task 67).** Speak a short line with `say` when a human decision is needed and nobody has reacted for two
+minutes (an open `ready:*`, `authorise:*`, `stale:*`, `candidate:*` or `unknown_send:*` alert, unchanged and not
+acknowledged for 2 minutes): name the person and what is asked, never an id or a code ("Cyrus C. Halworth is ready
+for your review in the board."). At most one line per alert, never more than one a minute; the board already
+announces each new alert once by itself when its "Announce new alerts" toggle is on. Never speak the SMS code, a
+token or a key; `say` never approves anything.
 
 **Not provided, by design:** approve, reject, authorise, the SMS code, promote, revoke a promotion, editing the
 approvals file. A test (tests/test_mcp_server.py) checks that no tool name or string in the server names those routes

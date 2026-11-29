@@ -107,6 +107,14 @@ leave the auditor's machine. Every query is journaled with its caller and timing
 `uv run python -m auditclue.run clickhouse practice` or `GET /engine`. Schema, quoted queries and measured
 timings (practice and a 1M-line synthetic ledger): [docs/CLICKHOUSE.md](docs/CLICKHOUSE.md).
 
+### Gradium (voice)
+
+The reviewer keeps their eyes on the documents while hearing the case: "Read aloud" in the briefing drawer, a
+one-sentence announcement of each new alert that needs a human, the operating agent's spoken notes (MCP `say`) and a
+spoken question, all through `auditclue/voice.py` on the server (Gradium TTS and STT; the key never reaches the
+browser; amounts and dates spoken as words, ids never read out; cached, capped). Details:
+[docs/VOICE.md](docs/VOICE.md).
+
 ### Gemini
 
 Gemini reads the documents the code cannot read (PDFs, scans, correspondence) and returns structured facts

@@ -119,7 +119,7 @@ def test_handshake_tools_list_and_call_over_stdio(work):
         _rpc(proc, {"jsonrpc": "2.0", "method": "notifications/initialized"})
         listed = _rpc(proc, {"jsonrpc": "2.0", "id": 2, "method": "tools/list"})["result"]["tools"]
         names = [t["name"] for t in listed]
-        assert names == list(TOOLS) and len(names) == 29
+        assert names == list(TOOLS) and len(names) == 30
         start = next(t for t in listed if t["name"] == "start_loop")
         assert start["inputSchema"]["required"] == ["dataset", "unit_cap", "sweep_budget"]
         assert "human_said" in start["inputSchema"]["properties"]
@@ -361,3 +361,39 @@ def test_notes_on_the_board_carry_no_absolute_path(work):
     assert str(work) in json.dumps(out) or "inbox.jsonl" in out["summary"]
     notes = [r for r in rows(work / "data" / "practice" / "state" / "inbox.jsonl") if r["command"] == "note"]
     assert notes and all(not re.search(r"(^|\s)/\w", r["text"]) for r in notes), notes
+
+
+# ---------------------------------------------------------------- task 67: say
+
+
+def test_say_through_the_server_or_to_a_file(work, monkeypatch):
+    import httpx
+
+    from auditclue.voice import silent_wav
+
+    monkeypatch.setenv("AUDITCLUE_API_URL", "http://127.0.0.1:9")  # nothing listens there
+    monkeypatch.setenv("GRADIUM_API_KEY", "")
+    ops = Ops()
+    seen = []
+
+    def server(request):
+        seen.append(request)
+        return httpx.Response(200, content=b"OggS fake", headers={"content-type": "audio/ogg"})
+
+    ops.api_transport = httpx.MockTransport(server)
+    result = call(ops, "say", {"dataset": "practice", "text": "A human decision is needed on Dana Q. Mockford."})
+    assert result["ok"] and result["via"] == "server" and seen[0].url.path == "/voice/say"
+    assert json.loads(seen[0].content) == {"text": "A human decision is needed on Dana Q. Mockford."}
+
+    ops.api_transport = None  # no server: synthesised here, but there is no key
+    result = call(ops, "say", {"dataset": "practice", "text": "Second line."})
+    assert result["ok"] is False and "voice is unavailable" in result["summary"]
+
+    monkeypatch.setenv("GRADIUM_API_KEY", "gsk-test-key-for-say-123")
+    gradium = []
+    ops.voice_transport = httpx.MockTransport(lambda r: gradium.append(r) or httpx.Response(
+        200, content=silent_wav(0.2), headers={"content-type": "audio/ogg"}))
+    result = call(ops, "say", {"dataset": "practice", "text": "Second line."})
+    assert result["ok"] and result["via"] == "file" and Path(result["audio_file"]).is_file()
+    assert len(gradium) == 1 and "gsk-test-key-for-say-123" not in json.dumps(result)
+    assert call(ops, "say", {"dataset": "practice", "text": "x" * 401})["ok"] is False

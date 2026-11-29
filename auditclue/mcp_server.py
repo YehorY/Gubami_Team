@@ -39,7 +39,7 @@ LOOP_PID_FILE = "mcp_loop.json"
 SETTINGS = ("AUDIT_CLUE_LEDGER_COLUMNS", "AUDIT_CLUE_DATE_ORDER", "AUDIT_CLUE_DECIMAL", "AUDIT_CLUE_AMOUNT_SIGNS",
             "AUDIT_CLUE_REGISTER_COLUMNS", "AUDIT_CLUE_LLM_MAX_ATTEMPTS", "AUDIT_CLUE_LLM_WORKERS")
 SECRET_NAMES = ("AUDIT_CLUE_TOKEN", "GEMINI_API_KEY", "GEMINI_API_KEY_FALLBACK", "TAVILY_API_KEY", "VONAGE_API_KEY",
-                "VONAGE_API_SECRET", "VONAGE_VERIFY_TO", "AUDITCLUE_UI_TOKEN")
+                "VONAGE_API_SECRET", "VONAGE_VERIFY_TO", "AUDITCLUE_UI_TOKEN", "GRADIUM_API_KEY")
 HUMAN_MIN = 8  # characters of the human's words, at least
 
 INSTRUCTIONS = """Audit Clue operator tools. You (the agent) run the pipeline; the human watches the board in the
@@ -88,6 +88,12 @@ class Ops:
         except Exception:  # noqa: BLE001 - a broken .env: scrub what the environment has
             pass
         values |= {os.environ.get(name, "") for name in SECRET_NAMES}
+        try:  # task 67
+            from auditclue.voice import gradium_key
+
+            values.add(gradium_key(self.env_file))
+        except Exception:  # noqa: BLE001
+            pass
         return sorted((v for v in values if v and len(v) >= 6), key=len, reverse=True)
 
     def scrub(self, value: Any) -> Any:
@@ -702,6 +708,52 @@ class Ops:
         return {"summary": f"{view.get('engine')} {view.get('version')}: {len(view.get('tables') or [])} tables, "
                            f"{(view.get('queries') or {}).get('count')} queries", "engine": view}
 
+    # ------------------------------------------------------------ voice (task 67)
+
+    api_transport = None  # tests: an httpx transport standing in for the API server
+    voice_transport = None  # tests: a fake Gradium
+
+    def say(self, dataset: str, text: str) -> dict:
+        """Speak one short line (at most 400 characters): through the board's API server when it runs (the browser
+        tab with "Announce new alerts" on plays it), else synthesised here and saved as a file."""
+        import httpx
+
+        from auditclue.voice import Voice, VoiceUnavailable, clean_say, ear_text, gradium_key
+
+        self.check_dataset(dataset)
+        try:
+            text = clean_say(text)
+        except ValueError as exc:
+            raise ToolError(str(exc)) from None
+        voice = Voice(self.out_dir(dataset), key=gradium_key(self.env_file), transport=self.voice_transport)
+        cached = voice.cache_path(ear_text(text), fmt="opus")
+        api = (os.environ.get("AUDITCLUE_API_URL") or "http://127.0.0.1:8000").rstrip("/")
+        token = load_settings(self.env_file).ui_token
+        try:
+            with httpx.Client(timeout=90, transport=self.api_transport) as client:
+                response = client.post(f"{api}/voice/say", params={"format": "opus"}, json={"text": text},
+                                       headers={"Authorization": f"Bearer {token}"} if token else {})
+        except httpx.HTTPError:
+            response = None
+        if response is not None:
+            if response.status_code == 200:
+                return {"summary": "spoken through the board server: the tab with Announce new alerts on plays it",
+                        "via": "server", "text": text, "bytes": len(response.content),
+                        "audio_file": str(cached) if cached.exists() else None}
+            try:
+                message = response.json()["error"]["message"]
+            except (ValueError, KeyError, TypeError):
+                message = f"HTTP {response.status_code}"
+            raise ToolError(f"the board server did not speak it: {message}")
+        try:
+            data, was_cached = voice.speak(ear_text(text), fmt="opus", kind="say")
+        except VoiceUnavailable as exc:
+            raise ToolError(f"no board server at {api} and voice is unavailable here: {exc}") from None
+        voice.record_said(text)
+        return {"summary": f"no board server at {api}; the audio is saved in {cached}" +
+                           (" (cached)" if was_cached else ""), "via": "file", "text": text,
+                "audio_file": str(cached), "bytes": len(data)}
+
     # ------------------------------------------------------------ final-day corrections
 
     def withdraw(self, dataset: str, accusation_or_person: str, human_said: str | None = None) -> dict:
@@ -759,6 +811,9 @@ TOOLS: dict[str, str] = {
     "engine": "The embedded ClickHouse panel: version, tables, query journal (never opens the database).",
     "withdraw": "Withdraw one sent accusation (id or person). human_said required.",
     "mark_not_sent": "After checking GET /accuse by hand: an unknown attempt was not recorded. human_said required.",
+    "say": "Speak one short line aloud (<= 400 characters, voice by Gradium): through the board server when it runs "
+           "(the browser tab with Announce new alerts on plays it), else saved as an audio file. Use it when a human "
+           "decision is needed and nobody has reacted for two minutes.",
 }
 NOT_PROVIDED = ("approve, reject, authorise, the SMS code, promote, revoke a promotion, editing approvals: the "
                 "human does these in the browser")

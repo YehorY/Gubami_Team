@@ -762,6 +762,38 @@ found, with their documents), `against` (open checks, what is missing) and `note
 reviewer's..."). Rate limit per server: one question per 5 s (429 `briefing_rate_limited` + `Retry-After`) and 60 per
 run (429). 422 for an empty question or one over 500 characters. Logged to `<run_dir>/briefings.jsonl`.
 
+## Additions 2026-11-29 (task 67): voice by Gradium
+
+Every route needs the bearer token like the others; every answer has `Cache-Control: no-store`. Audio is
+`audio/ogg` (Opus) for `format=opus` or `audio/wav` (48 kHz 16-bit mono) for `format=wav` (default); a text longer
+than one Gradium request (1,400 characters) is spoken in chunks and comes back as wav whatever was asked. Headers
+`X-Voice-Cached: 0|1`, `X-Voice-Words: N`, `X-Voice-By: Gradium`. The server speaks text prepared for the ear
+(amounts and dates in words, no ids, no bracketed citations, `<break time="0.6s" />` between sections), caches each
+audio by sha256(text, voice, speed, format) in `<run_dir>/voice/`, logs every Gradium call in
+`<run_dir>/voice/calls.jsonl` (time, kind, characters, ok; never the key) and makes at most 200 calls per run
+directory. Without `GRADIUM_API_KEY`, over the cap, or when Gradium fails: `503 voice_unavailable` with the reason.
+The key stays in the server process; the browser only receives audio.
+
+- `GET /cases/{hypothesis_id}/briefing/audio?part=facts|ai|all[&person=][&format=]`: the spoken briefing. `facts`
+  (default): who, role, status, the alleged sentence, the documented scale, the three elements one sentence each, who
+  is not to blame, what the reviewer is asked to do (about a minute). `ai`: the AI part introduced by "AI briefing,
+  not evidence", only if the briefing's AI part is already cached (this route never calls Gemini); else
+  `404 no_ai_briefing`. `all`: facts, then the AI part when there is one. 404 for an unknown case, 422 for a bad part
+  or format.
+- `GET /voice/alert/{alert_id}[?format=]`: one open alert for a human (`A-` + 10 hex) as one or two sentences
+  ("Cyrus C. Halworth is ready for your review. Forty-two thousand dollars documented over three payments."). 404 for
+  an alert that is not open, or is the agent's.
+- `POST /voice/say[?format=]` `{"text": "...", "replay": false}`: the operating agent's own spoken line (1-400
+  characters, tags dropped). Recorded in `<run_dir>/voice/said.jsonl` unless `replay` (the board's announcer replaying
+  a line it listed). A line not in the cache: one per 3 s (`429 voice_rate_limited` + `Retry-After`), 60 per run
+  (`429 voice_cap_reached`); a cached line is never limited.
+- `GET /voice/said`: `{"said": [{say_id, at, text}] (the last 20), "available": bool}`; the board's announcer plays
+  the new ones.
+- `POST /cases/{hypothesis_id}/ask/audio` `{"audio_base64": "...", "content_type": "audio/wav"|"audio/ogg",
+  "person": null}`: a spoken question (at most 700 kB of audio; JSON like every POST). Gradium speech-to-text, then
+  exactly `POST /cases/{id}/ask` with the transcript: `{"transcript", "answer"}` (`answer` null and a `note` when
+  nothing was heard). 415 `unsupported_audio` for another type; the ask's 429s apply.
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.
