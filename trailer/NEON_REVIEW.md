@@ -81,3 +81,29 @@ genre is fine, but the **pink slip** was close to a well-known border-inspection
 links there); restructuring the scale sentence into three cells (it is the documented sentence; re-cutting it would
 re-word case facts); restyling the shared document viewer (shared with the board; Task 66 owns its look); removing
 the inspection card (it is the empty-desk state and the trailer's "five sheets" beat).
+
+## Round 2 - UI (five new 1280x720 screenshots, after round 1)
+
+**Answer (summary):** "no longer resembles an existing game; reads as an original, editorial forensic-audit board".
+Remaining: the AUTHORISED stamp still crosses the reasoning text; the document viewer's Close clips at 1280 px; the
+stopped-loop strip's salmon text and the dim desk metadata wash out on a projector; bold mono prose in the document
+viewer is slow to read; canary-yellow Ready pills look like generic SaaS alerts. Legibility 4 / 4 / 4 / 3 / 3.
+**Applied:** the stamp moved into the dialog's title row (between the title and Close), 1.45 rem; the strip's text in
+paper white with the red bar kept (13.5:1); desk ink3 raised to #b8ae9f (8.0:1); mono only bold for short ids and
+amounts; Ready chips as amber ink tags (#f6e4bc / #5a3706, 8.4:1).
+**Rejected:** header and document-viewer layout changes (not a skin's job); hiding the emoji (they are the board's own
+markup).
+
+## Trailer round 1 (contact sheet one frame per 5 s + the .srt)
+
+**Answer (summary):** conditional go from a judge, product go / cut no-go from an audit partner. Fixes: the static
+$103.57 card drags (10 s); Halworth's proof is a wall of small text; subtitle cues overlapped by 0.25 s and one pair
+stacked into mid-screen over evidence; zoom into the desk's lamps and the review exception; close the 9.5 s without a
+voice after the stamp, and the shift report's "1 file closed / 0 units" contradicted the end line "Six files.
+Eighty-four units."
+**Applied:** cues now break at sentence ends and never overlap; the $103.57 line cut to "$103.57. I've seen men ruined
+for less. Not many." and every card has a slow push-in; Halworth zoomed to steps 1-2 only; the desk's D2/D3 cropped
+1.48x onto the sheet, the review exception and the lamps; the closing line moved onto the shift report and rewritten to
+match it: "One file closed. Five to go. Coffee's still warm."; the end card is silent.
+**Rejected:** a letterbox for subtitles (it would shrink the evidence further); stamping Halworth instead of Merwood
+(the desk take is Merwood's file, and the story is "small fry at the desk, the bigger one on the board").

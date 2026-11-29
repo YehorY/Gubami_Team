@@ -8,8 +8,8 @@
  * never instead of it, and never in accusation text, the code/authorise dialog's instructions, cleared-person
  * statements, figures or request reasons.
  *
- * Contrast (WCAG, computed): desk ink #ece6d8 on #1b1815 14.2:1, ink2 #c9c1b0 9.9:1, ink3 #a39b8b 6.4:1,
- * amber #f0b54a 9.6:1, stopped-loop words #ff9c8f on #221d18 8.3:1; paper ink #17130d on #fffdf8 18.2:1, ink2 #3b342a
+ * Contrast (WCAG, computed): desk ink #ece6d8 on #1b1815 14.2:1, ink2 #c9c1b0 9.9:1, ink3 #b8ae9f 8.0:1,
+ * amber #f0b54a 9.6:1, stopped-loop strip #efe6d8 on #221d18 13.5:1; paper ink #17130d on #fffdf8 18.2:1, ink2 #3b342a
  * 12.1:1, ink3 #5a5246 7.6:1 (6.4:1 on manila #f1ead9); folder rows #1e1a16 on #eae2ce 13.4:1, EX tabs #6e4400 on #f5e6c4 6.8:1; accent #7a3412 on
  * paper 8.9:1 (white on it 9.0:1); red #a3241b on paper 7.3:1; stamps 8.7:1 (NOT TO BLAME #1b5434), 6.4:1 (AUTHORISED).
  */
@@ -23,7 +23,7 @@ html[data-skin="noir"] {
   --paper2: #2b2620;
   --ink: #ece6d8;
   --ink2: #c9c1b0;
-  --ink3: #a39b8b;
+  --ink3: #b8ae9f;
   --line: #302a23;
   --line2: #4a4035;
   --accent: #f0b54a;
@@ -121,8 +121,10 @@ html[data-skin="noir"] header .text-lg.font-semibold {
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-html[data-skin="noir"] .font-mono {
-  font-weight: 600; /* Courier is thin; a heavier weight keeps ids legible on a projector. */
+html[data-skin="noir"] .font-mono.text-xs,
+html[data-skin="noir"] .font-mono.text-2xs,
+html[data-skin="noir"] [data-testid="run-bar"] .font-mono {
+  font-weight: 600; /* Courier is thin: short ids and amounts get weight; prose in mono stays regular */
 }
 
 /* Paper sheets: the evidence lists and cards on the manila file read as white sheets with a soft shadow. */
@@ -147,7 +149,7 @@ html[data-skin="noir"] [data-testid="operator-strip"][data-stale="false"] {
 /* A stopped or silent loop stays red, as a dark strip with a red bar and red words (not a crash-coloured band). */
 html[data-skin="noir"] [data-testid="operator-strip"][data-stale="true"] {
   background: #221d18;
-  color: #ff9c8f;
+  color: #efe6d8;
   border-left: 6px solid #e0574f;
   border-bottom: 1px solid #3a3128;
 }
@@ -325,13 +327,13 @@ html[data-skin="noir"] section[aria-label="Case"] > header [data-noir="state-REA
 }
 html[data-skin="noir"] [role="dialog"][aria-label^="Authorized ·"] > div::after {
   content: "Authorised";
-  right: 7%;
-  bottom: 64px;
+  right: 116px; /* in the title row, between the title and Close: never over the text being authorised */
+  top: 44px;
   color: var(--stamp-red);
-  font-size: 2rem;
+  font-size: 1.45rem;
   line-height: 1.1;
-  padding: 4px 16px;
-  border-width: 6px;
+  padding: 2px 12px;
+  border-width: 5px;
   transform: rotate(-9deg);
   animation: noir-stamp 0.18s cubic-bezier(0.5, 0, 0.75, 0) both;
   z-index: 2;
@@ -361,4 +363,11 @@ html[data-skin="noir"] [role="dialog"][aria-label^="Authorized ·"] > div::after
 html[data-skin="noir"] [data-noir="toggle"] {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* "Ready for review" and the like on the desk: an amber ink tag rather than a flat canary pill. */
+html[data-skin="noir"] [data-noir="state-READY_FOR_REVIEW"] {
+  background: #f6e4bc !important;
+  color: #5a3706 !important;
+  border-color: #b57c24 !important;
 }
