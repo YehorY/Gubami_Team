@@ -64,6 +64,11 @@ def _dump(inv, out: Path, payloads_of) -> None:
     run_id = snapshot.pop("run_id", None)
     snapshot.pop("generated_at", None)
     snapshot.get("stage0", {}).pop("timings_seconds", None)  # clock values of the last prepare, like generated_at
+    for alert in snapshot.get("alerts") or []:  # task 64: clock values, like generated_at
+        alert.pop("raised_at", None)
+        alert.pop("acked_at", None)
+    for note in snapshot.get("notes") or []:
+        note.pop("at", None)
     text = json.dumps(snapshot, sort_keys=True, ensure_ascii=False)
     if run_id:
         text = text.replace(run_id, "<run_id>")  # a clock value chosen once per run directory
