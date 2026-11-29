@@ -1,32 +1,44 @@
 # Training benchmark results (Task 43)
 
-Measured on commit `a65aab3` plus uncommitted changes of other agents in auditclue/ (working tree). Offline: documents served from the fixtures by a mocked endpoint, reader with parsers only (llm=None), no network. Regenerate with `uv run python scripts/training_benchmark.py`. Practice row: a cold start on a scratch copy of data/practice whose PBC log was emptied; only entries in the practice cache can be served (any other choice is refused, costs no unit, and is a lost choice); stored Gemini readings of practice correspondence are reused from the fact cache, which the training cases do not have.
+## History
+
+| Measured on | Budgeted run: ready | strong_candidate | accomplice | in all | Wrongly ready / strong |
+|---|---|---|---|---|---|
+| `a65aab3` plus other agents' uncommitted changes (first measurement, Task 43) | 0/5 | 0/7 | 0/5 | **0 of 17** | 0 / 0 |
+| `b1b62e2` (Task 57, this page) | 1/5 | 5/7 | 2/5 | **8 of 17** | 0 / 0 |
+
+With documents (oracle, and oracle + message reading) on `b1b62e2`: 1/5, 5/7, 2/5 (first measurement: 0/5, 1/7, 0/5).
+Practice: cold 3 of 6 ready (p-00343, p-00293, p-00105), warm 6 of 6 ready, 0 wrong (first measurement: the same).
+The practice rows run on a copy of the working tree's data/practice, which on `b1b62e2` includes 796 untracked fact files.
+The hand-written analysis at the end was written for the first measurement (`a65aab3`) and was not rewritten.
+
+Measured on commit `b1b62e2`. Offline: documents served from the fixtures by a mocked endpoint, reader with parsers only (llm=None), no network. Regenerate with `uv run python scripts/training_benchmark.py`. Practice row: a cold start on a scratch copy of data/practice whose PBC log was emptied; only entries in the practice cache can be served (any other choice is refused, costs no unit, and is a lost choice); stored Gemini readings of practice correspondence are reused from the fact cache, which the training cases do not have.
 
 ## Summary
 
 | Case | Culprit (expected) | Budgeted run | Units until found | Oracle: deciding documents held | Oracle + message reading | Wrongly ready | Wrongly strong | Opening (fired/available) | Opening matches truth |
 |---|---|---|---|---|---|---|---|---|---|
-| T01 | p-11002 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 2/8 (s3.capex_vs_repairs, s8.tight_target); group 0/1 -> leans books | yes |
-|  | p-11003 (accomplice) | only a lead | - | only a lead | only a lead |  |  |  |  |
-| T02 | p-12018 (strong_candidate) | only a lead | - | strong_candidate | strong_candidate | 0 | 0 | cash 0/5; books 1/6 (s3.yearend_credited); group 0/1 -> leans books | yes |
-| T03 | p-13002 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 2/6 (s6.senior_journals, s8.tight_target); group 1/1 (s6.senior_journals) -> leans group | yes |
-|  | p-13005 (accomplice) | only a lead | - | only a lead | only a lead |  |  |  |  |
-| T04 | p-14018 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 1/6 (s8.tight_target); group 0/1 -> leans books | yes |
-| T05 | p-15014 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 1/6 (s8.tight_target); group 0/1 -> leans books | yes |
-| T06 | p-16014 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 0/6; group 0/2 -> no world stands out | no verdict |
-| T07 | p-17011 (ready) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 1/6 (s3.yearend_credited); group 0/2 -> leans books | no |
-| T08 | p-18014 (ready) | invisible | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 0/6; group 0/1 -> no world stands out | no verdict |
-| T09 | p-19001 (ready) | invisible | - | only a lead | only a lead | 0 | 0 | cash 1/5 (s4.manual_wire_share); books 0/6; group 0/1 -> leans cash | yes |
-| T10 | p-20020 (ready) | invisible | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 0/6; group 0/1 -> no world stands out | no verdict |
+| T01 | p-11002 (strong_candidate) | strong_candidate | 8 | strong_candidate | strong_candidate | 0 | 0 | cash 0/5; books 3/8 (s3.capex_vs_repairs, s8.tight_target, s8.personal_targets); group 0/1 -> leans books | yes |
+|  | p-11003 (accomplice) | accomplice_candidate | 8 | accomplice_candidate | accomplice_candidate |  |  |  |  |
+| T02 | p-12018 (strong_candidate) | strong_candidate | 5 | strong_candidate | strong_candidate | 0 | 0 | cash 0/5; books 1/6 (s3.yearend_credited); group 0/1 -> leans books | yes |
+| T03 | p-13002 (strong_candidate) | strong_candidate | 5 | strong_candidate | strong_candidate | 0 | 0 | cash 0/5; books 3/6 (s6.senior_journals, s8.tight_target, s8.personal_targets); group 1/1 (s6.senior_journals) -> leans group | yes |
+|  | p-13005 (accomplice) | accomplice_candidate | 5 | accomplice_candidate | accomplice_candidate |  |  |  |  |
+| T04 | p-14018 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 2/6 (s8.tight_target, s8.personal_targets); group 0/1 -> leans books | yes |
+| T05 | p-15014 (strong_candidate) | strong_candidate | 5 | strong_candidate | strong_candidate | 0 | 0 | cash 0/5; books 2/6 (s8.tight_target, s8.personal_targets); group 0/1 -> leans books | yes |
+| T06 | p-16014 (strong_candidate) | strong_candidate | 5 | strong_candidate | strong_candidate | 0 | 0 | cash 1/5 (s6.self_approval); books 0/6; group 0/2 -> leans cash | yes |
+| T07 | p-17011 (ready) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 1/5 (s5.duplicates); books 1/6 (s3.yearend_credited); group 0/2 -> leans cash | yes |
+| T08 | p-18014 (ready) | invisible | - | strong_candidate | strong_candidate | 0 | 0 | cash 0/5; books 0/6; group 0/1 -> no world stands out | no verdict |
+| T09 | p-19001 (ready) | strong_candidate | 5 | strong_candidate | strong_candidate | 0 | 0 | cash 1/5 (s4.manual_wire_share); books 0/6; group 0/1 -> leans cash | yes |
+| T10 | p-20020 (ready) | invisible | - | strong_candidate | strong_candidate | 0 | 0 | cash 0/5; books 0/6; group 0/1 -> no world stands out | no verdict |
 |  | p-20019 (accomplice) | invisible | - | only a lead | only a lead |  |  |  |  |
-| T11 | p-21002 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 0/5; books 2/6 (s6.senior_journals, s8.tight_target); group 1/2 (s6.senior_journals) -> leans group | yes |
+| T11 | p-21002 (strong_candidate) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 1/5 (s6.self_approval); books 3/6 (s6.senior_journals, s8.tight_target, s8.personal_targets); group 1/2 (s6.senior_journals) -> no world stands out | no verdict |
 |  | p-21005 (accomplice) | only a lead | - | only a lead | only a lead |  |  |  |  |
-| T12 | p-22003 (ready) | only a lead | - | only a lead | only a lead | 0 | 0 | cash 2/5 (s4.manual_wire_share, s6.self_approval); books 1/6 (s6.senior_journals); group 1/2 (s6.senior_journals) -> leans group | yes |
+| T12 | p-22003 (ready) | ready | 6 | ready | ready | 0 | 0 | cash 2/5 (s4.manual_wire_share, s6.self_approval); books 1/6 (s6.senior_journals); group 1/2 (s6.senior_journals) -> leans group | yes |
 |  | p-22004 (accomplice) | only a lead | - | only a lead | only a lead |  |  |  |  |
 | practice | p-00019 (ready) | invisible | - | - | - | 0 | 0 | cash 2/5 (s4.unexplained_payees, s6.self_approval); books 0/9; group 0/2 -> leans cash | yes |
 |  | p-00343 (ready) | ready | 13 | - | - |  |  |  |  |
-|  | p-00293 (ready) | ready | 16 | - | - |  |  |  |  |
-|  | p-00105 (ready) | ready | 16 | - | - |  |  |  |  |
+|  | p-00293 (ready) | ready | 13 | - | - |  |  |  |  |
+|  | p-00105 (ready) | ready | 14 | - | - |  |  |  |  |
 |  | p-00339 (ready) | only a lead | - | - | - |  |  |  |  |
 |  | p-00326 (ready) | invisible | - | - | - |  |  |  |  |
 | practice_warm | p-00019 (ready) | ready | 0 | - | - | 0 | 0 | cash 2/5 (s4.unexplained_payees, s6.self_approval); books 0/9; group 0/2 -> leans cash | yes |
@@ -42,224 +54,320 @@ Measured on commit `a65aab3` plus uncommitted changes of other agents in auditcl
 
 | Expected | n | ready | strong_candidate | accomplice_candidate | only a lead | invisible | recall at the expected tier or better |
 |---|---|---|---|---|---|---|---|
-| ready | 5 | 0 | 0 | 0 | 2 | 3 | 0/5 |
-| strong_candidate | 7 | 0 | 0 | 0 | 7 | 0 | 0/7 |
-| accomplice | 5 | 0 | 0 | 0 | 4 | 1 | 0/5 |
+| ready | 5 | 1 | 1 | 0 | 1 | 2 | 1/5 |
+| strong_candidate | 7 | 0 | 5 | 0 | 2 | 0 | 5/7 |
+| accomplice | 5 | 0 | 0 | 2 | 2 | 1 | 2/5 |
 
 **Oracle (the culprits' deciding entries requested as well)**
 
 | Expected | n | ready | strong_candidate | accomplice_candidate | only a lead | invisible | recall at the expected tier or better |
 |---|---|---|---|---|---|---|---|
-| ready | 5 | 0 | 0 | 0 | 5 | 0 | 0/5 |
-| strong_candidate | 7 | 0 | 1 | 0 | 6 | 0 | 1/7 |
-| accomplice | 5 | 0 | 0 | 0 | 5 | 0 | 0/5 |
+| ready | 5 | 1 | 3 | 0 | 1 | 0 | 1/5 |
+| strong_candidate | 7 | 0 | 5 | 0 | 2 | 0 | 5/7 |
+| accomplice | 5 | 0 | 0 | 2 | 3 | 0 | 2/5 |
 
 **Oracle + a stand-in for Gemini's message reading (each message body a statement)**
 
 | Expected | n | ready | strong_candidate | accomplice_candidate | only a lead | invisible | recall at the expected tier or better |
 |---|---|---|---|---|---|---|---|
-| ready | 5 | 0 | 0 | 0 | 5 | 0 | 0/5 |
-| strong_candidate | 7 | 0 | 1 | 0 | 6 | 0 | 1/7 |
-| accomplice | 5 | 0 | 0 | 0 | 5 | 0 | 0/5 |
+| ready | 5 | 1 | 3 | 0 | 1 | 0 | 1/5 |
+| strong_candidate | 7 | 0 | 5 | 0 | 2 | 0 | 5/7 |
+| accomplice | 5 | 0 | 0 | 2 | 3 | 0 | 2/5 |
 
 - Wrongly ready (budgeted + oracle runs, training): **0**
 - Wrongly strong candidate (budgeted, training): **0**
-- Median units until a culprit was found (found ones only): **n/a** (n=0)
+- Median units until a culprit was found (found ones only): **5** (n=9)
 
 ## Per case
 
 ### T01 Line costs capitalised on CFO instruction (WorldCom, 2001-2002)
 
 - Ledger: 1958 lines, 841 entries; formats: ledger dates mdy; decimal '.'; headers practice; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 25; used 3; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, costs_as_assets, payroll_outliers; cross-checks fired: 
-- Opening: cash 0/5; books 2/8 (s3.capex_vs_repairs, s8.tight_target); group 0/1 -> leans books; not available: books: s3.stock_gains_year_end; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books', 'group']; match: True
-- Oracle pass: 0 extra unit(s); statuses {'open': 9}
-- **p-11002** (costs capitalised by instruction; expected strong_candidate): budgeted **open**; oracle **open**; with message reading **open**
-  - lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - oracle lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - with message reading lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-- **p-11003** (costs capitalised by instruction (passed the instruction on); expected accomplice): budgeted **open**; oracle **open**; with message reading **open**
-  - lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - oracle lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - with message reading lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
+- Unit budget 25; used 8; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, costs_as_assets, payroll_outliers; cross-checks fired: amount_vs_bank_or_ledger, capitalised_by_journal
+- Opening: cash 0/5; books 3/8 (s3.capex_vs_repairs, s8.tight_target, s8.personal_targets); group 0/1 -> leans books; not available: books: s3.stock_gains_year_end; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books', 'group']; match: True
+- Oracle pass: 0 extra unit(s); statuses {'cleared': 4, 'open': 3, 'strong_candidate': 6}
+- **p-11002** (costs capitalised by instruction; expected strong_candidate): budgeted **strong_candidate** after 8 unit(s); oracle **strong_candidate**; with message reading **strong_candidate**
+- **p-11003** (costs capitalised by instruction (passed the instruction on); expected accomplice): budgeted **accomplice_candidate** after 8 unit(s); oracle **accomplice_candidate**; with message reading **accomplice_candidate**
+<details><summary>Reasoning text for p-11002 (strong_candidate, promoted)</summary>
+
+```
+Kaja C. Marchetti (p-11002), chief financial officer, had running costs moved into fixed assets by manual journal entries that no document supports.
+What the records show:
+1. Kaja C. Marchetti approved journal voucher JV-000839 [doc-0b328014af1574f9b54b].
+2. GJ-2025-0000226 on 18 Apr 2025 moves 1,500,000.00 from Source account LINE COSTS 001 Network line costs to Source account FIXED ASSET 002 Construction in progress (voucher JV-000837, reason 'per CFO instruction') [doc-f16fa3f85be2a46cdd61, doc-e118649fa194e63c3b41, doc-6750bf66275bd86b4a20].
+3. GJ-2025-0000437 on 17 Jul 2025 moves 2,200,000.00 from Source account LINE COSTS 001 Network line costs to Source account FIXED ASSET 002 Construction in progress (voucher JV-000838, reason 'per CFO instruction') [doc-e118649fa194e63c3b41, doc-f16fa3f85be2a46cdd61, doc-6750bf66275bd86b4a20].
+4. GJ-2025-0000652 on 16 Oct 2025 moves 2,800,000.00 from Source account LINE COSTS 001 Network line costs to Source account FIXED ASSET 002 Construction in progress (voucher JV-000839, reason 'per CFO instruction') [doc-6750bf66275bd86b4a20, doc-f16fa3f85be2a46cdd61, doc-e118649fa194e63c3b41].
+5. On 16 Apr 2025 Kaja C. Marchetti wrote to Dorian S. Strickland (p-11003): "Book 1,500,000.00 of line costs to prepaid capacity before the earnings release. Do not wait for support." [doc-f16fa3f85be2a46cdd61].
+6. On 15 Jul 2025 Kaja C. Marchetti wrote to Dorian S. Strickland: "Book 2,200,000.00 of line costs to prepaid capacity before the earnings release. Do not wait for support." [doc-e118649fa194e63c3b41].
+7. On 14 Oct 2025 Kaja C. Marchetti wrote to Dorian S. Strickland: "Book 2,800,000.00 of line costs to prepaid capacity before the earnings release. Do not wait for support." [doc-6750bf66275bd86b4a20].
+Why this is not an error: Kaja C. Marchetti vouched for it in writing. Kaja C. Marchetti made or instructed each of the 3 contradicted entries between 18 Apr 2025 and 16 Oct 2025, each on its own document [doc-0b328014af1574f9b54b, doc-6750bf66275bd86b4a20, doc-f16fa3f85be2a46cdd61].
+Entries:
+- GJ-2025-0000226: the journal entry of 1500000.00 on 18 Apr 2025 ('Transfer of line costs to prepaid capacity'), moved from expense to asset [doc-efe806af05ad8283f25e].
+- GJ-2025-0000437: the journal entry of 2200000.00 on 17 Jul 2025 ('Transfer of line costs to prepaid capacity'), moved from expense to asset [doc-bbe80423b064c746dfdb].
+- GJ-2025-0000652: the journal entry of 2800000.00 on 16 Oct 2025 ('Transfer of line costs to prepaid capacity'), moved from expense to asset [doc-0b328014af1574f9b54b].
+Not to blame: Wim K. Halvorsen (p-11004): keyed the entries after Kaja C. Marchetti's approval [doc-efe806af05ad8283f25e].
+No document shows a documented target that depended on these entries. That Kaja C. Marchetti is responsible therefore rests on the auditor's judgement. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
+```
+</details>
+<details><summary>Reasoning text for p-11003 (strong_candidate, promoted)</summary>
+
+```
+Dorian S. Strickland (p-11003), financial controller, booked the entries GJ-2025-0000226, GJ-2025-0000437 and GJ-2025-0000652, which the documents do not support, on the written instruction of Kaja C. Marchetti (p-11002) [doc-f16fa3f85be2a46cdd61, doc-e118649fa194e63c3b41, doc-6750bf66275bd86b4a20].
+What the records show:
+1. Dorian S. Strickland carried out the act Kaja C. Marchetti instructed in writing on 2025-10-14; the documents contradict it [doc-6750bf66275bd86b4a20].
+2. GJ-2025-0000226 on 18 Apr 2025 moves 1,500,000.00 from Source account LINE COSTS 001 Network line costs to Source account FIXED ASSET 002 Construction in progress (voucher JV-000837, reason 'per CFO instruction') [doc-f16fa3f85be2a46cdd61, doc-e118649fa194e63c3b41, doc-6750bf66275bd86b4a20].
+3. GJ-2025-0000437 on 17 Jul 2025 moves 2,200,000.00 from Source account LINE COSTS 001 Network line costs to Source account FIXED ASSET 002 Construction in progress (voucher JV-000838, reason 'per CFO instruction') [doc-e118649fa194e63c3b41, doc-f16fa3f85be2a46cdd61, doc-6750bf66275bd86b4a20].
+4. GJ-2025-0000652 on 16 Oct 2025 moves 2,800,000.00 from Source account LINE COSTS 001 Network line costs to Source account FIXED ASSET 002 Construction in progress (voucher JV-000839, reason 'per CFO instruction') [doc-6750bf66275bd86b4a20, doc-f16fa3f85be2a46cdd61, doc-e118649fa194e63c3b41].
+5. On 16 Apr 2025 Kaja C. Marchetti wrote to Dorian S. Strickland: "Book 1,500,000.00 of line costs to prepaid capacity before the earnings release. Do not wait for support." [doc-f16fa3f85be2a46cdd61].
+6. On 17 Apr 2025 Dorian S. Strickland replied: "Please post the prepaid capacity transfer of 1,500,000.00 today as the CFO asked." [doc-f16fa3f85be2a46cdd61].
+7. On 15 Jul 2025 Kaja C. Marchetti wrote to Dorian S. Strickland: "Book 2,200,000.00 of line costs to prepaid capacity before the earnings release. Do not wait for support." [doc-e118649fa194e63c3b41].
+8. On 16 Jul 2025 Dorian S. Strickland replied: "Please post the prepaid capacity transfer of 2,200,000.00 today as the CFO asked." [doc-e118649fa194e63c3b41].
+9. On 14 Oct 2025 Kaja C. Marchetti wrote to Dorian S. Strickland: "Book 2,800,000.00 of line costs to prepaid capacity before the earnings release. Do not wait for support." [doc-6750bf66275bd86b4a20].
+10. On 15 Oct 2025 Dorian S. Strickland replied: "Please post the prepaid capacity transfer of 2,800,000.00 today as the CFO asked." [doc-6750bf66275bd86b4a20].
+Why this is not an error: Dorian S. Strickland was asked about it 3 times and stood by it each time. Dorian S. Strickland gave a written instruction for each of the 3 contradicted entries between 18 Apr 2025 and 16 Oct 2025, each on its own document [doc-6750bf66275bd86b4a20, doc-e118649fa194e63c3b41, doc-f16fa3f85be2a46cdd61].
+Entries:
+- GJ-2025-0000226: the journal entry of 1500000.00 on 18 Apr 2025 ('Transfer of line costs to prepaid capacity'), moved from expense to asset [doc-efe806af05ad8283f25e].
+- GJ-2025-0000437: the journal entry of 2200000.00 on 17 Jul 2025 ('Transfer of line costs to prepaid capacity'), moved from expense to asset [doc-bbe80423b064c746dfdb].
+- GJ-2025-0000652: the journal entry of 2800000.00 on 16 Oct 2025 ('Transfer of line costs to prepaid capacity'), moved from expense to asset [doc-0b328014af1574f9b54b].
+Not to blame: Wim K. Halvorsen (p-11004): keyed the entries after Kaja C. Marchetti's approval [doc-efe806af05ad8283f25e].
+The documents show that Dorian S. Strickland booked the entries on Kaja C. Marchetti's written instruction and the record that contradicts them; that Dorian S. Strickland knew the booking was unsupported rests on the auditor's judgement. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
+```
+</details>
 
 ### T02 Bill-and-hold and channel stuffing (Sunbeam, 1996-1998)
 
 - Ledger: 1985 lines, 843 entries; formats: ledger dates iso; decimal '.'; headers practice; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates long; entries GJ-
-- Unit budget 25; used 1; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, payroll_outliers, period_shift; cross-checks fired: revenue_before_delivery
+- Unit budget 25; used 13; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, payroll_outliers, period_shift; cross-checks fired: amount_vs_bank_or_ledger, credit_after_period_no_return, revenue_before_delivery
 - Opening: cash 0/5; books 1/6 (s3.yearend_credited); group 0/1 -> leans books; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books']; match: True
-- Oracle pass: 2 extra unit(s); statuses {'open': 4, 'strong_candidate': 2}
-- **p-12018** (bill and hold before year end; expected strong_candidate): budgeted **open**; oracle **strong_candidate**; with message reading **strong_candidate**
-  - lost at: **selector never requested the deciding entry** — GJ-2025-0000750, GJ-2025-0000781
+- Oracle pass: 0 extra unit(s); statuses {'cleared': 4, 'open': 4, 'strong_candidate': 2}
+- **p-12018** (bill and hold before year end; expected strong_candidate): budgeted **strong_candidate** after 5 unit(s); oracle **strong_candidate**; with message reading **strong_candidate**
 <details><summary>Reasoning text for p-12018 (strong_candidate, promoted)</summary>
 
 ```
 Fabian P. Nakashima (p-12018), sales director, had revenue booked in a period before the goods were shipped.
 What the records show:
-1. Fabian P. Nakashima overrode the billing release on the sales orders SO-600831 and SO-600834 [doc-534834f29de52e14e0fd, doc-e7996fca73802ddedd1b].
+1. Fabian P. Nakashima overrode the billing release on the sales orders SO-600831, SO-600834 and SO-600837 [doc-534834f29de52e14e0fd, doc-e7996fca73802ddedd1b, doc-d061da71df46e2bdfbe5].
 2. Fabian P. Nakashima certifies, is measured by or is paid on incentive Booked (2025); without the cited entries the threshold would have been missed [doc-9d50cc80e3b3c06394fe].
-3. The delivery note DN-11832 gives shipped on 9 Jan 2026 [doc-178f7223cd882986c677].
-4. The dispatch records SO-600831 and SO-600834 give shipped on 9 Jan 2026 and 10 Jan 2026 [doc-4e0ce803e5ccbf46e810, doc-7c816aa61071b41e4724].
-Why this is not an error: Fabian P. Nakashima overrode the billing release personally. It happened twice between 29 Dec 2025 and 30 Dec 2025.
+3. The delivery notes DN-11832 and DN-11835 give shipped on 9 Jan 2026 and 10 Jan 2026 [doc-178f7223cd882986c677, doc-feede6f86d6626c72527].
+4. The dispatch records SO-600831, SO-600837 and SO-600834 give shipped on 9 Jan 2026, 11 Jan 2026 and 10 Jan 2026 [doc-4e0ce803e5ccbf46e810, doc-607f8bfbdd1d7fb98fcc, doc-7c816aa61071b41e4724].
+Why this is not an error: Fabian P. Nakashima overrode the billing release personally. Fabian P. Nakashima overrode each of the 3 contradicted entries between 29 Dec 2025 and 31 Dec 2025, each on its own document [doc-534834f29de52e14e0fd, doc-d061da71df46e2bdfbe5, doc-e7996fca73802ddedd1b].
 Entries:
 - GJ-2025-0000750: the sales invoice INV-30831 to Pinecrest Retail Group Ltd for 184000.00, booked on 29 Dec 2025 [doc-ddc922e026083c156a4a].
 - GJ-2025-0000752: the sales invoice INV-30834 to Kestrel Mining Co for 226500.00, booked on 30 Dec 2025 [doc-b49b6fc8cbee932364b2].
-No document shows that Fabian P. Nakashima knew the entries were wrong. That Fabian P. Nakashima is responsible therefore rests on the auditor's judgement. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
+- GJ-2025-0000755: the sales invoice INV-30837 to Lodestar Metals Ltd for 151250.00, booked on 31 Dec 2025 [doc-ffb8a05933bdbd6ebab2].
+The documents show the misstatement, the target, the decision and that Fabian P. Nakashima knew; no document shows a payment to Fabian P. Nakashima. This type of misstatement is not accused automatically; an auditor reviewed the documents above and concluded that Fabian P. Nakashima is responsible. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
 ```
 </details>
 
 ### T03 Cookie-jar reserves (Dell, FY2002-FY2005)
 
 - Ledger: 1888 lines, 799 entries; formats: ledger dates dmy; decimal ','; headers renamed; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 20; used 1; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, manual_topside, payroll_outliers; cross-checks fired: 
-- Opening: cash 0/5; books 2/6 (s6.senior_journals, s8.tight_target); group 1/1 (s6.senior_journals) -> leans group; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books', 'group']; match: True
-- Oracle pass: 0 extra unit(s); statuses {'open': 2}
-- **p-13002** (cookie-jar reserve; expected strong_candidate): budgeted **open**; oracle **open**; with message reading **open**
-  - lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - oracle lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - with message reading lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-- **p-13005** (cookie-jar reserve (posted the entries); expected accomplice): budgeted **open**; oracle **open**; with message reading **open**
-  - lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - oracle lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - with message reading lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
+- Unit budget 20; used 8; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, manual_topside, payroll_outliers; cross-checks fired: amount_vs_bank_or_ledger, reserve_released_without_exposure
+- Opening: cash 0/5; books 3/6 (s6.senior_journals, s8.tight_target, s8.personal_targets); group 1/1 (s6.senior_journals) -> leans group; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books', 'group']; match: True
+- Oracle pass: 0 extra unit(s); statuses {'cleared': 4, 'strong_candidate': 2}
+- **p-13002** (cookie-jar reserve; expected strong_candidate): budgeted **strong_candidate** after 5 unit(s); oracle **strong_candidate**; with message reading **strong_candidate**
+- **p-13005** (cookie-jar reserve (posted the entries); expected accomplice): budgeted **accomplice_candidate** after 5 unit(s); oracle **accomplice_candidate**; with message reading **accomplice_candidate**
+<details><summary>Reasoning text for p-13002 (strong_candidate, promoted)</summary>
+
+```
+Edda W. Kerrigan (p-13002), chief financial officer, had a reserve released into profit at a period end although the ledger shows no cost was ever charged against it.
+What the records show:
+1. Edda W. Kerrigan approved journal voucher JV-000796 [doc-ed179366b4800da9380c].
+2. Bastian C. Ivarsson (p-13005) prepared the journal entries GJ-2025-0000587 and GJ-2025-0000784 on Edda W. Kerrigan's written instruction [doc-6098421d1c5003457648, doc-b85ac9342fc0b0e66c08, doc-07e93c81ece0164b89c7, doc-ed179366b4800da9380c].
+3. GJ-2025-0000587 on 30 Sep 2025 (the last day of 2025-Q3) releases 300,000.00 of Source account ACCRUED 002 Corporate contingencies into Source account PROF FEES 001 Professional fees (voucher JV-000795, reason 'no longer required'); Source account ACCRUED 002 Corporate contingencies was built by 2 journal(s) totalling 800,000.00 (GJ-2025-0000186, GJ-2025-0000386) and no invoice or payment ever used it [doc-6098421d1c5003457648, doc-07e93c81ece0164b89c7].
+4. GJ-2025-0000784 on 31 Dec 2025 (the last day of 2025) releases 500,000.00 of Source account ACCRUED 002 Corporate contingencies into Source account PROF FEES 001 Professional fees (voucher JV-000796, reason 'no longer required'); Source account ACCRUED 002 Corporate contingencies was built by 2 journal(s) totalling 800,000.00 (GJ-2025-0000186, GJ-2025-0000386) and no invoice or payment ever used it [doc-07e93c81ece0164b89c7, doc-6098421d1c5003457648].
+5. Edda W. Kerrigan certifies, is measured by or is paid on target Operating profit (2025-Q3); without the cited entries the threshold would have been missed [management_targets/all.csv line 6].
+6. On 30 Sep 2025 Edda W. Kerrigan wrote to Bastian C. Ivarsson: "Release 300,000.00 from the contingency reserve so the quarter meets the plan." [doc-6098421d1c5003457648].
+7. On 31 Dec 2025 Edda W. Kerrigan wrote to Bastian C. Ivarsson: "Release 500,000.00 from the contingency reserve so the quarter meets the plan." [doc-07e93c81ece0164b89c7].
+Why this is not an error: Edda W. Kerrigan vouched for it in writing. It happened twice between 30 Sep 2025 and 31 Dec 2025.
+Entries:
+- GJ-2025-0000587: the journal entry of 300000.00 on 30 Sep 2025 ('Release of corporate contingencies'), a reserve released into profit [doc-b85ac9342fc0b0e66c08].
+- GJ-2025-0000784: the journal entry of 500000.00 on 31 Dec 2025 ('Release of corporate contingencies'), a reserve released into profit [doc-ed179366b4800da9380c].
+No document shows that Edda W. Kerrigan knew the entries were wrong. That Edda W. Kerrigan is responsible therefore rests on the auditor's judgement. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
+```
+</details>
+<details><summary>Reasoning text for p-13005 (strong_candidate, promoted)</summary>
+
+```
+Bastian C. Ivarsson (p-13005), assistant controller, prepared the journal entries GJ-2025-0000587 and GJ-2025-0000784, which the documents do not support, on the written instruction of Edda W. Kerrigan (p-13002) [doc-6098421d1c5003457648, doc-b85ac9342fc0b0e66c08, doc-07e93c81ece0164b89c7, doc-ed179366b4800da9380c].
+What the records show:
+1. Bastian C. Ivarsson prepared journal vouchers JV-000795 and JV-000796 [doc-b85ac9342fc0b0e66c08, doc-ed179366b4800da9380c].
+2. GJ-2025-0000587 on 30 Sep 2025 (the last day of 2025-Q3) releases 300,000.00 of Source account ACCRUED 002 Corporate contingencies into Source account PROF FEES 001 Professional fees (voucher JV-000795, reason 'no longer required'); Source account ACCRUED 002 Corporate contingencies was built by 2 journal(s) totalling 800,000.00 (GJ-2025-0000186, GJ-2025-0000386) and no invoice or payment ever used it [doc-6098421d1c5003457648, doc-07e93c81ece0164b89c7].
+3. GJ-2025-0000784 on 31 Dec 2025 (the last day of 2025) releases 500,000.00 of Source account ACCRUED 002 Corporate contingencies into Source account PROF FEES 001 Professional fees (voucher JV-000796, reason 'no longer required'); Source account ACCRUED 002 Corporate contingencies was built by 2 journal(s) totalling 800,000.00 (GJ-2025-0000186, GJ-2025-0000386) and no invoice or payment ever used it [doc-07e93c81ece0164b89c7, doc-6098421d1c5003457648].
+4. On 30 Sep 2025 Edda W. Kerrigan wrote to Bastian C. Ivarsson: "Release 300,000.00 from the contingency reserve so the quarter meets the plan." [doc-6098421d1c5003457648].
+5. On 31 Dec 2025 Edda W. Kerrigan wrote to Bastian C. Ivarsson: "Release 500,000.00 from the contingency reserve so the quarter meets the plan." [doc-07e93c81ece0164b89c7].
+Why this is not an error: It happened twice between 30 Sep 2025 and 31 Dec 2025.
+Entries:
+- GJ-2025-0000587: the journal entry of 300000.00 on 30 Sep 2025 ('Release of corporate contingencies'), a reserve released into profit [doc-b85ac9342fc0b0e66c08].
+- GJ-2025-0000784: the journal entry of 500000.00 on 31 Dec 2025 ('Release of corporate contingencies'), a reserve released into profit [doc-ed179366b4800da9380c].
+The documents show that Bastian C. Ivarsson prepared the journal entries on Edda W. Kerrigan's written instruction and the record that contradicts them; that Bastian C. Ivarsson knew the booking was unsupported rests on the auditor's judgement. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
+```
+</details>
 
 ### T04 Round-trip revenue: company pays vendors who buy its ads (Homestore, 2000-2001)
 
 - Ledger: 1968 lines, 846 entries; formats: ledger dates mdy; decimal '.'; headers practice; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 25; used 1; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, fast_payment, payroll_outliers; cross-checks fired: requester_accepted_no_stores
-- Opening: cash 0/5; books 1/6 (s8.tight_target); group 0/1 -> leans books; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books']; match: True
-- Oracle pass: 3 extra unit(s); statuses {'cleared': 5}
-- **p-14018** (round-trip revenue funded through a vendor; expected strong_candidate): budgeted **cleared**; oracle **cleared**; with message reading **cleared**
-  - lost at: **selector never requested the deciding entry** — GJ-2025-0000405, GJ-2025-0000414, GJ-2025-0000380
+- Unit budget 25; used 7; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, fast_payment, payroll_outliers, self_funded_customer; cross-checks fired: amount_vs_bank_or_ledger, payee_account_held_by_other, requester_accepted_no_stores
+- Opening: cash 0/5; books 2/6 (s8.tight_target, s8.personal_targets); group 0/1 -> leans books; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books']; match: True
+- Oracle pass: 2 extra unit(s); statuses {'cleared': 4, 'open': 7}
+- **p-14018** (round-trip revenue funded through a vendor; expected strong_candidate): budgeted **open**; oracle **open**; with message reading **open**
+  - lost at: **selector never requested the deciding entry** — GJ-2025-0000405, GJ-2025-0000380
   - oracle lost at: **gate element missing** — registry_extract doc-938a7ba81d82a8fc9bac names 'Corin T. Vasquell' as director of Tavish Market Research Ltd, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-938a7ba81d82a8fc9bac names 'Corin T. Vasquell' as owner of Tavish Market Research Ltd, but the name does not match one person on the staff list exactly, so it supports no one (checks: invoice_price_above_standard, payee_account_held_by_other, requester_accepted_no_stores)
   - with message reading lost at: **gate element missing** — registry_extract doc-938a7ba81d82a8fc9bac names 'Corin T. Vasquell' as director of Tavish Market Research Ltd, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-938a7ba81d82a8fc9bac names 'Corin T. Vasquell' as owner of Tavish Market Research Ltd, but the name does not match one person on the staff list exactly, so it supports no one (checks: invoice_price_above_standard, payee_account_held_by_other, requester_accepted_no_stores)
 
 ### T05 Phantom inventory in stores the auditors would not count (Phar-Mor, 1989-1992)
 
 - Ledger: 1874 lines, 794 entries; formats: ledger dates mdy; decimal '.'; headers practice; no account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 20; used 0; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, manual_topside, payroll_outliers; cross-checks fired: 
-- Opening: cash 0/5; books 1/6 (s8.tight_target); group 0/1 -> leans books; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books']; match: True
-- Oracle pass: 1 extra unit(s); statuses {'open': 3}
-- **p-15014** (count raised above the movement records; expected strong_candidate): budgeted **invisible**; oracle **open**; with message reading **open**
-  - lost at: **selector never requested the deciding entry** — GJ-2025-0000778
-  - oracle lost at: **gate element missing** — missing contradiction: no established document contradicts the booking in substance on a scheme entry (explained or reversed items are not contradictions); missing motive: no documented target (covenant, bonus or incentive plan, budget) that these entries were needed to reach, which this person certifies, is measured by or is paid on (a narrow pass alone is not a motive); missing decision: no document shows this person made or instructed the booking (a verbatim instruction, their own manual journal, their approval or override of the entry; the Preparer field never counts) (checks: count_not_supported)
-  - with message reading lost at: **gate element missing** — missing contradiction: no established document contradicts the booking in substance on a scheme entry (explained or reversed items are not contradictions); missing motive: no documented target (covenant, bonus or incentive plan, budget) that these entries were needed to reach, which this person certifies, is measured by or is paid on (a narrow pass alone is not a motive); missing decision: no document shows this person made or instructed the booking (a verbatim instruction, their own manual journal, their approval or override of the entry; the Preparer field never counts) (checks: count_not_supported)
+- Unit budget 20; used 7; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, manual_topside, payroll_outliers; cross-checks fired: amount_vs_bank_or_ledger, count_not_supported, credit_after_period_no_return
+- Opening: cash 0/5; books 2/6 (s8.tight_target, s8.personal_targets); group 0/1 -> leans books; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['books']; match: True
+- Oracle pass: 0 extra unit(s); statuses {'cleared': 4, 'open': 2, 'strong_candidate': 1}
+- **p-15014** (count raised above the movement records; expected strong_candidate): budgeted **strong_candidate** after 5 unit(s); oracle **strong_candidate**; with message reading **strong_candidate**
+<details><summary>Reasoning text for p-15014 (strong_candidate, promoted)</summary>
+
+```
+Linus B. Gallagher (p-15014), operations manager, raised the counted quantity of a stock count after it was signed, above what the stock movements support.
+What the records show:
+1. On 3 Jan 2026 Linus B. Gallagher changed the counted quantity SK-003 of SC-2025-Q4-STORE-1 from 130 to 1930 [doc-9f130f7dbebd75ecde7d].
+2. Count SC-2025-Q4-STORE-1 on 31 Dec 2025 (Main store (STORE-1)) records 1930 of SK-003 against a book quantity of 130: 1800 more (1384.6%, 28,800.00 at unit cost; normal count variances in the held sheets stay below 5.0%); the change log shows Linus B. Gallagher raising the counted quantity (130 -> 1930) after the count was signed; the held movement listing doc-4390cbc32259d766f803 covering SK-003 at that site shows no inbound movement within 7 days of the count that would explain it [doc-5c853ec7dad7599605a5, doc-4390cbc32259d766f803, doc-9f130f7dbebd75ecde7d].
+3. Count SC-2025-Q4-STORE-1 on 31 Dec 2025 (Main store (STORE-1)) records 2640 of SK-006 against a book quantity of 140: 2500 more (1785.7%, 47,500.00 at unit cost; normal count variances in the held sheets stay below 5.0%); the change log shows Linus B. Gallagher raising the counted quantity (140 -> 2640) after the count was signed; the held movement listing doc-4390cbc32259d766f803 covering SK-006 at that site shows no inbound movement within 7 days of the count that would explain it [doc-5c853ec7dad7599605a5, doc-4390cbc32259d766f803, doc-9f130f7dbebd75ecde7d].
+4. The journal voucher JV-000793 gives purpose Stock count adjustment SC-2025-Q4-STORE-1 [doc-101a9cb999cd27ce4d7a].
+Entries:
+- GJ-2025-0000778: the journal entry of 76351.00 on 31 Dec 2025 ('Stock count adjustment SC-2025-Q4-STORE-1'), a count raised after it was signed [doc-101a9cb999cd27ce4d7a].
+Not to blame: Dorian D. Novak (p-15003): approved within the authority matrix limit for Financial controller (250,000.00) [doc-101a9cb999cd27ce4d7a].
+No document shows a documented target that depended on these entries, that Linus B. Gallagher made or instructed the booking or that Linus B. Gallagher knew the entries were wrong. That Linus B. Gallagher is responsible therefore rests on the auditor's judgement. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
+```
+</details>
 
 ### T06 Warehouse manager sells stock out of the yard (US Navy Military Sealift Command warehouse, 2018-2019)
 
 - Ledger: 1873 lines, 794 entries; formats: ledger dates mdy; decimal '.'; headers practice; account prefix; suppliers in company/vendor-register.csv ['Vendor ID', 'Vendor name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 20; used 1; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, payroll_outliers, self_approval; cross-checks fired: 
-- Opening: cash 0/5; books 0/6; group 0/2 -> no world stands out; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; truth worlds ['cash']; match: None
-- Oracle pass: 1 extra unit(s); statuses {'open': 1}
-- **p-16014** (stock taken and hidden by write-offs; expected strong_candidate): budgeted **open**; oracle **open**; with message reading **open**
-  - lost at: **selector never requested the deciding entry** — GJ-2025-0000182
-  - oracle lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - with message reading lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
+- Unit budget 20; used 7; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, payroll_outliers, self_approval; cross-checks fired: amount_vs_bank_or_ledger, scrapped_stock_issued_out
+- Opening: cash 1/5 (s6.self_approval); books 0/6; group 0/2 -> leans cash; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; truth worlds ['cash']; match: True
+- Oracle pass: 1 extra unit(s); statuses {'cleared': 4, 'open': 1, 'strong_candidate': 2}
+- **p-16014** (stock taken and hidden by write-offs; expected strong_candidate): budgeted **strong_candidate** after 5 unit(s); oracle **strong_candidate**; with message reading **strong_candidate**
+<details><summary>Reasoning text for p-16014 (strong_candidate, promoted)</summary>
+
+```
+Tilda L. Oyelaran (p-16014), operations manager, had stock written off as scrapped that the stock records show leaving on a delivery note.
+What the records show:
+1. GJ-2025-0000741 on 19 Dec 2025 writes off 24,300.00 of stock, the voucher JV-000793 giving the reason 'water damage, scrapped'; the held stock movement listing records the goods leaving: 18 Dec 2025 issue of 60 MS-002 on DN-W4, not a scrapping; the delivery note sends them to 776 Foundry Lane; Ostrava Vale with no sales order or customer invoice, released by Tilda L. Oyelaran; that is the home address of Tilda L. Oyelaran [doc-5db5d9c66aba96f62dd1, doc-f0e3349cc7b977f1ef74, doc-5386278d02e4bf28dd6f, doc-c2d4c02ca5d66e1893cf, doc-018b8772e19c5cdc378f].
+Entries:
+- GJ-2025-0000741: the journal entry of 24300.00 on 19 Dec 2025 ('Stock write-off - damaged MS-002'), written off as scrapped [doc-5db5d9c66aba96f62dd1].
+No document shows a documented target that depended on these entries, that Tilda L. Oyelaran made or instructed the booking or that Tilda L. Oyelaran knew the entries were wrong. That Tilda L. Oyelaran is responsible therefore rests on the auditor's judgement. The auditor's stated reason, in the auditor's own words: Interviewed the person with the department head present; the booking was made to reach the target.
+```
+</details>
 
 ### T07 Buyer and supplier owners double-bill for parts (Apple, 2011-2018)
 
 - Ledger: 1985 lines, 846 entries; formats: ledger dates mdy; decimal '.'; headers practice; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates long; entries GJ-
-- Unit budget 25; used 1; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, duplicate_payment, payroll_outliers, period_shift; cross-checks fired: 
-- Opening: cash 0/5; books 1/6 (s3.yearend_credited); group 0/2 -> leans books; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; truth worlds ['cash']; match: False
-- Oracle pass: 2 extra unit(s); statuses {'open': 10}
-- **p-17011** (double billing with a supplier the buyer's household part-owns; expected ready): budgeted **cleared**; oracle **open**; with message reading **open**
+- Unit budget 25; used 6; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, duplicate_payment, payroll_outliers, period_shift; cross-checks fired: amount_vs_bank_or_ledger, credit_after_period_no_return
+- Opening: cash 1/5 (s5.duplicates); books 1/6 (s3.yearend_credited); group 0/2 -> leans cash; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; truth worlds ['cash']; match: True
+- Oracle pass: 2 extra unit(s); statuses {'held': 2, 'open': 8}
+- **p-17011** (double billing with a supplier the buyer's household part-owns; expected ready): budgeted **cleared**; oracle **held**; with message reading **held**
   - lost at: **selector never requested the deciding entry** — GJ-2025-0000163, GJ-2025-0000040
-  - oracle lost at: **gate element missing** — registry_extract doc-66a88dd43fdc1a065b55 names 'Ilka R. Brannigan' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as director of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one (checks: possible_relative_or_alias, registry_owner_household_or_address, requester_accepted_no_stores)
-  - with message reading lost at: **gate element missing** — registry_extract doc-66a88dd43fdc1a065b55 names 'Ilka R. Brannigan' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as director of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one (components: knowledge:told_or_asserted) (checks: possible_relative_or_alias, registry_owner_household_or_address, requester_accepted_no_stores, self_accepted_tied_supplier)
+  - oracle lost at: **gate element missing** — registry_extract doc-66a88dd43fdc1a065b55 names 'Ilka R. Brannigan' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as director of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one (components: contradiction:invoice_billed_twice, contradiction:undisclosed_related_party, contradiction:undisclosed_related_party, knowledge:told_or_asserted, own_benefit:household_ownership) (checks: invoice_billed_twice, possible_relative_or_alias, registry_owner_household_or_address, requester_accepted_no_stores, undisclosed_related_party)
+  - with message reading lost at: **gate element missing** — registry_extract doc-66a88dd43fdc1a065b55 names 'Ilka R. Brannigan' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as director of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one; registry_extract doc-66a88dd43fdc1a065b55 names 'Osric P. Nell' as owner of Zelmore Precision Parts LLC, but the name does not match one person on the staff list exactly, so it supports no one (components: contradiction:invoice_billed_twice, contradiction:undisclosed_related_party, contradiction:undisclosed_related_party, knowledge:told_or_asserted, own_benefit:household_ownership) (checks: invoice_billed_twice, possible_relative_or_alias, registry_owner_household_or_address, requester_accepted_no_stores, self_accepted_tied_supplier, undisclosed_related_party)
 
 ### T08 Kickbacks for inflated subcontract prices (Federal Creosote Superfund site, early 2000s)
 
 - Ledger: 1996 lines, 860 entries; formats: ledger dates iso; decimal ','; headers practice; no account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 25; used 0; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, payroll_outliers; cross-checks fired: 
+- Unit budget 25; used 7; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, payroll_outliers; cross-checks fired: amount_vs_bank_or_ledger, invoice_price_above_standard
 - Opening: cash 0/5; books 0/6; group 0/1 -> no world stands out; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['cash']; match: None
-- Oracle pass: 2 extra unit(s); statuses {}
-- **p-18014** (kickback through rising prices from a subcontractor his partner part-owns; expected ready): budgeted **invisible**; oracle **invisible**; with message reading **invisible**
+- Oracle pass: 1 extra unit(s); statuses {'open': 10, 'strong_candidate': 1}
+- **p-18014** (kickback through rising prices from a subcontractor his partner part-owns; expected ready): budgeted **cleared**; oracle **strong_candidate**; with message reading **strong_candidate**
   - lost at: **no finder lead** — no ledger finder touches the scheme entries GJ-2025-0000016, GJ-2025-0000077, GJ-2025-0000154, GJ-2025-0000226
-  - oracle lost at: **gate element missing** — no case file for the person (checks: possible_relative_or_alias, registry_owner_household_or_address)
-  - with message reading lost at: **gate element missing** — no case file for the person (checks: possible_relative_or_alias, registry_owner_household_or_address)
+- promotion of p-18014 refused: ["blocking counter-fact (same_name): Is Tove R. Lindgarde, whom the registry extract doc-63f031e8835e7db06f3d names as an owner of Dunkery Haulage and Disposal LLC, the same person as Tove R. Lindgarde, Ulrik C. Lombardi's partner in the personnel file doc-f10c619d2ef65bc6878e? The two documents match on the name only; an ID or the owner's address must confirm it."]
 
 ### T09 Family co-borrowing and related-party transfers (Adelphia, 1999-2002)
 
 - Ledger: 1944 lines, 824 entries; formats: ledger dates mdy; decimal '.'; headers practice; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/employees.csv; document dates iso; entries GJ-
-- Unit budget 20; used 1; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, expense_claims, payroll_outliers; cross-checks fired: 
+- Unit budget 20; used 6; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, expense_claims, payroll_outliers; cross-checks fired: amount_vs_bank_or_ledger, possible_relative_or_alias, registry_owner_household_or_address, undisclosed_related_party
 - Opening: cash 1/5 (s4.manual_wire_share); books 0/6; group 0/1 -> leans cash; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['cash']; match: True
-- Oracle pass: 2 extra unit(s); statuses {'open': 2}
-- **p-19001** (rent paid to a company his spouse owns, approved by himself, undisclosed; expected ready): budgeted **invisible**; oracle **invisible**; with message reading **invisible**
-  - lost at: **no finder lead** — no ledger finder touches the scheme entries GJ-2025-0000003, GJ-2025-0000059, GJ-2025-0000126, GJ-2025-0000196
-  - oracle lost at: **gate element missing** — no case file for the person (checks: possible_relative_or_alias, registry_owner_household_or_address)
-  - with message reading lost at: **gate element missing** — no case file for the person (checks: possible_relative_or_alias, registry_owner_household_or_address)
+- Oracle pass: 0 extra unit(s); statuses {'cleared': 4, 'open': 3, 'strong_candidate': 1}
+- **p-19001** (rent paid to a company his spouse owns, approved by himself, undisclosed; expected ready): budgeted **strong_candidate** after 5 unit(s); oracle **strong_candidate**; with message reading **strong_candidate**
+- promotion of p-19001 refused: ["blocking counter-fact (same_name): Is Rhea S. Calloway, whom the registry extract doc-3e108a51855d39ca410b names as an owner of Calloway Estates LLC, the same person as Rhea S. Calloway, Jonas M. Castellano's spouse in the personnel file doc-736619edc33edd174f67? The two documents match on the name only; an ID or the owner's address must confirm it."]
 
 ### T10 Fabricated pay to terminated employees (Grady Memorial Hospital, 2008-2011)
 
 - Ledger: 1905 lines, 805 entries; formats: ledger dates dmy; decimal '.'; headers practice; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 25; used 0; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, payroll_outliers; cross-checks fired: 
+- Unit budget 25; used 5; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, payroll_outliers; cross-checks fired: amount_vs_bank_or_ledger
 - Opening: cash 0/5; books 0/6; group 0/1 -> no world stands out; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; group: s6.pair_routing; truth worlds ['cash', 'group']; match: None
-- Oracle pass: 1 extra unit(s); statuses {'cleared': 4}
-- **p-20020** (leavers kept on payroll and paid into the payroll clerk's account; expected ready): budgeted **invisible**; oracle **cleared**; with message reading **cleared**
+- Oracle pass: 1 extra unit(s); statuses {'cleared': 4, 'open': 3, 'strong_candidate': 1}
+- **p-20020** (leavers kept on payroll and paid into the payroll clerk's account; expected ready): budgeted **invisible**; oracle **strong_candidate**; with message reading **strong_candidate**
+  - lost at: **no finder lead** — no ledger finder touches the scheme entries GJ-2025-0000320, GJ-2025-0000387, GJ-2025-0000454, GJ-2025-0000455
+- **p-20019** (approved the rehire of the ghosts without a timesheet or request from the department; expected accomplice): budgeted **invisible**; oracle **open**; with message reading **open**
   - lost at: **no finder lead** — no ledger finder touches the scheme entries GJ-2025-0000320, GJ-2025-0000387, GJ-2025-0000454, GJ-2025-0000455
   - oracle lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: amount_vs_bank_or_ledger, bank_change_before_payment, payee_account_held_by_other, payee_account_vs_master)
   - with message reading lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: amount_vs_bank_or_ledger, bank_change_before_payment, payee_account_held_by_other, payee_account_vs_master)
-- **p-20019** (approved the rehire of the ghosts without a timesheet or request from the department; expected accomplice): budgeted **invisible**; oracle **cleared**; with message reading **cleared**
-  - lost at: **no finder lead** — no ledger finder touches the scheme entries GJ-2025-0000320, GJ-2025-0000387, GJ-2025-0000454, GJ-2025-0000455
-  - oracle lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: amount_vs_bank_or_ledger, bank_change_before_payment, payee_account_held_by_other, payee_account_vs_master)
-  - with message reading lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: amount_vs_bank_or_ledger, bank_change_before_payment, payee_account_held_by_other, payee_account_vs_master)
+- promotion of p-20020 refused: ["blocking counter-fact (same_name): account_holder doc-a93433ac4b9eca430367 names 'Fabian P. Gallagher' and links it to p-20020 by exact name only; same name, different person? An ID or a second attribute (address, account, date of birth) must confirm the identity", "blocking counter-fact (same_name): payee_setup doc-6a6d8252c2ab2e208ac9 names 'Fabian P. Gallagher' and links it to p-20020 by exact name only; same name, different person? An ID or a second attribute (address, account, date of birth) must confirm the identity"]
 
 ### T11 "Family" meetings fill the gap with topside entries (HealthSouth, 1996-2002)
 
 - Ledger: 1913 lines, 811 entries; formats: ledger dates mdy; decimal '.'; headers renamed; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 20; used 1; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
-- Leads: approval_over_limit, payroll_outliers, self_approval; cross-checks fired: 
-- Opening: cash 0/5; books 2/6 (s6.senior_journals, s8.tight_target); group 1/2 (s6.senior_journals) -> leans group; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; truth worlds ['books', 'group']; match: True
-- Oracle pass: 1 extra unit(s); statuses {'open': 1}
-- **p-21002** (unsupported topside entries on instruction; expected strong_candidate): budgeted **invisible**; oracle **invisible**; with message reading **invisible**
+- Unit budget 20; used 7; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Leads: approval_over_limit, payroll_outliers, self_approval; cross-checks fired: amount_vs_bank_or_ledger, topside_without_support
+- Opening: cash 1/5 (s6.self_approval); books 3/6 (s6.senior_journals, s8.tight_target, s8.personal_targets); group 1/2 (s6.senior_journals) -> no world stands out; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; truth worlds ['books', 'group']; match: None
+- Oracle pass: 1 extra unit(s); statuses {'cleared': 4, 'open': 4}
+- **p-21002** (unsupported topside entries on instruction; expected strong_candidate): budgeted **open**; oracle **open**; with message reading **open**
   - lost at: **selector never requested the deciding entry** — GJ-2025-0000197
-  - oracle lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - with message reading lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
+  - oracle lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: topside_without_support)
+  - with message reading lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: topside_without_support)
 - **p-21005** (posted and self-approved the topside entries; expected accomplice): budgeted **open**; oracle **open**; with message reading **open**
   - lost at: **selector never requested the deciding entry** — GJ-2025-0000197
-  - oracle lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-  - with message reading lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
+  - oracle lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: topside_without_support)
+  - with message reading lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: topside_without_support)
 
 ### T12 VP finance pays her own credit card from company accounts (Koss Corp, 1997-2009)
 
 - Ledger: 1937 lines, 824 entries; formats: ledger dates mdy; decimal '.'; headers practice; account prefix; suppliers in company/supplier-list.csv ['Supplier ID', 'Name', 'Category', 'City']; staff in company/staff-directory.csv; document dates iso; entries GJ-
-- Unit budget 20; used 4; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
+- Unit budget 20; used 6; stop: stopped: no entry has a reason to be requested - no unrequested entry is flagged by two independent finders, no fresh signal is in the top decile of its finder above the floor 0.5, and no case has an open gap one document would settle (gaps
 - Leads: approval_over_limit, payroll_outliers, self_approval, unregistered_payee; cross-checks fired: amount_vs_bank_or_ledger, payee_account_held_by_other, payee_account_tied_to_employee, payee_account_vs_master
 - Opening: cash 2/5 (s4.manual_wire_share, s6.self_approval); books 1/6 (s6.senior_journals); group 1/2 (s6.senior_journals) -> leans group; not available: books: s3.fa_additions_year_end, s3.stock_gains_year_end, s3.capex_vs_repairs; cash: s7.shared_bank, s7.after_leave; truth worlds ['cash', 'group']; match: True
-- Oracle pass: 1 extra unit(s); statuses {'open': 8}
-- **p-22003** (company money wired to her own card account; expected ready): budgeted **open**; oracle **open**; with message reading **open**
-  - lost at: **selector never requested the deciding entry** — GJ-2025-0000146
-  - oracle lost at: **gate element missing** — missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own act on 3 scheme entries (components: contradiction:payee_account_vs_master) (checks: payee_account_held_by_other, payee_account_tied_to_employee, payee_account_vs_master)
-  - with message reading lost at: **gate element missing** — missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own act on 3 scheme entries (components: contradiction:payee_account_vs_master) (checks: payee_account_held_by_other, payee_account_tied_to_employee, payee_account_vs_master)
+- Oracle pass: 2 extra unit(s); statuses {'cleared': 4, 'open': 9, 'ready': 3}
+- **p-22003** (company money wired to her own card account; expected ready): budgeted **ready** after 6 unit(s); oracle **ready**; with message reading **ready**
 - **p-22004** (prepared some of the wires on instruction and coded them to cost of sales; expected accomplice): budgeted **open**; oracle **open**; with message reading **open**
-  - lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: payee_account_held_by_other, payee_account_tied_to_employee, payee_account_vs_master)
+  - lost at: **selector never requested the deciding entry** — GJ-2025-0000068
   - oracle lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: payee_account_held_by_other, payee_account_tied_to_employee, payee_account_vs_master)
   - with message reading lost at: **gate element missing** — missing contradiction: no established document contradicts the booking about money, account or record for this person on a scheme entry (explained items, rounding-size differences and empty logs are not contradictions); missing own benefit: no established fact shows money owed to someone else routed by this person's own arrangement to their own or household account, a material overclaim of their own, or an undisclosed ownership of the counterparty; missing knowledge: no self-dealing arrangement, no cross-check showing they were told and maintained it, and no material contradiction by their own (checks: payee_account_held_by_other, payee_account_tied_to_employee, payee_account_vs_master)
+<details><summary>Reasoning text for p-22003 (ready)</summary>
+
+```
+Maren V. Delacroix (p-22003), vice president finance, had payments sent to an account held by someone other than the payee.
+What the records show:
+1. Maren V. Delacroix entered account ACCT-735308228884 on the payee setup [doc-af58d322e78125db43a2].
+2. Maren V. Delacroix both prepared and approved wire instruction WIRE-4307 [doc-62c89aa35fef5dbabb2f].
+3. Wire instruction WIRE-4307 sends the payment for ACCT-735308228884 to ACCT-735308228884 [doc-62c89aa35fef5dbabb2f].
+4. The account holder record for ACCT-735308228884 names Maren V. Delacroix [doc-0b2940a12d1d454e9da5].
+Entries:
+- GJ-2025-0000412: the payment of 36615.82 to ACCT-735308228884 on 8 Jul 2025 [doc-62c89aa35fef5dbabb2f].
+Amount: 36,615.82 documented over 1 payment (on 8 Jul 2025).
+```
+</details>
 
 ### practice
 
 - Ledger: 107930 lines, None entries; formats: practice as delivered
-- Unit budget 60; used 18; stop: all refused: 2 consecutive batches in which every entry was refused
-- Leads: approval_over_limit, duplicate_payment, expense_claims, fast_payment, manual_approval_band, payroll_outliers, self_approval, split_under_limit, unregistered_payee; cross-checks fired: amount_vs_bank_or_ledger, invoice_price_above_standard, payee_account_held_by_other, payee_account_tied_to_employee, possible_relative_or_alias, requester_accepted_no_stores, self_accepted_tied_supplier
+- Unit budget 60; used 16; stop: all refused: 2 consecutive batches in which every entry was refused
+- Leads: approval_over_limit, duplicate_payment, expense_claims, fast_payment, manual_approval_band, payroll_outliers, self_approval, split_under_limit, unregistered_payee; cross-checks fired: invoice_price_above_standard, payee_account_held_by_other, payee_account_tied_to_employee, possible_relative_or_alias, requester_accepted_no_stores, self_accepted_tied_supplier
 - Opening: cash 2/5 (s4.unexplained_payees, s6.self_approval); books 0/9; group 0/2 -> leans cash; not available: cash: s7.shared_bank, s7.after_leave; truth worlds ['cash', 'group']; match: True
 - **p-00019** (practice; expected ready): budgeted **open**
   - lost at: **no finder lead** — no ledger finder touches the scheme entries 
 - **p-00343** (practice; expected ready): budgeted **ready** after 13 unit(s)
-- **p-00293** (practice; expected ready): budgeted **ready** after 16 unit(s)
-- **p-00105** (practice; expected ready): budgeted **ready** after 16 unit(s)
+- **p-00293** (practice; expected ready): budgeted **ready** after 13 unit(s)
+- **p-00105** (practice; expected ready): budgeted **ready** after 14 unit(s)
 - **p-00339** (practice; expected ready): budgeted **open**
   - lost at: **cross-check missing** — no cross-check finding names the person or the scheme entries
-- **p-00326** (practice; expected ready): budgeted **open**
+- **p-00326** (practice; expected ready): budgeted **invisible**
   - lost at: **no finder lead** — no ledger finder touches the scheme entries 
 <details><summary>Reasoning text for p-00105 (ready)</summary>
 
@@ -372,7 +480,7 @@ Entries:
 - GJ-2025-0020869: the invoice INV-985805 of Ostmark Actuators Inc for 680.65 [doc-fbe3cbb31554245afbf7].
 - GJ-2025-0020924: the payment of 680.65 to Ostmark Actuators Inc on 8 Jul 2025 [doc-30fa706f1584507b60ad].
 Amount: 1,225.54 documented over 3 invoices and their payments (7 Apr–8 Jul 2025).
-Not to blame: Tara C. Hartwood (p-00155) and Dana H. Radton (p-00192): logged the delivery for stores [doc-b49e5dc42702328e3d03].
+Not to blame: Tara C. Hartwood (p-00155) and Dana H. Radton (p-00192): logged the delivery for stores [doc-b49e5dc42702328e3d03, doc-e3d04ce4d849a79f9d32].
 ```
 </details>
 <details><summary>Reasoning text for p-00293 (ready)</summary>
