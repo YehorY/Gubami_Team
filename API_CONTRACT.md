@@ -723,6 +723,45 @@ the typed employee number for `--mark-not-sent`, `--replace`, a send on an offli
 flag: without a terminal it refuses (promotion is a human decision in the board). `tell <ds> note "text" [--by
 agent|operator]`, `tell <ds> ack <alert-id>`, `status <ds> [--json]`.
 
+## Additions 2026-11-29 (task 65): "Brief me" on a case
+
+Two read-only routes (bearer token like every route; they read the export dir and the approvals file, never the
+database, never write case state, never reach the organiser). Implementation: `auditclue/briefing.py`.
+
+### `GET /cases/{hypothesis_id}/briefing[?person=<person_id>][&ai=false]`
+
+`{hypothesis_id, person_id, fingerprint, generated_at, deterministic, ai, ai_label, ai_unavailable, never_sent}`.
+`hypothesis_id` may also be a finding id (`F-…`), a person id or an employee number; `person` picks one case of a
+hypothesis with several. 404 `not_found` for an unknown case.
+
+- `deterministic` (always): `name`, `employee_no`, `role`, `scheme`, `scheme_description`, `status` (`ready`,
+  `accused`, `held`, `strong_candidate`, `accomplice_candidate`, `open`, `cleared`), `alleged` (one sentence: the
+  accusation's first line, or a built sentence for a candidate / open case), `scale` {amount, exposure, entries,
+  period [first, last], band, sentence, currency}, `elements` [3 × {element contradiction|own_benefit|knowledge,
+  label, found, summary, document_id, quote, evidence_id, more}] (the strongest document item of each, preferring one
+  naming the person), `not_to_blame` [{text, person_ids, document_ids}], `open_checks`, `gaps` (first 12),
+  `gaps_total`, `missing`, `review_notes`, `state` {status, finding_id, review, authorization, external_status,
+  accusation_status, accusation_id, send_blocked, authorization_stale, promoted, promotable, refusals, accomplice_of},
+  `asked` (what the reviewer is asked to do), `documents` [{document_id, kind, entry_id, filename, view_url}],
+  `entry_ids`, `fingerprint` (sha256 of this part: the cache key).
+- `ai` (or `null` with `ai_unavailable` saying why: no Gemini key, Gemini failed, budget of 120 per run spent):
+  `{label: "AI briefing - not evidence, not part of the accusation", explanation [sentence], checks [3 sentences],
+  innocent_explanation [sentence], against_innocent [sentence], dropped [sentence + why + part], documents_sent,
+  model, cached}`; a sentence is `{text, cites: [document_id]}`. Gemini receives only `deterministic` and the text of
+  the case's documents (at most 8, 5,000 characters each). Post-check: a sentence is dropped when it cites nothing,
+  cites an id outside `deterministic.documents`, or contains a number or a two-word capitalised name not in that
+  material. Cached in `<run_dir>/briefings/<fingerprint>.json`; every Gemini call is a row in
+  `<run_dir>/briefings.jsonl`.
+
+### `POST /cases/{hypothesis_id}/ask` `{"question": "...", "person": null}`
+
+`{hypothesis_id, person_id, question, ai_label, decision_refused, answer [sentence], dropped?, for?, against?, note?,
+ai_unavailable?}`. Same material and post-check as the briefing. A question asking for the decision ("should I
+approve", "guilty", "recommend", "decide") is answered without Gemini: `decision_refused: true`, `for` (the elements
+found, with their documents), `against` (open checks, what is missing) and `note` ("The decision is the
+reviewer's..."). Rate limit per server: one question per 5 s (429 `briefing_rate_limited` + `Retry-After`) and 60 per
+run (429). 422 for an empty question or one over 500 characters. Logged to `<run_dir>/briefings.jsonl`.
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.

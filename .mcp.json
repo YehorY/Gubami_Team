@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "auditclue": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "python", "-m", "auditclue.mcp_server"],
+      "env": {}
+    }
+  }
+}

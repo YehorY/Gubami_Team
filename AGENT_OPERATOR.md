@@ -99,3 +99,56 @@ finding in the API and the loop sent it within 5 s; `status` showed it `sent` an
 
 Acknowledge (`AC tell final ack <A-…>`) an alert you have told the humans about; it stays open until its condition
 ends (resolved automatically).
+
+## MCP tools (Task 65)
+
+`auditclue/mcp_server.py` is an MCP server over stdio (official `mcp` SDK 2.3). `.mcp.json` at the repo root
+registers it for Claude Code as `auditclue` (`uv run python -m auditclue.mcp_server`).
+
+**Fresh Claude Code session:** start `claude` in the repo root. Claude Code finds the project-scoped `.mcp.json` and
+asks once whether to use the project's MCP server `auditclue`: answer "Yes" (or "use this and all future MCP servers
+in this project"). `/mcp` shows it connected with 29 tools (named `mcp__auditclue__<tool>`). If it says failed:
+`uv sync --frozen`, then `/mcp` → reconnect. A previously declined server: `claude mcp reset-project-choices`.
+Long tools (ingest, opening, plan: minutes at 1M) block the call; raise the client timeout if needed
+(`MCP_TOOL_TIMEOUT=1800000 claude`).
+
+Every result is JSON with `summary` (read it aloud) and `ok`; refusals are `ok: false` with what to do. Long output
+is cut; the full text is in `out/<ds>/agent_output/`. Secrets never appear (every output is scrubbed of the token and
+keys). Every call goes to `out/<ds>/agent_actions.jsonl`; every call that changes something is also a `tell note`
+("agent <tool>: <summary> (human said: ...)"), so the board shows it.
+
+`human_said` is **the human's own words, quoted** (8+ characters), never yours. Required: `start_loop` on final
+(must contain the cap and the sweep budget numbers), `tell_resume_buying`, `tell_request_entry` on final,
+`tell_resend`, `withdraw`, `mark_not_sent`, and `apply_ingest_setting` unless the stop marks that exact value
+`recommended`.
+
+| Tool | Does |
+|---|---|
+| `status(dataset)` | `run status --json` (files only; fallback: loop pid, snapshot counts) |
+| `alerts(dataset, open_only=True)` | the open alerts from status |
+| `ack_alert(dataset, alert_id)` | `tell ack` |
+| `preflight(dataset, offline=False)` | scripts/preflight.py; FAIL / WARN lines |
+| `download(dataset)` | the organisers' two downloads into data/<ds>/raw (token from .env, never shown) |
+| `ingest(dataset)` | ingest; on a stop returns `stop` (state/ingest_stop.json: setting, candidates, recommended) |
+| `apply_ingest_setting(dataset, setting, value, human_said)` | writes one AUDIT_CLUE_* setting (ledger columns, date order, decimal, signs, register columns, LLM attempts/workers) to .env, then ingests again (register columns: `accept-setting`) |
+| `opening(dataset)` | the opening report (state/opening.md, cut) |
+| `plan(dataset, n=40, sweep_budget=0, batch=10, probe=True)` | preview before the loop (out/<ds>/plan-preview.txt) |
+| `planned_batch(dataset)` | out/<ds>/plan.txt while the loop runs |
+| `start_loop(dataset, unit_cap, sweep_budget, human_said, probe, batch, cover_budget, rest_budget, accept_offline_approval, no_llm, no_buy)` | the RUNBOOK 4 command in the background (final adds `--allow-final --confirm --confirm-dataset final`), log out/<ds>/loop.log, pid in state/mcp_loop.json; refuses a second loop |
+| `loop_log(dataset, lines=60)` | the log tail |
+| `stop_loop(dataset)` | SIGINT, waits for the clean stop (never kill -9) |
+| `tell_note`, `tell_export`, `tell_stop_buying`, `tell_resume_buying`, `tell_request_entry`, `tell_unpause`, `tell_resend` | the `tell` commands |
+| `list_cases(dataset, status=None)` | cases from the export with review / authorisation / send state |
+| `get_case(dataset, hypothesis_or_person)` | the deterministic briefing: who, role, alleged, scale, elements with documents, not to blame, open checks, state, what the reviewer is asked |
+| `brief_case(dataset, hypothesis_or_person, ai=True)` | the board's "Brief me" (labelled AI part, citations checked) to brief the human in chat |
+| `get_document_text(dataset, document_id, max_chars)` | one exported document as text |
+| `usage(dataset)` | organiser GET /usage (free) next to the local units |
+| `backup_once(dataset, target)` | scripts/backup_state.sh --once |
+| `engine(dataset)` | the ClickHouse panel (never opens the database) |
+| `withdraw(dataset, accusation_or_person, human_said)` | `accuse --withdraw` (final: --allow-final --confirm) |
+| `mark_not_sent(dataset, person, employee_no, human_said)` | `accuse --mark-not-sent --employee-no` (final flags); then `tell_resend` |
+
+**Not provided, by design:** approve, reject, authorise, the SMS code, promote, revoke a promotion, editing the
+approvals file. A test (tests/test_mcp_server.py) checks that no tool name or string in the server names those routes
+or commands, and that the approvals file is unchanged after the tools run. The ingest, opening and plan tools refuse
+while a loop is alive (it holds the database).
