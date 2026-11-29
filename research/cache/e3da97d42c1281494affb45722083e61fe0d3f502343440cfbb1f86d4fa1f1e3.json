@@ -1,0 +1,35 @@
+{
+  "query": "ffmpeg black and white monochrome film grain noise filter grading",
+  "results": [
+    {
+      "title": "FFmpeg film grain - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/48821220/ffmpeg-film-grain",
+      "content": "I want to add a film grain effect using FFMPEG if possible.\n\nTaking a nice clean computer rendered scene and filter for a gritty black and white 16mm film look. As an example something like Clerks \n\nAccording to Simulating TV noise Ishould be able to use the following filter\n\n`-filter_complex \"geq=random(1)255:128:128;aevalsrc=-2+random(0)\"`\n\nbut when I add it to my ffmpeg command\n\n`ffmpeg.exe -framerate 30 -i XYZ%05d.PNG -vf format=yuv420p -dst_range 1 -color_range 2 -c:v libxvid -vtag xvid -q:v 1 -y OUTPUT.AVI`\n\nso the command is now\n\n`ffmpeg.exe -framerate 30 -i XYZ%05d.PNG -vf format=yuv420p -dst_range 1 -color_range 2 -c:v libxvid -vtag xvid -q:v 1 -y -filter_complex \"geq=random(1)255:128:128;aevalsrc=-2+random(0)\" OUTPUT.AVI`\n\nI get the message",
+      "score": 0.5957866
+    },
+    {
+      "title": "FFmpeg: Ultimate film grain · GitHub",
+      "url": "https://gist.github.com/logiclrd/287140934c12bed1fd4be75e8624c118",
+      "content": "Take an input of our source video and convert it to a luma plane that is brightest in the areas most obvious to the viewer. I experimentally determined this to be around luma 75, which seems to be where faces are in the first few minutes of my video source. This might require tweaking.\n\nMultiply the uniform noise field by the luma field, so that areas selected (by luma) for more noise have brighter noise, and areas far away from the desired luma are almost if not entirely black.\n\nInvert the output of this, so that areas where no noise is desired are pure white, and noise \"pulls down\" on the white. This is the final noise mask.\n\nTake a second input of the same source video and blend it with the final noise mask. Apply any other desired filters. [...] made clumpy with deflate and dilation\n\nThe effect is pretty subtle but you can see that there are a few larger \"blobs\" of white and black in amongst the noise. This means that the features of the noise aren't just straight-up single pixels any more.\n\nscaled down\n\nscaled down\n\nThe highest-resolution detail is now softened, and the clumps of pixels are reduced in size to be 1-2 pixels in size. So, this is the noise plane.\n\nThen, I take the source video and do some processing on it.\n\noriginal frame\n\noriginal frame\n\ndesaturated\n\ndesaturated\n\nluminance band filter\n\nluminance band filter\n\nluminance band filter, scaled\n\nluminance band filter, scaled\n\nmasked noise, unscaled\n\nmasked noise, unscaled [...] masked noise, unscaled\n\nmasked noise, unscaled\n\nThe areas not selected by the band filter are greatly scaled down and are essentially black; the noise variation fades to nothing.\n\nHere's what it looks like with a scaling factor of 0.32 -- pretty subtle:\n\nmasked noise, scaled\n\nmasked noise, scaled\n\nfilm grain alpha channel\n\nfilm grain alpha channel\n\nfinal image\n\nfinal image\n\nThe effect is pretty subtle, hard to see in a still like that when it's not moving, but if you tune the noise way up, you can get frames like this:\n\nfinal image, exaggerated\n\nfinal image, exaggerated\n\nSorry, something went wrong.\n\n### Uh oh!\n\nThere was an error while loading. Please reload this page.\n\nThere was an error while loading. Please reload this page.\n\n@chkuendig\n\n### chkuendig commented Jan 17, 2020",
+      "score": 0.5812437
+    },
+    {
+      "title": "Simulating TV noise - ffmpeg - Stack Overflow",
+      "url": "https://stackoverflow.com/questions/15792105/simulating-tv-noise",
+      "content": "This will create color video noise. If you just want black and white you can add the hue filter. mono noise ffmpeg -f rawvideo -video_size",
+      "score": 0.48616382
+    },
+    {
+      "title": "Using ffmpeg to denoise (reduce film grain)",
+      "url": "https://superuser.com/questions/1547426/using-ffmpeg-to-denoise-reduce-film-grain",
+      "content": "I have a large collection of movies I'd like to re-encode to both reduce size and improve picture quality. A large number are old black and white movies",
+      "score": 0.4553197
+    },
+    {
+      "title": "Creating Vintage Video Filters with FFmpeg - zayne.io",
+      "url": "https://zayne.io/articles/vintage-camera-filters-with-ffmpeg",
+      "content": "## Noise\n\nFFmpeg has a noise filter that you can use to introduce noise (think tv static or old film grain) into your videos. There's quite a bit you can customize here to get different effects. I typically will avoid setting all strength(`alls`) as this will introduce color into the noise, and instead use `c0s` as this will apparently only add noise to the luma channel (look at that I'm learning!).\n\nYou can also set different 'flags' that will adjust how the noise looks. I've been finding some nice results combining the temporal (`t`) and uniform (`u`) flags, although you can also experiment with average (`a`) and pattern (`p`) noise as well.\n\nHere's a simple example using ffmpeg to add noise to a video only on the luma channel, using the temporal and uniform flags:",
+      "score": 0.44384146
+    }
+  ]
+}
