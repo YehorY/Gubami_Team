@@ -69,6 +69,7 @@ from auditclue.reader_llm import (
     NoIndependentModel,
     _format,
     _squash,
+    value_key,
     attributed_to,
     complement,
     document_reading_facts,
@@ -178,8 +179,8 @@ def _combine(doc: Document, parsed: Parsed | None, builder: _Builder, readings: 
                                       reading=whole, text=parsed.text if parsed is not None else None)
             facts, notes = [f for f in checked if f.source != "llm"], more + notes
         if scan:  # an agreed fact replaces the parser's copy of it (which is on review)
-            agreed = {(f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) for f in both}
-            facts = [f for f in facts if (f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) not in agreed]
+            agreed = {(f.kind, _squash(f.subject_name or ""), value_key(f.kind, f.value)) for f in both}
+            facts = [f for f in facts if (f.kind, _squash(f.subject_name or ""), value_key(f.kind, f.value)) not in agreed]
             facts = facts + both
         else:
             facts = complement(facts, both)
@@ -732,6 +733,13 @@ def main(argv: list[str] | None = None) -> int:
     from auditclue.config import load_env_file
 
     load_env_file()  # task 56: the AUDIT_CLUE_* overrides of .env (e.g. AUDIT_CLUE_LLM_*), unless the shell sets them
+    from auditclue.ingest import SettingsChanged, check_settings
+
+    try:
+        check_settings(args.dataset)  # the date order and register columns the facts are read with
+    except SettingsChanged as exc:
+        print(f"stopped: {exc}", file=sys.stderr)
+        return 2
     root = case_dir(args.dataset)
     people = StaffDirectory.load(root / "records" / "company" / "staff-directory.csv")
     llm = None

@@ -32,6 +32,7 @@ from auditclue.reader_common import (
     clean,
     is_signatory,
     norm_label,
+    normalise_amount,
     normalise_date,
     normalise_value,
     signatory_for,
@@ -244,13 +245,30 @@ def _on_one_line(quote: str, lines: list[list[str]]) -> bool:
 TWO_READINGS = "two readings"  # the locator mark of a fact both readings of a text-less document gave
 
 
+def amount_number(text: str | None) -> Decimal | None:
+    """The number an amount is written as ("1,200", "1200.00", "USD 1,200.00" are one), else None."""
+    raw = clean(text or "")
+    for candidate in (normalise_amount(raw), raw.replace(",", "")):
+        try:
+            return Decimal(candidate) if candidate else None
+        except InvalidOperation:
+            continue
+    return None
+
+
+def value_key(kind: str, value: str | None):
+    """What two facts' values are compared by: an amount by its number (task 56 review), else the squashed text."""
+    if kind == "amount":
+        number = amount_number(value)
+        if number is not None:
+            return ("amount", number)  # Decimal: 1200 == 1200.00, and their hashes agree
+    return _squash(value or "")
+
+
 def _same_value(a: Fact, b: Fact) -> bool:
     """The same normalised value; amounts by their number ("100" and "100.00" are one amount)."""
-    if a.kind == "amount":
-        try:
-            return Decimal(a.value or "") == Decimal(b.value or "")
-        except InvalidOperation:
-            pass
+    if a.kind == "amount" and b.kind == "amount":
+        return value_key("amount", a.value) == value_key("amount", b.value)
     return _squash(a.value or "") == _squash(b.value or "")
 
 
@@ -331,9 +349,9 @@ def two_readings_facts(doc, parsed, first: dict, second: dict) -> tuple[list[Fac
 
 def complement(parser_facts: list[Fact], llm_facts: list[Fact]) -> list[Fact]:
     """The code could not read the document: add the LLM's facts the parser does not already have."""
-    known = {(f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) for f in parser_facts}
+    known = {(f.kind, _squash(f.subject_name or ""), value_key(f.kind, f.value)) for f in parser_facts}
     return parser_facts + [f for f in llm_facts
-                           if (f.kind, _squash(f.subject_name or ""), _squash(f.value or "")) not in known]
+                           if (f.kind, _squash(f.subject_name or ""), value_key(f.kind, f.value)) not in known]
 
 
 def names_person(fact: Fact) -> bool:
@@ -489,8 +507,8 @@ def reconcile(parser_facts: list[Fact], llm_facts: list[Fact], primary_id: str |
                 warnings.append(f"review: Gemini did not give the issuer {fact.subject_name!r} "
                                 f"with registry number {fact.value!r}")
             result.append(fact.model_copy(update={"needs_review": not confirmed}))
-        elif fact.needs_review and any(_squash(o.value or "") == _squash(fact.value or "") and fact.value
-                                       for o in llm_facts):
+        elif fact.needs_review and any(value_key(fact.kind, o.value) == value_key(fact.kind, fact.value) and fact.value
+                                       and (o.kind == fact.kind or fact.kind != "amount") for o in llm_facts):
             result.append(fact.model_copy(update={"needs_review": False}))
         else:
             result.append(fact)
