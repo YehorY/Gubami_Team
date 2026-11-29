@@ -319,6 +319,27 @@ class PbcGateway:
                 documents.setdefault(document.document_id, document)
         return list(documents.values())
 
+    def pending_ids(self) -> list[str]:
+        """IDs of open intents (sent, or about to be, with no logged answer yet)."""
+        return list(dict.fromkeys(entry_id for ids in self._open.values() for entry_id in ids))
+
+    def replay_pending(self) -> list[str]:
+        """Replay every open intent with its own key and body and send nothing new (a restart, before the step log
+        decides what a crashed step bought). Returns the replayed IDs now held; a dry run sends nothing."""
+        if self.dry_run:
+            return []
+        with self._locked():
+            wanted = self.pending_ids()
+            if not wanted:
+                return []
+            self._check_final()
+            if self._problem:
+                raise PbcError(self._problem)
+            self._repair_torn_tail()
+            for key, ids in list(self._open.items()):
+                self._send(key, ids)
+        return [entry_id for entry_id in wanted if self.held(entry_id)]
+
     def _plan(self, wanted: list[str], *, batch: bool = False) -> None:
         if self.dry_run:
             self.would_replay = list(dict.fromkeys(entry_id for ids in self._open.values() for entry_id in ids))

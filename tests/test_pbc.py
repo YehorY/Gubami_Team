@@ -1208,3 +1208,21 @@ def test_held_index_follows_every_log_change(data_dir):
     gw._log[0]["entry_ids"] = "GJ-1"  # not a list (hand-edited): the old scan, substring semantics and all
     gw._log.append(dict(gw._log[0]))
     assert gw.held("GJ") and gw.held("GJ-1")
+
+
+def test_replay_pending_finishes_an_open_intent_and_sends_nothing_new(data_dir, monkeypatch):
+    """Task 51 (gemreview2 neon 7 / carbon 8): a restart replays the crashed POST before the loop closes its step."""
+    api = FakeApi()
+    gw = gateway(api)
+    monkeypatch.setattr(gw, "_append_log", lambda entry: (_ for _ in ()).throw(KeyboardInterrupt()))
+    with pytest.raises(KeyboardInterrupt):
+        gw.request(["GJ-1"])
+    reborn = gateway(api)
+    assert reborn.pending_ids() == ["GJ-1"] and not reborn.held("GJ-1")
+    assert reborn.replay_pending() == ["GJ-1"]
+    assert reborn.held("GJ-1") and reborn.units_used() == 1 and reborn.pending_ids() == []
+    keys = pbc_keys(api)
+    assert api.pbc_calls() == [["GJ-1"], ["GJ-1"]] and keys[0] == keys[1]
+    assert gateway(api).replay_pending() == []  # nothing open: nothing sent
+    assert api.pbc_calls() == [["GJ-1"], ["GJ-1"]]
+    assert gateway(api, dry_run=True).replay_pending() == []
