@@ -610,9 +610,14 @@ def test_a_real_step_reports_its_progress_counts(mini):
     inv = investigation(db, FakePbc(), batch=1)
     first = inv.step()
     assert set(first.progress) == set(DRY)
-    # the claim case existed (the lead names the claimant) and goes open -> ready: a status change, no new link
-    assert first.progress["status_changes"] == len([c for c in first.status_changes if c["from"] != "new"]) > 0
-    assert first.progress["person_links_added"] == 0
+    # the claim case existed (the lead names the claimant) and goes open -> ready: a status change, no new link; a case
+    # file first built after the batch that is already decided counts too (a0be034, review carbon 6)
+    existing = [c for c in first.status_changes if c["from"] != "new"]
+    decided_new = [c for c in first.status_changes if c["from"] == "new"
+                   and c["to"] in ("cleared", "strong_candidate", "ready", "held")]
+    assert existing and first.progress["status_changes"] == len(existing) + len(decided_new)
+    # links come only from case files first built after the batch (pruned before it), never from the existing claim
+    assert first.progress["person_links_added"] <= len([c for c in first.status_changes if c["from"] == "new"])
 
 
 def test_documents_naming_only_already_linked_people_are_no_progress(mini):
