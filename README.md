@@ -2,6 +2,8 @@
 
 Built at the Big Berlin Hack (Cortea track "Audit Clue").
 
+Trailer (practice data; the phone code in it is staged): [two minutes](trailer/video/audit-clue-noir-practice-720p.mp4), [one minute](trailer/video/audit-clue-noir-practice-60s-720p.mp4).
+
 **What it does.** It reads a company's ledger and free records, decides which few ledger entries are worth paying
 to see the paperwork for, and reads the documents that come back. It names a person only when the documents show
 what they did, what they gained and that they knew, and it writes the accusation with the entries and documents
