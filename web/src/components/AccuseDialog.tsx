@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import type { AccuseResult, Backend, OtpChallenge } from "@/data/backend";
 import type { Finding, Snapshot } from "@/domain/contract";
-import { findNode, humanize, nextBatch, resultIsCurrent } from "@/domain/view";
+import { findNode, humanize, isSendBlocked, nextBatch, resultIsCurrent, sendNote, WAITING_HINT, WAITING_TEXT } from "@/domain/view";
 import { ProfileStrip } from "./Header";
-import { smallButton, StateChip } from "./ui";
+import { SendNoteBox, smallButton, StateChip } from "./ui";
 
 interface Props {
   snapshot: Snapshot;
@@ -17,9 +17,9 @@ interface Props {
 
 const s = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
 
-/** Authorised and waiting for the pipeline to send, or already sent or withdrawn. */
+/** Authorised and waiting for the loop to send, blocked on an unknown outcome, or already sent or withdrawn. */
 const pastBatches = (snapshot: Snapshot) =>
-  snapshot.findings.filter((f) => f.authorization || f.external_status !== "not_accused");
+  snapshot.findings.filter((f) => f.authorization || isSendBlocked(f) || f.external_status !== "not_accused");
 
 const clock = (iso: string | undefined) => {
   if (!iso) return null;
@@ -100,6 +100,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
   const authorized = findings.filter(
     (f) =>
       f.external_status !== "accused" &&
+      !isSendBlocked(f) &&
       (f.authorization || result?.accusations.some((a) => a.finding_id === f.finding_id && /authorized/.test(a.status))),
   );
   const title =
@@ -182,7 +183,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
                 </button>
                 <span className="text-sm text-ink3">
                   {practice
-                    ? "Practice profile: no code. The pipeline sends it and the organisers answer at once."
+                    ? "Practice profile: no code. The running loop sends it and the organisers answer at once."
                     : "Final profile: one code per batch, bound to these findings and their text."}
                 </span>
               </div>
@@ -242,7 +243,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
                 <button type="button" disabled={busy} onClick={primary} className={smallButton}>
                   New code
                 </button>
-                <span className="text-sm text-ink3">Nothing is sent here. The pipeline sends it.</span>
+                <span className="text-sm text-ink3">Nothing is sent here. The running loop sends it.</span>
               </div>
             </>
           )}
@@ -250,7 +251,7 @@ export function AccuseDialog({ snapshot, backend, run, onClose }: Props) {
           {stage === "result" && (
             <div className="text-sm text-ink2">
               {authorized.length > 0
-                ? "Authorized: the pipeline sends it. The accused state arrives in a later snapshot."
+                ? "Authorized: the running loop sends it by itself. The accused state arrives in the next snapshot."
                 : practice
                   ? "Practice results are instant and do not count on the final."
                   : "Final accusations are real. Results arrive after the event."}
@@ -284,13 +285,16 @@ function Item(props: {
   const again = !!authorization || f.review.decision === "approved" || /authorized/.test(props.justAuthorized ?? "");
   const withdrawn = (f.external_status === "withdrawn" || accusation?.status === "withdrawn") && !again;
   const sent = f.external_status === "accused";
-  const waiting = !sent && !withdrawn && (!!authorization || /authorized/.test(props.justAuthorized ?? ""));
+  // Task 61: an earlier send's outcome is unknown: neither waiting nor sent, and nothing to authorise.
+  const note = sendNote(f);
+  const blocked = note?.kind === "blocked";
+  const waiting = !sent && !withdrawn && !blocked && (!!authorization || /authorized/.test(props.justAuthorized ?? ""));
   const withdrawalRequested = accusation?.withdrawal_requested_at ?? (props.requested ? new Date().toISOString() : null);
   // Task 40: a result is shown as this payload's only when it belongs to it.
   const anyResult = accusation?.practice_result;
   const result = anyResult && resultIsCurrent(accusation, f) ? anyResult : null;
   const earlier = anyResult && !result ? anyResult : null;
-  const line = withdrawn ? "var(--line2)" : sent ? "var(--red)" : "var(--orange)";
+  const line = withdrawn ? "var(--line2)" : sent || blocked ? "var(--red)" : "var(--orange)";
   const good = result?.correct === true;
   // The offline label comes from the authorisation (or the 202), not from accusations[].twofa_mode.
   const twofa = authorization
@@ -324,7 +328,12 @@ function Item(props: {
         <dt className="text-ink3">Reasoning</dt>
         <dd className="text-pretty">{f.accusation.reasoning}</dd>
       </dl>
-      {(props.showResult || waiting || sent || withdrawn) && (
+      {note && (
+        <div className="border-t-[1.5px] px-3 py-2.5" style={{ borderColor: line }}>
+          <SendNoteBox note={note} />
+        </div>
+      )}
+      {!blocked && (props.showResult || waiting || sent || withdrawn) && (
         <div
           className="flex items-center gap-3.5 border-t-[1.5px] px-3 py-2.5"
           style={{
@@ -360,7 +369,7 @@ function Item(props: {
                         ? "Sent · result of an earlier version"
                         : "Sent · result after the event"
                       : waiting
-                        ? "Authorized — waiting to send"
+                        ? WAITING_TEXT
                         : "Approved · not yet authorized"}
             </span>
             <span className="text-sm text-ink2">
@@ -376,7 +385,7 @@ function Item(props: {
                       : sent
                         ? "You can withdraw until the event closes."
                         : waiting
-                          ? `The pipeline sends it; the accused state arrives in a later snapshot.${twofa ? ` ${twofa}` : ""}`
+                          ? `${WAITING_HINT}${twofa ? ` ${twofa}` : ""}`
                           : ""}
             </span>
           </div>

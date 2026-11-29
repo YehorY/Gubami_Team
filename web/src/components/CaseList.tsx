@@ -3,8 +3,8 @@
 import { useState } from "react";
 import type { Hypothesis, Snapshot } from "@/domain/contract";
 import { carriedBy, caseGroup, CASE_GROUPS, matchesSearch, orderBySeriousness, severityOf, type CaseGroupId } from "@/domain/cases";
-import { findNode, humanize, money } from "@/domain/view";
-import { BandChip, Caps, StateChip } from "./ui";
+import { findNode, humanize, money, sendNote } from "@/domain/view";
+import { BandChip, Caps, SendNoteBox, StateChip } from "./ui";
 
 interface Props {
   snapshot: Snapshot;
@@ -147,6 +147,13 @@ export function CaseList({ snapshot, hypotheses, selectedId, onSelect }: Props) 
                       Part of the finding on {f.accusation.name} ({f.finding_id})
                     </span>
                   ))}
+                {/* Task 61: an unknown send outcome or a stale authorisation, on the row itself. */}
+                {snapshot.findings
+                  .filter((f) => f.hypothesis_id === h.hypothesis_id)
+                  .flatMap((f) => {
+                    const note = sendNote(f);
+                    return note ? [<SendNoteBox key={f.finding_id} note={note} compact />] : [];
+                  })}
                 <span className="line-clamp-2 text-sm text-pretty text-ink2">{strongestReason(h)}</span>
                 <span className="mt-0.5 flex items-center justify-between gap-3">
                   <span className="flex items-center gap-1.5">

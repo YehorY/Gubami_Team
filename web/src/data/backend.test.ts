@@ -108,6 +108,9 @@ describe("mock data", () => {
       "H-026": 1,
       "H-030": 30,
       "H-019": 3,
+      "H-033": 30,
+      "H-035": 36,
+      "H-037": 3,
     });
     for (const h of snapshot.hypotheses) {
       expect(h.evidence_points).toBe(evidencePoints(h.supporting_evidence));

@@ -489,6 +489,9 @@ export function createMockBackend(
   const snapshot = createMockSnapshot();
   snapshot.profile = options.profile ?? "practice";
   for (const a of snapshot.accusations) a.twofa_mode = twofa;
+  // A Final has no instant results: the organisers answer after the event.
+  if (snapshot.profile === "final") for (const a of snapshot.accusations) a.practice_result = null;
+  for (const f of snapshot.findings) if (f.authorization) f.authorization.twofa_mode = twofa;
   for (const f of snapshot.findings) if (options.reviewNotes?.[f.finding_id]) f.review_notes = options.reviewNotes[f.finding_id];
   const runlog = createMockRunlog();
   let otp: { ids: string[]; code: string | null } | null = null;
@@ -586,6 +589,8 @@ export function createMockBackend(
           continue;
         }
         result.accusations.push({ finding_id: f.finding_id, status: "authorized" });
+        // The next export drops a stale authorisation once the current text is authorised.
+        delete f.authorization_stale;
         f.authorization = { status: "authorized", batch_id: batchId, at, twofa_mode: twofa, twofa_verified: result.twofa_verified! };
         if (!instant) continue;
         // The pipeline's part: send it.

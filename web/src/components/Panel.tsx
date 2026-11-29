@@ -6,6 +6,7 @@ import { carriedBy, clearedIn, ownCaseElsewhere } from "@/domain/cases";
 import type { Evidence, Finding, HiddenLink, Hypothesis, Ref, RunEvent, Snapshot } from "@/domain/contract";
 import { ACCUSATION_LIMITS, schemeDescription } from "@/domain/schemes";
 import {
+  decisionOffers,
   findNode,
   formatRef,
   humanize,
@@ -14,11 +15,14 @@ import {
   pointsChange,
   resultIsCurrent,
   roleLines,
+  sendNote,
   stateLine,
+  WAITING_HINT,
+  WAITING_TEXT,
 } from "@/domain/view";
 import { CandidateCard } from "./Candidates";
 import { LookupBox, SchemeBriefDrawer } from "./Research";
-import { Caps, docStatus, HintMark, SectionTitle, SeverityLine, StateChip, type ViewerTarget } from "./ui";
+import { Caps, docStatus, HintMark, SectionTitle, SendNoteBox, SeverityLine, StateChip, type ViewerTarget } from "./ui";
 
 export interface PanelActions {
   review: (
@@ -728,9 +732,6 @@ function noFindingLines(snapshot: Snapshot, h: Hypothesis, findings: Finding[]):
     });
 }
 
-const canReviewLater = (f: Finding, backend: Backend) =>
-  f.verification_status === "passed" && f.external_status !== "accused" && !backend.readOnly;
-
 /** The auditor's one action on a case, kept at the top where it cannot be missed. */
 function Decision(props: {
   snapshot: Snapshot;
@@ -751,17 +752,20 @@ function Decision(props: {
   const withdrawn = f.external_status === "withdrawn" || accusation?.status === "withdrawn";
   const sent = f.external_status === "accused";
   const decision = f.review.decision;
+  // Task 61: an unknown send outcome or an authorisation for an earlier text, said on the card.
+  const note = sendNote(f);
+  const blocked = note?.kind === "blocked";
+  const offers = decisionOffers(snapshot, f, backend.readOnly);
   // Task 46: a withdrawn finding can be approved again; only decisions after the withdrawal are shown.
-  const withdrawnIdle = withdrawn && decision == null && !f.authorization;
-  const done = sent || decision != null;
-  const reconsider = decision === "approved" && !sent && canReviewLater(f, backend);
+  const withdrawnIdle = withdrawn && decision == null && !f.authorization && !blocked;
+  const done = offers.done;
+  const reconsider = done && offers.reject;
   // Task 46: review notes (a superior's written instruction) must each be acknowledged before approving.
   // After a 409 the server's current notes replace the ones this snapshot carried.
   const [serverNotes, setNotes] = useState<string[] | null>(null);
   const notes = serverNotes ?? f.review_notes ?? [];
   const [ticked, setTicked] = useState<string[]>([]);
   const notesOk = notes.every((n) => ticked.includes(n));
-  const canReview = passed && !backend.readOnly;
 
   async function submit(kind: "approved" | "rejected") {
     setBusy(true);
@@ -800,7 +804,9 @@ function Decision(props: {
   const result = resultIsCurrent(accusation, f) ? accusation?.practice_result : null;
   const earlier = !result && accusation?.practice_result ? accusation.practice_result : null;
   const auth = f.authorization;
-  const doneBox = withdrawnIdle
+  const doneBox = blocked
+    ? { text: "⚠ Blocked · outcome unknown", color: "var(--red)", bg: "var(--red-bg)", strike: false }
+    : withdrawnIdle
     ? { text: "Withdrawn · accusation recalled", color: "var(--ink3)", bg: "transparent", strike: true }
     : sent
       ? {
@@ -819,7 +825,7 @@ function Decision(props: {
         }
       : auth
         ? {
-            text: `▲ Authorized — waiting to send · ${
+            text: `▲ ${WAITING_TEXT} · ${
               auth.twofa_verified ? "Vonage Verify checked" : auth.twofa_mode === "offline" ? "2FA bypassed: offline" : "no code checked"
             }`,
             color: "var(--orange)",
@@ -892,7 +898,7 @@ function Decision(props: {
               </span>
               <button
                 type="button"
-                disabled={!canReview}
+                disabled={!offers.reject}
                 onClick={() => {
                   setReason("");
                   setPending("reject");
@@ -903,17 +909,29 @@ function Decision(props: {
               </button>
               <button
                 type="button"
-                disabled={!canReview || !notesOk}
+                disabled={!offers.approve || !notesOk}
                 title={notesOk ? undefined : "Acknowledge every review note first"}
                 onClick={() => setPending("approve")}
                 className={`${primary} border-accent bg-accent text-on-accent`}
               >
-                Approve…
+                {note?.kind === "stale" ? "Approve current text…" : "Approve…"}
               </button>
             </div>
           )
         )}
       </div>
+      {note && <SendNoteBox note={note} />}
+      {auth && !sent && !blocked && (
+        <div className="text-sm text-pretty text-ink2" data-testid="waiting-hint">
+          {WAITING_HINT}
+        </div>
+      )}
+      {blocked && (
+        <div className="text-sm text-pretty text-ink2">
+          Nothing to approve or authorise here: the loop sends it again only if the organisers&apos; list shows it
+          was not received, or after the operator checks by hand and marks it not sent.
+        </div>
+      )}
       {!done && withdrawn && (
         <div className="border-t border-line pt-2.5 text-sm font-semibold text-pretty">
           Withdrawn{f.withdrawn_at ? ` at ${new Date(f.withdrawn_at).toLocaleString()}` : ""} — approve again to
@@ -1054,9 +1072,13 @@ function FindingCard({
   children?: React.ReactNode;
 }) {
   const passed = f.verification_status === "passed";
+  const note = sendNote(f);
 
   return (
-    <div className="rounded border-[1.5px] border-ink bg-surface">
+    <div
+      className="rounded border-[1.5px] bg-surface"
+      style={{ borderColor: note?.kind === "blocked" ? "var(--red)" : "var(--ink)" }}
+    >
       <div className="flex items-center justify-between gap-2.5 border-b border-line px-3 py-2">
         <span className="text-base font-semibold">
           <span className="font-mono">{f.finding_id}</span> · against {f.accusation.name}
@@ -1072,6 +1094,7 @@ function FindingCard({
         </span>
       </div>
       <div className="flex flex-col gap-2.5 px-3 py-2.5">
+        {note && <SendNoteBox note={note} compact />}
         <div>
           <Caps>Basis for responsibility</Caps>
           <div className="text-base text-pretty">{f.responsibility_basis.map(humanize).join(", ")}</div>

@@ -75,6 +75,10 @@ const ROBIN = "p-99412";
 const LEE = "p-99230";
 const MORGAN = "p-99655";
 const CASEY = "p-99108";
+// Task 61: one finding per send state the board must say plainly.
+const JORDAN = "p-99377"; // authorised, but an earlier send's outcome is unknown (send_blocked)
+const AVERY = "p-99520"; // authorised for an earlier text (authorization_stale)
+const SAM = "p-99733"; // sent, then withdrawn
 
 const MOCKVALE = "S:Mockvale Supply Co";
 const BRIGHTWELL = "S:Brightwell Staffing LLC";
@@ -83,6 +87,9 @@ const NORTHGATE = "S:Northgate Realty";
 const UNKNOWN = "C-0931";
 const HARLAN = "S:Harlan Tooling";
 const KESSLER = "S:Kessler Freight";
+const QUARRY = "S:Quarry Lane Metals";
+const FENWICK = "S:Fenwick Parts";
+const ALDER = "S:Alder Signworks";
 
 const H021_ENTRIES = ["GJ-2025-0021840", "GJ-2025-0021877", "GJ-2025-0021902"];
 
@@ -144,6 +151,9 @@ export function createMockSnapshot(): Snapshot {
       person(LEE, "Lee T. Fakenham", "Operations director", "EVIDENCE_REQUESTED"),
       person(MORGAN, "Morgan A. Testwell", "Payroll lead", "SUSPICION"),
       person(CASEY, "Casey R. Placeholder", "Plant manager", "ACCUSED"),
+      person(JORDAN, "Jordan P. Mockley", "Maintenance supervisor", "APPROVED_FOR_SUBMISSION"),
+      person(AVERY, "Avery M. Dummond", "Facilities coordinator", "READY_FOR_REVIEW"),
+      person(SAM, "Sam E. Fictor", "Marketing lead", "WITHDRAWN"),
       subject(MOCKVALE, "Mockvale Supply Co", "supplier", "READY_FOR_REVIEW", false),
       subject(BRIGHTWELL, "Brightwell Staffing LLC", "supplier", "EVIDENCE_REQUESTED"),
       subject(GHOST, "Employee p-99917", "employee", "SUSPICION"),
@@ -151,6 +161,9 @@ export function createMockSnapshot(): Snapshot {
       subject(UNKNOWN, null, "unknown", "SUSPICION", false),
       subject(HARLAN, "Harlan Tooling", "supplier", "ACCUSED"),
       subject(KESSLER, "Kessler Freight", "supplier", "CLEARED_FOR_HYPOTHESIS"),
+      subject(QUARRY, "Quarry Lane Metals", "supplier", "APPROVED_FOR_SUBMISSION"),
+      subject(FENWICK, "Fenwick Parts", "supplier", "READY_FOR_REVIEW"),
+      subject(ALDER, "Alder Signworks", "supplier", "WITHDRAWN"),
     ],
     edges: [
       edge(DANA, MOCKVALE, [0, 11, true], 107800, "READY_FOR_REVIEW", [{ type: "supplier_bank_matches_employee", evidence_id: "EV-014", declared: false }]),
@@ -163,6 +176,9 @@ export function createMockSnapshot(): Snapshot {
       // A link the disclosures register was not checked for: "not checked", never "hidden".
       edge(MORGAN, GHOST, [14, 14, false], 84000, "SUSPICION", [{ type: "shares_pay_account", evidence_id: "EV-032" }]),
       edge(ROBIN, NORTHGATE, [6, 0, false], 7900, "UNFLAGGED"),
+      edge(JORDAN, QUARRY, [0, 4, false], 23600, "APPROVED_FOR_SUBMISSION"),
+      edge(AVERY, FENWICK, [0, 3, true], 14250, "READY_FOR_REVIEW"),
+      edge(SAM, ALDER, [0, 2, false], 8800, "WITHDRAWN"),
     ],
     entries: [
       ["GJ-2025-0021840", "2025-03-04", "INV-1182", false],
@@ -245,6 +261,33 @@ export function createMockSnapshot(): Snapshot {
           ev("EV-071", "supporting", "history", 2, "Paid in 2 days against 30-day terms", ledger(["GJ-2025-0011203", "GJ-2025-0011240"])),
           ev("EV-072", "counter", "document", 4, "Signed early-payment discount contract covers all 4 entries", { type: "passage", file: "DOC-87210", page: 2, passage: "2% 2 days" }),
         ],
+      ),
+      hypothesis(
+        "H-033", QUARRY, "duplicate_payments", "APPROVED_FOR_SUBMISSION", null, [23600, 11800, 21, 4],
+        [[JORDAN, ["approver"]]],
+        [
+          ev("EV-081", "supporting", "history", 2, "Invoice QL-5521 paid twice, 21 days apart", ledger(["GJ-2025-0026610", "GJ-2025-0026688"])),
+          ev("EV-082", "supporting", "document", 4, "DOC-88440 shows QL-5521 issued once for $11,800.00", { type: "field", document_id: "DOC-88440", page: 1, field: "invoice_no", document_value: "QL-5521" }),
+        ],
+        [],
+        ["GJ-2025-0026610", "GJ-2025-0026688"],
+      ),
+      hypothesis(
+        "H-035", FENWICK, "phantom_supplier", "READY_FOR_REVIEW", null, [14250, 14250, 60, 3],
+        [[AVERY, ["approver", "interested_party"]]],
+        [
+          ev("EV-091", "supporting", "registry", 3, "Supplier paid 3 times but absent from the supplier list", { type: "row", file: "company/supplier-list.csv", row: null, note: "no matching row", view_url: "/records/company/supplier-list.csv" }),
+          ev("EV-092", "supporting", "document", 4, "Supplier address on DOC-88502 is the home address of p-99520", { type: "field", document_id: "DOC-88502", page: 1, field: "address", document_value: "14 Elm Row" }),
+        ],
+        [],
+        ["GJ-2025-0031101", "GJ-2025-0031140", "GJ-2025-0031177"],
+      ),
+      hypothesis(
+        "H-037", ALDER, "split_purchases", "WITHDRAWN", null, [8800, null, 2, 2],
+        [[SAM, ["approver"]]],
+        [ev("EV-095", "supporting", "history", 2, "Two orders one day apart, each just under the $5,000 limit", ledger(["GJ-2025-0012201", "GJ-2025-0012230"]))],
+        [],
+        ["GJ-2025-0012201", "GJ-2025-0012230"],
       ),
     ],
     documents: [
@@ -339,6 +382,78 @@ export function createMockSnapshot(): Snapshot {
         external_status: "accused",
         accusation_id: "acc_0001",
       },
+      // Task 61: authorised, and the loop's POST got no answer: nobody sends it until GET /accuse settles it.
+      {
+        finding_id: "F-009",
+        hypothesis_id: "H-033",
+        person_id: JORDAN,
+        responsibility_basis: ["approver"],
+        verification_status: "passed",
+        failed_checks: [],
+        accusation: {
+          name: "Jordan P. Mockley",
+          employee_id: JORDAN,
+          transaction_ids: ["GJ-2025-0026610", "GJ-2025-0026688"],
+          document_ids: ["DOC-88440"],
+          reasoning:
+            "Jordan P. Mockley (p-99377), maintenance supervisor, approved two payments of invoice QL-5521 to Quarry Lane Metals 21 days apart; DOC-88440 shows the invoice was issued once.",
+        },
+        review: { decision: "approved", reason: null, at: "2026-11-29T01:58:00Z" },
+        external_status: "not_accused",
+        accusation_id: null,
+        authorization: { status: "authorized", batch_id: "batch_mock09", at: "2026-11-29T02:00:00Z", twofa_mode: "vonage", twofa_verified: false },
+        send_blocked: {
+          reason:
+            "an earlier send's outcome is unknown (no answer, an error, or the sender stopped during it): not sent again until GET /accuse settles it or the operator marks it not sent",
+          since: "2026-11-29T02:00:04Z",
+        },
+      },
+      // Task 61: authorised, then a batch rebuilt the case: that authorisation is for an earlier text.
+      {
+        finding_id: "F-011",
+        hypothesis_id: "H-035",
+        person_id: AVERY,
+        responsibility_basis: ["interested_party", "approver"],
+        verification_status: "passed",
+        failed_checks: [],
+        accusation: {
+          name: "Avery M. Dummond",
+          employee_id: AVERY,
+          transaction_ids: ["GJ-2025-0031101", "GJ-2025-0031140", "GJ-2025-0031177"],
+          document_ids: ["DOC-88502"],
+          reasoning:
+            "Avery M. Dummond (p-99520), facilities coordinator, approved 3 payments totalling $14,250.00 to Fenwick Parts, a supplier absent from the supplier list whose address on DOC-88502 is her own home address.",
+        },
+        review: { decision: null, reason: null, at: null },
+        external_status: "not_accused",
+        accusation_id: null,
+        authorization_stale: {
+          reason:
+            "authorised for an earlier text; the text changed since, so that authorisation no longer counts: review and authorise the current text",
+          since: "2026-11-29T01:40:00Z",
+        },
+      },
+      // Task 61 (L6): sent, then withdrawn: counted as withdrawn, never as sent.
+      {
+        finding_id: "F-012",
+        hypothesis_id: "H-037",
+        person_id: SAM,
+        responsibility_basis: ["approver"],
+        verification_status: "passed",
+        failed_checks: [],
+        accusation: {
+          name: "Sam E. Fictor",
+          employee_id: SAM,
+          transaction_ids: ["GJ-2025-0012201", "GJ-2025-0012230"],
+          document_ids: ["DOC-87120"],
+          reasoning:
+            "Sam E. Fictor (p-99733), marketing lead, approved two orders to Alder Signworks one day apart, each just under the $5,000 approval limit.",
+        },
+        review: { decision: null, reason: null, at: null },
+        external_status: "withdrawn",
+        accusation_id: "acc_0002",
+        withdrawn_at: "2026-11-28T18:20:00Z",
+      },
     ],
     // Task 19a: a strong candidate the gate will not accuse by itself; an auditor may promote it.
     candidates: [
@@ -367,6 +482,17 @@ export function createMockSnapshot(): Snapshot {
         sent_at: "2026-11-28T12:41:00Z",
         twofa_mode: "vonage",
         practice_result: { correct: true, found: 1, culprits: 6, wrong: 0, entries_matched: 3, entries_cited: 3 },
+      },
+      { accusation_id: null, finding_id: "F-009", status: "not_sent", sent_at: null, twofa_mode: "vonage", practice_result: null },
+      { accusation_id: null, finding_id: "F-011", status: "not_sent", sent_at: null, twofa_mode: "vonage", practice_result: null },
+      {
+        accusation_id: "acc_0002",
+        finding_id: "F-012",
+        status: "withdrawn",
+        sent_at: "2026-11-28T18:02:00Z",
+        twofa_mode: "vonage",
+        practice_result: null,
+        sent_payload_current: true,
       },
     ],
   };

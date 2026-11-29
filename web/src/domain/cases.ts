@@ -1,10 +1,12 @@
 import type { CaseSeverity, Finding, Hypothesis, NotToBlameRow, Snapshot } from "./contract";
+import { isSendBlocked } from "./view";
 
 // How the case list groups hypotheses: by what the auditor has to do, findings first. Nothing here
 // changes a state; it only arranges what the snapshot says.
 
 export type CaseGroupId =
   | "ready"
+  | "blocked"
   | "merged"
   | "approved"
   | "accused"
@@ -15,6 +17,7 @@ export type CaseGroupId =
 
 export const CASE_GROUPS: { id: CaseGroupId; title: string; filter: string; hint: string }[] = [
   { id: "ready", title: "Needs your decision", filter: "Ready", hint: "verified and waiting for review" },
+  { id: "blocked", title: "Send outcome unknown", filter: "Unknown", hint: "blocked until the organiser's list confirms it" },
   { id: "merged", title: "Part of another finding", filter: "Merged", hint: "decided with that person's finding" },
   { id: "approved", title: "Approved", filter: "Approved", hint: "in the tray or authorised, not sent" },
   { id: "accused", title: "Accused", filter: "Accused", hint: "sent" },
@@ -61,6 +64,8 @@ export function ownCaseElsewhere(snapshot: Snapshot, h: Hypothesis, personId: st
 }
 
 export function caseGroup(snapshot: Snapshot, h: Hypothesis): CaseGroupId {
+  // Task 61: an earlier send has an unknown outcome; it is neither waiting to send nor sent.
+  if (ownFindings(snapshot, h).some(isSendBlocked)) return "blocked";
   switch (h.state) {
     case "READY_FOR_REVIEW": {
       // The server records a review at once but moves the hypothesis only at the next export.

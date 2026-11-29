@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import type { CaseSeverity, DocumentRecord, Ref } from "@/domain/contract";
-import { stateStyle } from "@/domain/view";
+import { type SendNote, stateStyle } from "@/domain/view";
 
 const noSubscribe = () => () => {};
 
@@ -146,3 +146,43 @@ const DOC_STATUS: Record<string, { mark: string; color: string; label: string }>
 
 export const docStatus = (status: string) =>
   DOC_STATUS[status] ?? { mark: "·", color: "var(--ink3)", label: status.replaceAll("_", " ") };
+
+const sinceText = (iso: string | null) => {
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? iso : d.toLocaleString();
+};
+
+/**
+ * Task 61: why a finding is not sent. "blocked" (an earlier send's outcome is unknown) is a red warning;
+ * "stale" (authorised for an earlier text) is amber. `compact` shows the title only, for the case list.
+ */
+export function SendNoteBox({ note, compact }: { note: SendNote; compact?: boolean }) {
+  const blocked = note.kind === "blocked";
+  const since = sinceText(note.since);
+  return (
+    // A span, so it can sit inside a case-list row (a button).
+    <span
+      role="status"
+      data-testid={`send-note-${note.kind}`}
+      className={`flex flex-col gap-0.5 rounded border-[1.5px] text-pretty ${compact ? "px-2 py-1 text-xs" : "px-3 py-2 text-sm"}`}
+      style={{
+        borderColor: blocked ? "var(--red)" : "var(--amber-line)",
+        background: blocked ? "var(--red-bg)" : "var(--amber-bg)",
+        color: "var(--ink)",
+      }}
+    >
+      <span className="font-semibold" style={{ color: blocked ? "var(--red)" : "var(--ink)" }}>
+        {blocked ? "⚠ " : "◆ "}
+        {note.title}
+      </span>
+      {!compact && (
+        <span className="text-ink2">
+          {note.reason.charAt(0).toUpperCase() + note.reason.slice(1)}
+          {since ? ` · ${blocked ? "attempt" : "earlier authorisation"} at ${since}` : ""}
+        </span>
+      )}
+      {compact && <span className="line-clamp-3 text-ink2" title={note.reason}>{note.reason}</span>}
+    </span>
+  );
+}

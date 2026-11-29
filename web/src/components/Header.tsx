@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Backend, EngineView } from "@/data/backend";
 import type { Snapshot } from "@/domain/contract";
-import { humanize, nextBatch } from "@/domain/view";
+import { humanize, sendCounts, sentSummary, trayLabel } from "@/domain/view";
 import { backendSearch, Caps, useLocationSearch } from "./ui";
 
 export type View = "cases" | "scatter" | "graph";
@@ -58,7 +58,8 @@ export function ProfileStrip({ snapshot, backend }: { snapshot: Snapshot; backen
 
 /** How many culprits the organisers have confirmed so far, as they last reported it. */
 function Culprits({ snapshot }: { snapshot: Snapshot }) {
-  const sent = snapshot.accusations.filter((a) => a.status === "sent" || a.status === "withdrawn").length;
+  // Task 61 (L6): counted by accusation status; a withdrawn accusation is not "sent".
+  const summary = sentSummary(sendCounts(snapshot));
   const results = snapshot.accusations.flatMap((a) => (a.practice_result ? [a.practice_result] : []));
   const latest = results.length ? results.reduce((a, b) => (b.found >= a.found ? b : a)) : null;
 
@@ -67,9 +68,9 @@ function Culprits({ snapshot }: { snapshot: Snapshot }) {
       <div className="flex flex-none flex-col items-end">
         <Caps>Accusations</Caps>
         <span className="text-base font-semibold">
-          {sent === 0
+          {summary == null
             ? "none sent yet"
-            : `${sent} sent · ${snapshot.profile === "final" ? "results after the event" : "no result yet"}`}
+            : `${summary} · ${snapshot.profile === "final" ? "results after the event" : "no result yet"}`}
         </span>
       </div>
     );
@@ -146,10 +147,10 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
   const { budget, stage0, labels } = snapshot;
   const practice = snapshot.profile !== "final";
   const percent = (rate: number) => `${(rate * 100).toFixed(1).replace(/\.0$/, "")}%`;
-  // Authorised findings wait for the pipeline; they never go into the next batch again.
-  const approved = nextBatch(snapshot).length;
-  const waiting = snapshot.findings.filter((f) => f.authorization && f.external_status !== "accused").length;
-  const sent = snapshot.accusations.filter((a) => a.status === "sent" || a.status === "withdrawn").length;
+  // Authorised findings wait for the running loop; they never go into the next batch again. One whose
+  // earlier send has an unknown outcome is counted apart, never as "waiting to send" (task 61).
+  const counts = sendCounts(snapshot);
+  const tray = trayLabel(counts);
   const quiet = "flex-none rounded-md border border-line2 bg-surface px-2.5 py-1.5 text-sm text-ink2";
 
   return (
@@ -229,19 +230,19 @@ export function Header({ snapshot, backend, view, onView, onOpenTray }: Props) {
         <Culprits snapshot={snapshot} />
         <button
           type="button"
-          disabled={!approved && !sent && !waiting}
+          disabled={!tray.enabled}
           onClick={onOpenTray}
+          data-testid="tray-button"
           className={`flex-none rounded-md border-[1.5px] px-3.5 py-1.5 text-base font-semibold ${
-            approved ? "border-orange bg-orange text-on-orange" : "border-line2 bg-surface text-ink"
+            counts.approved
+              ? "border-orange bg-orange text-on-orange"
+              : counts.blocked
+                ? "border-red bg-red-bg text-red"
+                : "border-line2 bg-surface text-ink"
           }`}
         >
-          {approved
-            ? `Authorize ${approved} approved…`
-            : waiting
-              ? `${waiting} authorized · waiting to send`
-              : sent
-                ? "Sent accusations"
-                : "Nothing to send"}
+          {counts.blocked && !counts.approved ? "⚠ " : ""}
+          {tray.text}
         </button>
         <Link href={`/guide${backendSearch(search)}`} className={quiet}>
           Guide

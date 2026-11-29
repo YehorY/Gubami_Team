@@ -70,9 +70,132 @@ export function formatRef(ref: Ref | null | undefined): string {
  * accused, and not already authorised.
  */
 export function nextBatch(snapshot: Snapshot) {
+  // Task 61: a person whose earlier send has an unknown outcome is never offered for authorisation.
   return snapshot.findings.filter(
-    (f) => f.review.decision === "approved" && f.external_status !== "accused" && !f.authorization,
+    (f) => f.review.decision === "approved" && f.external_status !== "accused" && !f.authorization && !isSendBlocked(f),
   );
+}
+
+// Task 61 (API_CONTRACT.md "Additions 2026-11-29 (task 56)"): why a finding is not sent.
+
+export const SEND_BLOCKED_TEXT = "Send outcome unknown — blocked until the organiser's list confirms it";
+export const AUTHORIZATION_STALE_TEXT = "The approved text has changed — approve the current text again";
+export const WAITING_TEXT = "Authorized — waiting to send";
+export const WAITING_HINT =
+  "The running loop sends it within seconds; if this stays for more than a minute, look at the loop's terminal.";
+
+/** No sender sends this person until GET /accuse settles the earlier attempt. */
+export const isSendBlocked = (f: Finding) => !!f.send_blocked && f.external_status !== "accused";
+
+/**
+ * An authorisation for an earlier text: shown until the current text is approved (or authorised) again.
+ * The contract never sets it on an accused or withdrawn finding; the board checks that too.
+ */
+export const isAuthorizationStale = (f: Finding) =>
+  !!f.authorization_stale &&
+  f.external_status === "not_accused" &&
+  !f.authorization &&
+  f.review.decision !== "approved" &&
+  !isSendBlocked(f);
+
+/** Authorised, not sent, and nothing stops the loop from sending it. */
+export const isWaitingToSend = (f: Finding) => !!f.authorization && f.external_status !== "accused" && !isSendBlocked(f);
+
+export interface SendNote {
+  kind: "blocked" | "stale";
+  title: string;
+  reason: string;
+  since: string | null;
+}
+
+/** The warning a finding carries on its card, the tray and the case list; null when none applies. */
+export function sendNote(f: Finding): SendNote | null {
+  if (isSendBlocked(f)) {
+    return { kind: "blocked", title: SEND_BLOCKED_TEXT, reason: f.send_blocked!.reason, since: f.send_blocked!.since ?? null };
+  }
+  if (isAuthorizationStale(f)) {
+    return {
+      kind: "stale",
+      title: AUTHORIZATION_STALE_TEXT,
+      reason: f.authorization_stale!.reason,
+      since: f.authorization_stale!.since ?? null,
+    };
+  }
+  return null;
+}
+
+export interface SendCounts {
+  /** Approved, not authorised: the next batch. */
+  approved: number;
+  /** Authorised; the running loop sends it. */
+  waiting: number;
+  /** An earlier send's outcome is unknown; nobody sends it until the organisers' list settles it. */
+  blocked: number;
+  sent: number;
+  withdrawn: number;
+  failed: number;
+}
+
+/** The header's counts, from accusation status (sent, withdrawn, failed) and the findings' send state. */
+export function sendCounts(snapshot: Snapshot): SendCounts {
+  const status = (s: Accusation["status"]) => snapshot.accusations.filter((a) => a.status === s).length;
+  return {
+    approved: nextBatch(snapshot).length,
+    waiting: snapshot.findings.filter(isWaitingToSend).length,
+    blocked: snapshot.findings.filter(isSendBlocked).length,
+    sent: status("sent"),
+    withdrawn: status("withdrawn"),
+    failed: status("failed"),
+  };
+}
+
+/**
+ * "1 sent · 1 withdrawn · 1 failed", by accusation status: only the parts that apply; null when nothing
+ * went out. An unknown outcome is not a status here: the tray button names it.
+ */
+export function sentSummary(c: SendCounts): string | null {
+  if (!c.sent && !c.withdrawn && !c.failed) return null;
+  return [`${c.sent} sent`, c.withdrawn ? `${c.withdrawn} withdrawn` : null, c.failed ? `${c.failed} failed` : null]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** The tray button: what the auditor can do next, else what is in flight, else what went out. */
+export function trayLabel(c: SendCounts): { text: string; enabled: boolean } {
+  if (c.approved) return { text: `Authorize ${c.approved} approved…`, enabled: true };
+  // Both at once: short, so the header still fits at 1280 px.
+  if (c.waiting && c.blocked) return { text: `${c.waiting} waiting · ${c.blocked} outcome unknown`, enabled: true };
+  if (c.waiting) return { text: `${c.waiting} authorized · waiting to send`, enabled: true };
+  if (c.blocked) return { text: `${c.blocked} send outcome unknown`, enabled: true };
+  if (c.sent || c.withdrawn || c.failed) return { text: `Sent accusations · ${sentSummary(c)}`, enabled: true };
+  return { text: "Nothing to send", enabled: false };
+}
+
+export interface DecisionOffers {
+  /** The decision is made (or out of the reviewer's hands): the status box replaces the buttons. */
+  done: boolean;
+  approve: boolean;
+  reject: boolean;
+  /** In the next batch the tray authorises. */
+  authorize: boolean;
+}
+
+/** Which actions the decision box and the tray offer for a finding. */
+export function decisionOffers(snapshot: Snapshot, f: Finding, readOnly: boolean): DecisionOffers {
+  const sent = f.external_status === "accused";
+  const blocked = isSendBlocked(f);
+  const decision = f.review.decision;
+  const canReview = f.verification_status === "passed" && !readOnly;
+  const done = sent || blocked || decision != null;
+  // Approved but not sent: rejecting it still stops it. Not while an earlier send's outcome is unknown:
+  // it may already stand at the organisers, and a rejection would not recall it.
+  const reconsider = decision === "approved" && !sent && !blocked && canReview;
+  return {
+    done,
+    approve: !done && canReview,
+    reject: (!done && canReview) || reconsider,
+    authorize: nextBatch(snapshot).includes(f),
+  };
 }
 
 export interface LinkLabel {
