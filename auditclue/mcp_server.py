@@ -40,6 +40,7 @@ SETTINGS = ("AUDIT_CLUE_LEDGER_COLUMNS", "AUDIT_CLUE_DATE_ORDER", "AUDIT_CLUE_DE
             "AUDIT_CLUE_REGISTER_COLUMNS", "AUDIT_CLUE_LLM_MAX_ATTEMPTS", "AUDIT_CLUE_LLM_WORKERS")
 SECRET_NAMES = ("AUDIT_CLUE_TOKEN", "GEMINI_API_KEY", "GEMINI_API_KEY_FALLBACK", "TAVILY_API_KEY", "VONAGE_API_KEY",
                 "VONAGE_API_SECRET", "VONAGE_VERIFY_TO", "AUDITCLUE_UI_TOKEN", "GRADIUM_API_KEY")
+BACKUP_TARGET = "AUDIT_CLUE_BACKUP_TARGET"
 HUMAN_MIN = 8  # characters of the human's words, at least
 
 INSTRUCTIONS = """Audit Clue operator tools. You (the agent) run the pipeline; the human watches the board in the
@@ -58,6 +59,61 @@ def _now() -> str:
 
 class ToolError(Exception):
     """A refusal or a failure the agent can act on (the message says what to do)."""
+
+
+LEDGER_MEANINGS = {"entry_number", "posting_date", "account", "memo", "source", "debit", "credit", "amount", "side",
+                   "preparer", "preparer_id", "approver", "approver_id", "document_number", "line", "line_id",
+                   "parent_line_id", "status", "company", "company_code"}
+REGISTER_ROLES = {"delegations": {"grantee", "grantor", "start", "end"},
+                  "disclosures": {"employee", "filed", "party", "party_id"}}
+ENUMS = {"AUDIT_CLUE_DATE_ORDER": ("dmy", "mdy"), "AUDIT_CLUE_DECIMAL": (".", ","),
+         "AUDIT_CLUE_AMOUNT_SIGNS": ("as_written", "credits_negative", "signed")}
+HEADER = re.compile(r"[^\x00-\x1f\x7f-\x9f\u2028\u2029'\"\\$`]{0,80}")
+
+
+def check_setting(setting: str, value: Any) -> str:
+    """The value of one ingest setting by its grammar (review gemreview4: nothing that could become a second .env line
+    or another key). Returns the canonical one-line text."""
+    value = str(value)
+    if len(value) > 2000 or any(ord(c) < 32 or 0x7f <= ord(c) <= 0x9f or c in "\u2028\u2029" for c in value):
+        raise ToolError("the value must be one printable line")
+    if setting in ENUMS:
+        if value not in ENUMS[setting]:
+            raise ToolError(f"{setting} is one of {', '.join(ENUMS[setting])}")
+        return value
+    if setting in ("AUDIT_CLUE_LLM_MAX_ATTEMPTS", "AUDIT_CLUE_LLM_WORKERS"):
+        if not re.fullmatch(r"[1-9]\d?", value):
+            raise ToolError(f"{setting} is a whole number from 1 to 99")
+        return value
+    try:
+        given = json.loads(value)
+    except ValueError:
+        raise ToolError(f"{setting} is a JSON object") from None
+    if not isinstance(given, dict):
+        raise ToolError(f"{setting} is a JSON object")
+    if setting == "AUDIT_CLUE_LEDGER_COLUMNS":
+        maps = {"": given}
+        allowed = {"": LEDGER_MEANINGS}
+    else:  # AUDIT_CLUE_REGISTER_COLUMNS
+        if not all(isinstance(v, dict) for v in given.values()):
+            raise ToolError(f"{setting} maps a register to {{role: column}}")
+        maps, allowed = given, REGISTER_ROLES
+    for name, columns in maps.items():
+        if name not in allowed:
+            raise ToolError(f"unknown register {name!r} (one of {', '.join(sorted(allowed))})")
+        for key, header in columns.items():
+            if key not in allowed[name]:
+                raise ToolError(f"unknown {'meaning' if name == '' else 'role'} {key!r}")
+            if header is not None and not (isinstance(header, str) and HEADER.fullmatch(header)):
+                raise ToolError(f"the column name for {key!r} must be plain text (no quotes, $ or control characters)")
+    return json.dumps(given, ensure_ascii=False)
+
+
+def said_number(said: str, word: str) -> int | None:
+    """The whole number the human's words give after `word` ("cap 60", "sweep budget: 12", "cover = 4"); a number
+    that is part of a decimal or a time does not count."""
+    match = re.search(rf"\b{word}\w*(?:\s+budget)?\s*(?:of|is|=|:)?\s*(\d+)(?![\d.,:]\d)", said, re.IGNORECASE)
+    return int(match.group(1)) if match else None
 
 
 class Ops:
@@ -88,6 +144,13 @@ class Ops:
         except Exception:  # noqa: BLE001 - a broken .env: scrub what the environment has
             pass
         values |= {os.environ.get(name, "") for name in SECRET_NAMES}
+        try:  # review gemreview4: every *_KEY / *_SECRET / *_TOKEN / *_PASSWORD of .env and of the environment
+            from dotenv import dotenv_values
+
+            for source in (dotenv_values(self.env_file), os.environ):
+                values |= {v for k, v in source.items() if v and re.search(r"(KEY|SECRET|TOKEN|PASSWORD|VERIFY_TO)$", k)}
+        except Exception:  # noqa: BLE001
+            pass
         try:  # task 67
             from auditclue.voice import gradium_key
 
@@ -111,7 +174,10 @@ class Ops:
         env = dict(os.environ)
         env["PYTHONPATH"] = os.pathsep.join([str(REPO_ROOT), *filter(None, [env.get("PYTHONPATH")])])
         env["PYTHONUNBUFFERED"] = "1"
-        env.update(extra or {})
+        for name, value in (extra or {}).items():  # internal only: the ingest settings, never from a tool argument
+            if name not in SETTINGS:
+                raise ToolError(f"{name} cannot be set for a command")
+            env[name] = value
         return env
 
     def _save(self, dataset: str, tool: str, text: str) -> Path:
@@ -345,7 +411,11 @@ class Ops:
                 ("" if ok else f"; needs ledger.csv(.gz) and records.zip, have {names}: rename"),
                 "files": got, "raw": names}
 
-    def ingest(self, dataset: str, extra_env: dict[str, str] | None = None) -> dict:
+    def ingest(self, dataset: str) -> dict:
+        return self._ingest(dataset)
+
+    def _ingest(self, dataset: str, extra_env: dict[str, str] | None = None) -> dict:
+        """`extra_env`: only apply_ingest_setting's one allow-listed setting (never reachable from a tool)."""
         self.check_dataset(dataset)
         self.refuse_if_loop(dataset, "ingest")
         stop_file = self.state_dir(dataset) / "ingest_stop.json"
@@ -369,9 +439,7 @@ class Ops:
         self.check_dataset(dataset)
         if setting not in SETTINGS:
             raise ToolError(f"only these settings can be written: {', '.join(SETTINGS)} (never a secret)")
-        value = str(value)
-        if "\n" in value or len(value) > 2000:
-            raise ToolError("the value is one line")
+        value = check_setting(setting, value)
         stop = self._read_json(self.state_dir(dataset) / "ingest_stop.json") or {}
         recommended = stop.get("setting") == setting and stop.get("recommended") is not None \
             and str(stop.get("recommended")) == value
@@ -379,8 +447,8 @@ class Ops:
             human_said, f"{setting}={value} (not the value the stop recommends)")
         self.refuse_if_loop(dataset, "a re-ingest")
         line = f"{setting}='{value}'" if any(c in value for c in " {\"#$") else f"{setting}={value}"
-        if "'" in value and line.startswith(f"{setting}='"):
-            raise ToolError("the value must not contain a single quote")
+        if len(line.splitlines()) != 1 or len(f"{line}\n".splitlines()) != 1:  # one line, whatever the reader
+            raise ToolError("the value must be one line")
         lines = self.env_file.read_text(encoding="utf-8").splitlines() if self.env_file.is_file() else []
         kept = [ln for ln in lines if not re.match(rf"\s*(export\s+)?{re.escape(setting)}\s*=", ln)]
         self.env_file.write_text("\n".join([*kept, line]) + "\n", encoding="utf-8")
@@ -392,7 +460,7 @@ class Ops:
                     "(accept-setting); restart the loop for it to count" + ("" if recommended else
                                                                            f" (human said: {said})"),
                     "result": result, "recommended": recommended}
-        out = self.ingest(dataset, extra_env={setting: value})
+        out = self._ingest(dataset, extra_env={setting: value})
         out["summary"] = f"wrote {setting} to .env ({'recommended by the stop' if recommended else 'human said: ' + said}); " \
                          + out["summary"]
         out["recommended"] = recommended
@@ -444,10 +512,15 @@ class Ops:
         said = None
         if dataset == "final":
             said = self.need_human(human_said, "starting the loop on final")
-            missing = [str(v) for v in (unit_cap, sweep_budget) if not re.search(rf"\b{int(v)}\b", said)]
-            if missing:
-                raise ToolError(f"human_said must name the cap ({unit_cap}) and the sweep budget ({sweep_budget}) "
-                                f"in the human's words (missing: {', '.join(missing)})")
+            named = {"cap": unit_cap, "sweep": sweep_budget, "cover": cover_budget, "rest": rest_budget}
+            wrong = [f"{word} {int(value)}" for word, value in named.items()
+                     if value is not None and said_number(said, word) != int(value)]
+            if wrong:
+                raise ToolError(f"human_said must say, in the human's words, {', '.join(wrong)} (the form "
+                                "'cap N, sweep M'; also 'cover N' / 'rest N' when those are given)")
+            if accept_offline_approval and not re.search(r"\boffline\b", said, re.IGNORECASE):
+                raise ToolError("accept_offline_approval on final needs the human's words saying offline approval "
+                                "(a team decision: Vonage is down)")
         elif human_said:
             said = " ".join(human_said.split())
         pid = self.loop_pid(dataset)
@@ -690,8 +763,15 @@ class Ops:
                 f"{local}" + ("" if server in (None, local) else " - DIFFERENT: stop buying (STANDBY.md step 3)"),
                 "server": self.scrub(body), "local_units": local}
 
-    def backup_once(self, dataset: str, target: str) -> dict:
+    def backup_once(self, dataset: str, human_said: str | None = None) -> dict:
+        """One backup cycle to the target the human configured in .env (AUDIT_CLUE_BACKUP_TARGET); no free target."""
+        from dotenv import dotenv_values
+
         self.check_dataset(dataset)
+        self.need_human(human_said, "a backup (it copies the run state off this laptop)")
+        target = (os.environ.get(BACKUP_TARGET) or dotenv_values(self.env_file).get(BACKUP_TARGET) or "").strip()
+        if not target:
+            raise ToolError(f"no {BACKUP_TARGET} in .env: the human sets the backup target there")
         proc = subprocess.run(["bash", str(REPO_ROOT / "scripts" / "backup_state.sh"), dataset, target, "--once"],
                               cwd=REPO_ROOT, env=self._env(), stdin=subprocess.DEVNULL, capture_output=True,
                               text=True, timeout=600)
@@ -819,11 +899,35 @@ NOT_PROVIDED = ("approve, reject, authorise, the SMS code, promote, revoke a pro
                 "human does these in the browser")
 
 
+PARAMS: dict[str, tuple[str, ...]] = {  # every tool's parameters, explicitly (review gemreview4: nothing internal)
+    "status": ("dataset",), "alerts": ("dataset", "open_only"), "ack_alert": ("dataset", "alert_id"),
+    "preflight": ("dataset", "offline"), "download": ("dataset",), "ingest": ("dataset",),
+    "apply_ingest_setting": ("dataset", "setting", "value", "human_said"), "opening": ("dataset",),
+    "plan": ("dataset", "n", "sweep_budget", "batch", "probe"), "planned_batch": ("dataset",),
+    "start_loop": ("dataset", "unit_cap", "sweep_budget", "human_said", "probe", "batch", "cover_budget",
+                   "rest_budget", "accept_offline_approval", "no_llm", "no_buy"),
+    "loop_log": ("dataset", "lines"), "stop_loop": ("dataset", "wait_s"), "tell_note": ("dataset", "text"),
+    "tell_export": ("dataset",), "tell_stop_buying": ("dataset",),
+    "tell_resume_buying": ("dataset", "human_said", "unit_cap", "sweep_budget"),
+    "tell_request_entry": ("dataset", "entry_id", "reason", "human_said"), "tell_unpause": ("dataset", "key"),
+    "tell_resend": ("dataset", "person", "human_said"), "list_cases": ("dataset", "status"),
+    "get_case": ("dataset", "hypothesis_or_person"), "brief_case": ("dataset", "hypothesis_or_person", "ai"),
+    "get_document_text": ("dataset", "document_id", "max_chars"), "usage": ("dataset",),
+    "backup_once": ("dataset", "human_said"), "engine": ("dataset",),
+    "withdraw": ("dataset", "accusation_or_person", "human_said"),
+    "mark_not_sent": ("dataset", "person", "employee_no", "human_said"), "say": ("dataset", "text"),
+}
+
+
 def call(ops: Ops, tool: str, arguments: dict) -> dict:
-    """Run one tool by name, log it, return its JSON result (errors as {"ok": false, "error": ...})."""
+    """Run one tool by name, log it, return its JSON result (errors as {"ok": false, "error": ...}). Only the tool's
+    listed parameters are accepted."""
     method = getattr(ops, tool)
     dataset = str(arguments.get("dataset") or "")
     try:
+        unknown = sorted(set(arguments) - set(PARAMS[tool]))
+        if unknown:
+            raise ToolError(f"{tool} takes no {', '.join(unknown)}")
         result = method(**arguments)
         result.setdefault("ok", True)
     except ToolError as exc:
@@ -855,7 +959,10 @@ def build_server(ops: Ops | None = None):
             def tool(**kwargs):
                 return call(ops, name, kwargs)
 
-            tool.__signature__ = inspect.signature(method)
+            signature = inspect.signature(method)
+            if tuple(signature.parameters) != PARAMS[name]:  # a changed method must be reviewed into PARAMS
+                raise RuntimeError(f"tool {name}: parameters {tuple(signature.parameters)} != {PARAMS[name]}")
+            tool.__signature__ = signature
             return tool
 
         server.tool(name=name, description=description)(make())

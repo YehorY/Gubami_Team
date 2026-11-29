@@ -118,7 +118,8 @@ keys). Every call goes to `out/<ds>/agent_actions.jsonl`; every call that change
 ("agent <tool>: <summary> (human said: ...)"), so the board shows it.
 
 `human_said` is **the human's own words, quoted** (8+ characters), never yours. Required: `start_loop` on final
-(must contain the cap and the sweep budget numbers), `tell_resume_buying`, `tell_request_entry` on final,
+(must say `cap N, sweep M` with the numbers passed, plus `cover N` / `rest N` when given, and the word "offline"
+with `accept_offline_approval`), `tell_resume_buying`, `tell_request_entry` on final, `backup_once`,
 `tell_resend`, `withdraw`, `mark_not_sent`, and `apply_ingest_setting` unless the stop marks that exact value
 `recommended`.
 
@@ -130,7 +131,7 @@ keys). Every call goes to `out/<ds>/agent_actions.jsonl`; every call that change
 | `preflight(dataset, offline=False)` | scripts/preflight.py; FAIL / WARN lines |
 | `download(dataset)` | the organisers' two downloads into data/<ds>/raw (token from .env, never shown) |
 | `ingest(dataset)` | ingest; on a stop returns `stop` (state/ingest_stop.json: setting, candidates, recommended) |
-| `apply_ingest_setting(dataset, setting, value, human_said)` | writes one AUDIT_CLUE_* setting (ledger columns, date order, decimal, signs, register columns, LLM attempts/workers) to .env, then ingests again (register columns: `accept-setting`) |
+| `apply_ingest_setting(dataset, setting, value, human_said)` | writes one AUDIT_CLUE_* setting (ledger columns, date order, decimal, signs, register columns, LLM attempts/workers) to .env, each by its grammar (date order dmy|mdy, decimal . or ,, signs as_written|credits_negative|signed, column maps as JSON of known meanings/roles, one printable line), then ingests again (register columns: `accept-setting`) |
 | `opening(dataset)` | the opening report (state/opening.md, cut) |
 | `plan(dataset, n=40, sweep_budget=0, batch=10, probe=True)` | preview before the loop (out/<ds>/plan-preview.txt) |
 | `planned_batch(dataset)` | out/<ds>/plan.txt while the loop runs |
@@ -143,7 +144,7 @@ keys). Every call goes to `out/<ds>/agent_actions.jsonl`; every call that change
 | `brief_case(dataset, hypothesis_or_person, ai=True)` | the board's "Brief me" (labelled AI part, citations checked) to brief the human in chat |
 | `get_document_text(dataset, document_id, max_chars)` | one exported document as text |
 | `usage(dataset)` | organiser GET /usage (free) next to the local units |
-| `backup_once(dataset, target)` | scripts/backup_state.sh --once |
+| `backup_once(dataset, human_said)` | scripts/backup_state.sh --once to the target the human put in .env as `AUDIT_CLUE_BACKUP_TARGET` (no free target) |
 | `engine(dataset)` | the ClickHouse panel (never opens the database) |
 | `withdraw(dataset, accusation_or_person, human_said)` | `accuse --withdraw` (final: --allow-final --confirm) |
 | `mark_not_sent(dataset, person, employee_no, human_said)` | `accuse --mark-not-sent --employee-no` (final flags); then `tell_resend` |
