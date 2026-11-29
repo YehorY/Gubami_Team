@@ -28,6 +28,7 @@ from __future__ import annotations
 import gc
 import hashlib
 import json
+import math
 import re
 import statistics
 import sys
@@ -72,8 +73,17 @@ FIXED_ASSET_WORDS = re.compile(r"fixed asset|property|plant|equipment|machinery|
                                re.I)
 REPAIR_WORDS = re.compile(r"repair|maint", re.I)
 MEMO_REVERSAL = ("revers", "void", "cancel", "correct", "credit note")  # memo words, lower case
-BANK_COLUMN = re.compile(r"bank|iban|account_no|account_number|acct|sort_code|routing")
-LEAVE_COLUMN = re.compile(r"leave|leaving|left|terminat|end_date|exit|separat|leaver")
+# task 52: an account NUMBER column, most specific first; a bank's name, branch, sort code or routing number is
+# shared by many honest staff and never identifies one account
+BANK_COLUMNS = (re.compile(r"iban"), re.compile(r"bank_?account|bank_?acct"),
+                re.compile(r"account_?(no|number|nr)|acct_?(no|number)?$|^acct"))
+BANK_NOT = re.compile(r"name|branch|sort|routing|bic|swift|holder|city|address|type|currency")
+LEAVE_COLUMNS = (re.compile(r"(leave|leaving|left|terminat|exit|separat|leaver)\w*_(date|on|at)$|"
+                            r"^(date|day)_(of_)?(leaving|leave|left|termination|exit|separation)"),
+                 re.compile(r"end_date|termination|terminated|leaving|left|exit_date|separation"))
+LEAVE_NOT = re.compile(r"days|balance|entitle|annual|type|reason|is_|flag|status")
+REF_ENTRIES = 45_000        # task 52: the count thresholds below are for a company of this many entries (practice);
+#                             smaller companies need fewer (never fewer than the floor), larger ones never more
 CURRENCY_HEADER = re.compile(r"curr|ccy|fx|iso", re.I)
 MOTIVE_WORDS = {
     "covenant": re.compile(r"covenant|leverage|ebitda|interest cover|headroom|breach|waiver", re.I),
@@ -96,6 +106,7 @@ class Signal:
     world: str               # cash | books | group
     fired: bool | None       # None: not available
     text: str
+    why: str = ""            # task 52: why it did not fire (too few rows to tell, or not present)
 
 
 @dataclass
@@ -113,6 +124,19 @@ class Part:
 
 class Unavailable(Exception):
     """A part cannot be computed honestly; the message says why."""
+
+
+def _scaled(base: int, floor: int, entries: int) -> int:
+    """Task 52: a count threshold calibrated at REF_ENTRIES, scaled down with the company's size, never below
+    `floor` and never above `base`."""
+    return max(floor, min(base, math.ceil(base * entries / REF_ENTRIES)))
+
+
+def _short(found: int, needed: int, what: str, entries: int) -> str:
+    """Why a count signal did not fire: none present, or present but fewer than needed at this size."""
+    if found == 0:
+        return f"not present: no {what}"
+    return f"too few: {found} {what}, needs >= {needed} at this size ({entries:,} entries)"
 
 
 def _need(ok: bool, reason: str) -> None:
@@ -193,6 +217,10 @@ class Context:
             opening = self.types().opening_entry
             return [r for r in books.entry_rows(self.db) if r["entry_number"] != opening]
         return self.lazy("entry_rows", compute)
+
+    def size(self) -> int:
+        """Entries besides the opening entry: the company's size for the scaled thresholds (task 52)."""
+        return len(self.entry_rows())
 
     def roles(self):
         from auditclue.leads import COUNTERPARTY_REQUIRES, Roles, missing_requirements, source_roles
@@ -720,26 +748,36 @@ def part_payees(ctx: Context) -> Part:
     data = ctx.payments()
     _need(bool(data["rows"]), "no payment (cash-crediting entry) found" + (f": {data['notes'][0]}" if data["notes"]
                                                                            else ""))
+    from auditclue.leads.unregistered_payee import norm
     sweep = ctx.sweep()
     unexplained = [r for r in sweep if r["lookalike"] is None]
     person = [r for r in unexplained if r["preparers"] and any(p.upper() != "SYSTEM" for p in r["preparers"])]
+    # task 52: unregistered payees already a lead (self-approved outside delegation, or above the approver's limit)
+    # are left out of the sweep but are the strongest cash evidence: they count for the signal
+    groups = {norm(r["payee"]) for r in data["rows"] if r["payee"] and r["registered"] is None}
+    flagged = len(groups) - len(sweep)
     roles = ctx.roles()
-    manual = [r for r in data["rows"] if r["source"] not in roles.payment_sources]
+    emp = ctx.employee_roles()
+    # task 52: payroll and expense claims are no wires: they would dilute the share with the whole company's pay
+    routine = {*roles.payment_sources, *(emp.payroll_sources if emp else []), *(emp.expense_sources if emp else [])}
+    manual = [r for r in data["rows"] if r["source"] not in routine]
     manual_value = sum(float(r["amount"]) for r in manual)
     to_unreg = sum(float(r["amount"]) for r in manual
                    if r.get("payee") and r.get("registered") is None and r.get("explained") is None)
     share = to_unreg / manual_value if manual_value else None
     value = sum(r["total"] for r in unexplained)
     part.lines.append(f"{len(sweep)} unregistered payee(s) that are no lead; {len(unexplained)} unexplained by the "
-                      f"records ({_money(value)}, {len(person)} with a person preparer); share of the payments outside the "
-                      f"invoice-settling sources that goes to unregistered payees the records do not explain: "
+                      f"records ({_money(value)}, {len(person)} with a person preparer); {flagged} already a lead "
+                      f"(self-approved or above the limit); share of the payments outside the invoice-settling, "
+                      f"payroll and expense-claim sources that goes to unregistered payees the records do not explain: "
                       f"{_pct(share)} of {_money(manual_value)}")
     if unexplained:
         part.lines += _table(["payee", "payments", "total", "preparers", "first entry"],
                              [[r["name"], r["payments"], _money(r["total"]), ", ".join(r["preparers"]) or "-",
                                r["first_entry_id"]] for r in unexplained[:5]])
     part.facts = {"sweep": len(sweep), "unexplained": len(unexplained), "unexplained_value": round(value, 2),
-                  "person_prepared": len(person), "manual_wire_value": round(manual_value, 2),
+                  "person_prepared": len(person), "already_leads": flagged,
+                  "manual_wire_value": round(manual_value, 2),
                   "manual_wire_unregistered_share": None if share is None else round(share, 4),
                   "top": [r["name"] for r in unexplained[:5]]}
     ctx._memo.setdefault("anomalies", ({}, None))[0]["unregistered_payee"] = {e for r in unexplained
@@ -748,10 +786,18 @@ def part_payees(ctx: Context) -> Part:
     part.interpretation = (f"{len(unexplained)} unexplained (threshold: more than {PAYEE_SWEEP_MAX}: do not sweep "
                            f"broadly) - " + ("MORE than 30: do not sweep broadly; sweep only person-prepared, repeat "
                                              "payees" if broad else "a T4 sweep of all of them fits a budget"))
-    part.signals.append(Signal("s4.unexplained_payees", "cash", len(unexplained) >= PAYEE_SIGNAL,
-                               f">= {PAYEE_SIGNAL} unexplained unregistered payees"))
+    n, need = ctx.size(), _scaled(PAYEE_SIGNAL, 2, ctx.size())
+    count = len(unexplained) + flagged
+    part.signals.append(Signal("s4.unexplained_payees", "cash", count >= need,
+                               f">= {need} unregistered payees unexplained or already a lead",
+                               "" if count >= need else _short(count, need, "unregistered payee(s)", n)))
+    wire_why = "" if share is None or share >= MANUAL_WIRE_SHARE else (
+        f"not present: no payment outside the invoice, payroll and expense sources goes to an unexplained "
+        f"unregistered payee" if not to_unreg else f"{_pct(share)} of {_money(manual_value)}, below "
+                                                   f"{MANUAL_WIRE_SHARE:.0%}")
     part.signals.append(Signal("s4.manual_wire_share", "cash", None if share is None else share >= MANUAL_WIRE_SHARE,
-                               f">= {MANUAL_WIRE_SHARE:.0%} of non-invoice payments to unregistered payees"))
+                               f">= {MANUAL_WIRE_SHARE:.0%} of non-invoice, non-payroll payments to unregistered "
+                               f"payees", wire_why))
     return part
 
 
@@ -794,14 +840,19 @@ GROUP BY supplier_id, amount HAVING count() >= 2 ORDER BY supplier_id, amount"""
         top = sorted(groups, key=lambda g: (-g["amount"] * g["pairs"], g["supplier"]))[:5]
         part.lines += _table(["supplier", "amount", "pairs", "first entry"],
                              [[g["supplier"], _money(g["amount"]), g["pairs"], g["first"]] for g in top])
-    fired = pairs >= DUPLICATE_MIN and (ratio is None or ratio >= DUPLICATE_RATIO)
+    need = _scaled(DUPLICATE_MIN, 2, ctx.size())
+    fired = pairs >= need and (ratio is None or ratio >= DUPLICATE_RATIO)
     part.facts = {"pairs": pairs, "control_pairs": control, "same_document": same_doc, "excess": round(excess, 2),
                   "ratio": None if ratio is None else round(ratio, 4)}
-    part.interpretation = (f"threshold: {DUPLICATE_MIN}+ close pairs and at least {DUPLICATE_RATIO:g}x the pairs one "
+    part.interpretation = (f"threshold: {need}+ close pairs (scaled to {ctx.size():,} entries) and at least {DUPLICATE_RATIO:g}x the pairs one "
                            f"window later (a repeat price has no peak at short gaps): "
                            f"{'FIRED - invoices entered twice' if fired else 'not reached'}; the duplicate_payment "
                            f"finder checks which were paid twice")
-    part.signals.append(Signal("s5.duplicates", "cash", fired, "same-amount invoices of one supplier bunch at short gaps"))
+    dup_why = "" if fired else (_short(pairs, need, "close same-amount pair(s)", ctx.size()) if pairs < need else
+                                f"{pairs} close pairs but only {ratio:.2f}x the pairs one window later "
+                                f"(needs {DUPLICATE_RATIO:g}x): a repeat price, not a peak")
+    part.signals.append(Signal("s5.duplicates", "cash", fired, "same-amount invoices of one supplier bunch at short gaps",
+                               dup_why))
     ctx._memo.setdefault("anomalies", ({}, None))[0]["duplicate"] = flagged
     return part
 
@@ -855,15 +906,20 @@ WHERE L > 0 AND toFloat64(amount) >= {CONTROL_LOW} * L AND toFloat64(amount) < L
     if rows:
         part.lines += _table(["source", "just below", "band below"],
                              [[r["source"], int(r["band"]), int(r["control"])] for r in rows[:6]])
-    fired = ((ratio is not None and ratio >= BAND_RATIO and band >= BAND_MIN)
+    band_min = _scaled(BAND_MIN, 3, ctx.size())
+    fired = ((ratio is not None and ratio >= BAND_RATIO and band >= band_min)
              or (clusters["band"] >= CLUSTER_SIGNAL and clusters["band"] >= BAND_RATIO * max(1, clusters["control"])))
     part.facts = {"band": band, "control": control, "ratio": None if ratio is None else round(ratio, 4),
                   "clusters": clusters["band"], "control_clusters": clusters["control"]}
-    part.interpretation = (f"threshold: just-below / band-below >= {BAND_RATIO:g} with {BAND_MIN}+ entries, or "
+    part.interpretation = (f"threshold: just-below / band-below >= {BAND_RATIO:g} with {band_min}+ entries, or "
                            f"{CLUSTER_SIGNAL}+ clusters and {BAND_RATIO:g}x the clusters in the band below -> splitting "
                            f"under limits: {'FIRED' if fired else 'not reached'}; claim caps written only in a policy "
                            f"text are not covered here (expense_claims finds them)")
-    part.signals.append(Signal("s5.near_limit", "cash", fired, "entries pile up just below approval limits"))
+    lim_why = "" if fired else (_short(band, band_min, "entries just below a limit", ctx.size()) if band < band_min
+                                else "too few rows to compare: no entry in the band below" if ratio is None else
+                                f"{band} just below against {control} in the band below (ratio {ratio:.2f}, needs "
+                                f"{BAND_RATIO:g}): no pile-up")
+    part.signals.append(Signal("s5.near_limit", "cash", fired, "entries pile up just below approval limits", lim_why))
     return part
 
 
@@ -1004,12 +1060,15 @@ def part_self(ctx: Context) -> Part:
                                                              for p, (n, v) in top])
     part.facts = {"self_approved": len(rows), "outside": len(outside), "people": sorted(by)}
     ctx._memo.setdefault("anomalies", ({}, None))[0]["self_approval"] = {r["entry_number"] for r in outside}
-    part.interpretation = (f"threshold: {SELF_SIGNAL}+ entries outside delegation -> a control is bypassed: "
-                           f"{'FIRED' if len(outside) >= SELF_SIGNAL else 'not reached'}"
+    need = _scaled(SELF_SIGNAL, 2, ctx.size())
+    part.interpretation = (f"threshold: {need}+ entries outside delegation (scaled to {ctx.size():,} entries) -> a "
+                           f"control is bypassed: {'FIRED' if len(outside) >= need else 'not reached'}"
                            + ("; the delegation register is missing or unreadable, so routine covered "
                               "self-approval is counted too" if why else ""))
-    part.signals.append(Signal("s6.self_approval", "cash", len(outside) >= SELF_SIGNAL,
-                               f">= {SELF_SIGNAL} self-approvals outside delegation"))
+    part.signals.append(Signal("s6.self_approval", "cash", len(outside) >= need,
+                               f">= {need} self-approvals outside delegation",
+                               "" if len(outside) >= need else _short(len(outside), need,
+                                                                      "self-approval(s) outside delegation", ctx.size())))
     return part
 
 
@@ -1050,15 +1109,21 @@ def part_senior(ctx: Context) -> Part:
 # ---------------------------------------------------------------- 7. payroll
 
 
-def _staff_column(ctx: Context, pattern: re.Pattern) -> str | None:
-    cols = sorted(c for c in ctx.columns.get("staff", set()) if pattern.search(c))
-    return cols[0] if cols else None
+def _staff_columns(ctx: Context, patterns: tuple[re.Pattern, ...], exclude: re.Pattern) -> list[str]:
+    """Task 52: staff columns that mean it, the most specific pattern first (then by name), never one that only
+    names something next to it (a bank's name, a leave balance)."""
+    cols = sorted(ctx.columns.get("staff", set()))
+    out: list[str] = []
+    for pattern in patterns:
+        out += [c for c in cols if pattern.search(c) and not exclude.search(c) and c not in out]
+    return out
 
 
 def part_shared_bank(ctx: Context) -> Part:
     part = Part(7, "shared_bank", "Payroll: shared bank accounts")
     _need("staff" in ctx.columns, "no staff directory")
-    col = _staff_column(ctx, BANK_COLUMN)
+    cols = _staff_columns(ctx, BANK_COLUMNS, BANK_NOT)
+    col = cols[0] if cols else None
     _need(col is not None, "the staff directory has no bank-account column (columns: "
                            f"{', '.join(sorted(ctx.columns['staff']))}); bank details come only with a payslip request")
     rows = ctx.rows("shared_bank", f"SELECT replaceRegexpAll(upper(`{col}`), '[^A-Z0-9]', '') AS acct, "
@@ -1069,22 +1134,33 @@ def part_shared_bank(ctx: Context) -> Part:
     part.facts = {"shared": len(rows), "people": people}
     part.interpretation = (f"threshold: any shared account -> pay may be routed to one person: "
                            f"{'FIRED' if rows else 'none'}")
-    part.signals.append(Signal("s7.shared_bank", "cash", bool(rows), "staff share a bank account"))
+    part.signals.append(Signal("s7.shared_bank", "cash", bool(rows), "staff share a bank account",
+                               "" if rows else f"not present: every account in {col!r} is one person's"))
     return part
 
 
 def part_after_leave(ctx: Context) -> Part:
-    from auditclue.registers import parse_date
+    from auditclue.registers import day_order, parse_date
     part = Part(7, "after_leave", "Payroll: pay after the leave date")
     _need("staff" in ctx.columns, "no staff directory")
-    col = _staff_column(ctx, LEAVE_COLUMN)
+    # task 52: the first leave column (most specific first) whose values are dates, read in their own day/month
+    # order (the ledger's when they do not show it), never a leave balance or a yes/no flag
+    col, values = None, []
+    for c in _staff_columns(ctx, LEAVE_COLUMNS, LEAVE_NOT):
+        rows = ctx.rows("leave_dates", f"SELECT person_id, toString(`{c}`) AS d FROM staff WHERE d != '' "
+                                       f"ORDER BY person_id")
+        if any(parse_date(r["d"], day_first=True) or parse_date(r["d"]) for r in rows):
+            col, values = c, rows
+            break
     _need(col is not None, "the staff directory has no leave/termination date column (columns: "
                            f"{', '.join(sorted(ctx.columns['staff']))})")
+    order = day_order([r["d"] for r in values])
+    _need(order is not None, f"the leave dates in {col!r} contradict each other in day/month order")
     emp = ctx.employee_roles()
     _need(bool(emp and emp.payroll_sources), "no payroll source identified (no memo names a staff employee number)")
     left = {}
-    for r in ctx.rows("leave_dates", f"SELECT person_id, toString(`{col}`) AS d FROM staff WHERE d != '' ORDER BY person_id"):
-        parsed = parse_date(r["d"])
+    for r in values:
+        parsed = parse_date(r["d"], day_first=order)
         if parsed:
             left[r["person_id"]] = date.fromisoformat(str(parsed)[:10])
     late = [r for r in ctx.entry_rows() if r["source"] in emp.payroll_sources and r["memo_person"] in left
@@ -1095,7 +1171,9 @@ def part_after_leave(ctx: Context) -> Part:
     part.facts = {"late": len(late), "people": people, "leavers": len(left)}
     part.interpretation = (f"threshold: any payslip more than a month after leaving -> pay to someone who is not "
                            f"there: {'FIRED' if late else 'none'}")
-    part.signals.append(Signal("s7.after_leave", "cash", bool(late), "pay after the leave date"))
+    part.signals.append(Signal("s7.after_leave", "cash", bool(late), "pay after the leave date",
+                               "" if late else f"not present: no payslip a month after any of {len(left)} leave "
+                                               f"date(s)"))
     return part
 
 
@@ -1138,34 +1216,47 @@ def part_motives(ctx: Context) -> Part:
             found.append((rel, hits))
     fy_start = ctx.lazy("fy_start", lambda: _try(lambda: ctx.calendar().fy_start_month) or 1)
     motives, _ = load_motives(records, None, fy_start_month=fy_start)
-    tight = sorted((m for m in motives if m.headroom is not None and m.threshold
-                    and m.headroom / abs(m.threshold) < HEADROOM_TIGHT),
+    # task 52: met by less than HEADROOM_TIGHT (0 <= headroom); a MISSED target or covenant (negative headroom) is
+    # the strongest motive of all and fires too, listed apart
+    rated = [m for m in motives if m.headroom is not None and m.threshold]
+    tight = sorted((m for m in rated if 0 <= m.headroom / abs(m.threshold) < HEADROOM_TIGHT),
                    key=lambda m: (m.headroom / abs(m.threshold), m.motive_id))
+    missed = sorted((m for m in rated if m.headroom < 0), key=lambda m: (m.headroom / abs(m.threshold), m.motive_id))
     kinds = Counter(m.kind for m in motives)
     part.lines.append(f"{len(found)} file(s) mention a motive word; {len(motives)} documented target(s) read in code "
                       f"({', '.join(f'{k} {n}' for k, n in sorted(kinds.items())) or 'none'}); "
-                      f"{len(tight)} met by less than {HEADROOM_TIGHT:.0%} of the threshold")
+                      f"{len(tight)} met by less than {HEADROOM_TIGHT:.0%} of the threshold, {len(missed)} missed")
     by_kind = defaultdict(list)
     for rel, hits in found:
         by_kind[", ".join(hits)].append(rel)
     part.lines += _table(["keywords", "files", "examples"],
                          [[k, len(v), ", ".join(v[:3]) + (" ..." if len(v) > 3 else "")]
                           for k, v in sorted(by_kind.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:8]])
-    for m in tight[:5]:
-        part.lines.append(f"- tight: {m.kind} {m.metric} {m.direction} {m.threshold:g}, reported {m.reported:g}, "
-                          f"period {m.period or '?'} ({m.source_path})")
+    for label, items in (("missed", missed), ("tight", tight)):
+        for m in items[:5]:
+            part.lines.append(f"- {label}: {m.kind} {m.metric} {m.direction} {m.threshold:g}, reported "
+                              f"{m.reported:g}, period {m.period or '?'} ({m.source_path})")
     if unread:
         part.lines.append(f"unreadable: {', '.join(unread[:5])}" + (" ..." if len(unread) > 5 else ""))
     part.facts = {"files": [[rel, hits] for rel, hits in found], "motives": len(motives),
                   "kinds": dict(sorted(kinds.items())),
-                  "tight": [[m.motive_id, m.metric, m.period, round(m.headroom / abs(m.threshold), 4)] for m in tight]}
+                  "tight": [[m.motive_id, m.metric, m.period, round(m.headroom / abs(m.threshold), 4)] for m in tight],
+                  "missed": [[m.motive_id, m.metric, m.period, round(m.headroom / abs(m.threshold), 4)]
+                             for m in missed]}
     incentives = [m for m in motives if m.kind in ("incentive", "target") and m.persons]
-    part.interpretation = (f"threshold: a documented covenant or target met by less than {HEADROOM_TIGHT:.0%} -> a "
-                           f"reason to cook the books: {'FIRED (' + str(len(tight)) + ')' if tight else 'none'}"
+    pressed = len(tight) + len(missed)
+    part.interpretation = (f"threshold: a documented covenant or target missed, or met by less than "
+                           f"{HEADROOM_TIGHT:.0%} -> a reason to cook the books: "
+                           f"{f'FIRED ({len(missed)} missed, {len(tight)} narrow)' if pressed else 'none'}"
                            f"; read the board minutes and financing files listed first either way")
-    part.signals.append(Signal("s8.tight_target", "books", bool(tight), "a documented target or covenant met narrowly"))
+    part.signals.append(Signal("s8.tight_target", "books", bool(pressed),
+                               "a documented target or covenant missed or met narrowly",
+                               "" if pressed else (f"not present: {len(rated)} target(s) read, none met narrowly or "
+                                                   f"missed" if rated else "not present: no documented target with a "
+                                                                           "threshold and a reported value")))
     part.signals.append(Signal("s8.personal_targets", "books", bool(incentives),
-                               "personal incentive or sales targets on file"))
+                               "personal incentive or sales targets on file",
+                               "" if incentives else "not present: no incentive or target naming a person"))
     return part
 
 
@@ -1174,6 +1265,10 @@ def part_motives(ctx: Context) -> Part:
 
 def verdict(parts: list[Part], ctx: Context) -> tuple[Part, dict]:
     signals = [s for p in parts for s in p.signals]
+    for p in parts:  # task 52: every signal that did not fire says why; by default its part's threshold line
+        for s in p.signals:
+            if s.fired is False and not s.why:
+                s.why = p.interpretation
     part = Part(9, "verdict", "Verdict: which world, and the first 60 units")
     worlds = {}
     for w, name in WORLDS.items():
@@ -1181,12 +1276,12 @@ def verdict(parts: list[Part], ctx: Context) -> tuple[Part, dict]:
         fired = [s for s in mine if s.fired]
         avail = [s for s in mine if s.fired is not None]
         worlds[w] = {"fired": len(fired), "available": len(avail), "of": len(mine),
-                     "signals": [{"id": s.id, "fired": s.fired, "text": s.text} for s in mine]}
+                     "signals": [{"id": s.id, "fired": s.fired, "text": s.text, "why": s.why} for s in mine]}
         part.lines.append(f"**{name}**: {len(fired)} of {len(avail)} available signals fired "
                           f"({len(mine) - len(avail)} not available)")
         for s in mine:
             mark = "FIRED" if s.fired else ("n/a" if s.fired is None else "no")
-            part.lines.append(f"  - [{mark}] {s.id}: {s.text}")
+            part.lines.append(f"  - [{mark}] {s.id}: {s.text}" + (f" - why: {s.why}" if s.why else ""))
     share = {w: (v["fired"] / v["available"] if v["available"] else 0.0) for w, v in worlds.items()}
     unexplained = next((p.facts.get("unexplained") for p in parts if p.key == "payees" and p.available), None)
     split, why = recommend(share, unexplained)
@@ -1222,7 +1317,9 @@ def recommend(share: dict[str, float], unexplained: int | None) -> tuple[dict[st
         split["T2"] -= move
         split["T4"] += move
         why.append(f"{reason('cash')}: +{move} T4 from T2")
-    elif share["cash"] < 0.25:
+    elif share["cash"] < 0.25 and not (share["cash"] > 0 and all(share["cash"] > v for w, v in share.items()
+                                                                  if w != "cash")):
+        # (task 52: not when cash, though below a quarter, is the one world ahead: the verdict leans to it)
         why.append(f"cash diversion < 25% of its signals: T4 sweep 0 (RUNBOOK: no sweep unless cash diversion), "
                    f"its {split['T4']} to T2")
         split["T2"] += split["T4"]
@@ -1367,7 +1464,8 @@ PART_SIGNALS = {
 def _part_json(p: Part) -> dict:
     return {"section": p.section, "key": p.key, "title": p.title, "available": p.available, "reason": p.reason,
             "lines": p.lines, "interpretation": p.interpretation, "facts": p.facts,
-            "signals": [{"id": s.id, "world": s.world, "fired": s.fired, "text": s.text} for s in p.signals]}
+            "signals": [{"id": s.id, "world": s.world, "fired": s.fired, "text": s.text, "why": s.why}
+                        for s in p.signals]}
 
 
 def fingerprint(report: dict) -> str:
