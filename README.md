@@ -125,7 +125,8 @@ Optionally (`accuse --reword`, preview only) it may reword an accusation text, w
 
 ### Tavily
 
-Tavily searches built the scheme catalogue in `research/SCHEMES.md` (39 cached searches under `research/cache/`):
+Tavily searches built the scheme catalogue in `research/SCHEMES.md` (39 cached searches under `research/cache/`;
+the training suite in `tests/training/` added 33 more there):
 known fraud schemes, their ledger signals, innocent look-alikes and whether a detector covers them
 (`auditclue/research.py`). Query safety: a query must already be generic; `check_query` refuses (never scrubs) a
 query containing any distinctive token of a staff, supplier, customer, company, city or site name, an employee

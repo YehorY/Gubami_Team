@@ -20,15 +20,15 @@ when documents prove it and a human signs it, and shows why the people around th
 
 ## 2. Demo script (3 minutes)
 
-**Setup, done by 13:45 (driver).** No `step` or `run` on stage (RUNBOOK "Demo": each batch is a full rebuild).
+**Setup, done by 13:45 (driver).** No `step` or `run` on stage (each batch is a full rebuild, minutes at 1M).
 - The demo copy must be taken **before** its case was sent. A sent case answers `already_accused` and cannot be
   approved again. Take `cp -r out/final out/demo-1125` just before Wave 1 (11:25) and `out/demo-1240` before Wave 2.
   Use the copy where the chosen case is still unsent, then `rm -f out/demo-XXXX/approvals.jsonl`.
-- Demo API: `AUDITCLUE_UI_TOKEN=… uv run python -m auditclue.api --run-dir out/demo-XXXX --dataset final --twofa vonage --port 8001`.
+- Demo API (the UI token comes from `.env`): `uv run python -m auditclue.api --run-dir out/demo-XXXX --dataset final --twofa vonage --port 8001`.
   Approving there never sends: only `accuse --send` sends, and it reads `out/final/approvals.jsonl`.
-- UI as a production build pointed at that port, so the wrong-backend bug (B1) cannot happen:
-  `cd web && NEXT_PUBLIC_API_URL=http://127.0.0.1:8001 pnpm build && pnpm start -p 3000`. On this laptop pnpm is
-  `~/.hermes/tools/pnpm-12.15.0-linux-x64/pnpm`. Open `http://localhost:3000`, not 127.0.0.1 (CORS, N7).
+- UI: the production build the operator already runs (`pnpm start -p 3000`, RUNBOOK section 4); do not rebuild
+  `web/` while it serves. Open `http://localhost:3000/?api=http://127.0.0.1:8001` (the typed backend wins since
+  Task 40 fixed B1), not 127.0.0.1 (CORS, N7). On this laptop pnpm is `~/.hermes/tools/pnpm-12.15.0-linux-x64/pnpm`.
 - Printed reason for the live request, made at 12:30. It runs a full prepare, which takes minutes, so never run it
   live: `uv run python -m auditclue.run plan final --n 5 --strategy utility --sweep-budget <SWEEP> > out/plan-1230.txt`
   (the same sweep budget as the loop, and only after buying has stopped). The live entry
@@ -65,7 +65,7 @@ when documents prove it and a human signs it, and shows why the people around th
 
 ## 3. Fallbacks
 
-- **No network.** Phone tethering first (RUNBOOK go/no-go 4). With no network at all, the board still works on
+- **No network.** Phone tethering first (RUNBOOK go/no-go 6). With no network at all, the board still works on
   localhost. Skip the live request and the SMS. Show pick 1 in `out/plan-1230.txt` and an earlier loop request in
   the run feed with its reason. Show the 13:00 screenshot of the SMS step. Say: "No network here. This is the
   screenshot of that step from 13:00."
@@ -87,7 +87,7 @@ when documents prove it and a human signs it, and shows why the people around th
   ```
 - **"Show me the risk of a wrong accusation."** Open a strong candidate or a held case in the list. Say: "This one
   lacks [FILL: missing element], so the tool will not accuse. A human can promote it only with a written reason,
-  and only if two of us agree." The rules: `auditclue/gate.py`; the look-alikes: RUNBOOK "Reviewing cases";
+  and only if two of us agree." The rules: `auditclue/gate.py`; the look-alikes: RUNBOOK section 5;
   withdraw: `accuse final --withdraw <ID> --allow-final --confirm`.
 
 ## 4. Side prizes: 15-second proofs
@@ -122,7 +122,7 @@ when documents prove it and a human signs it, and shows why the people around th
    can withdraw on the Final until 14:00.
 8. **How many units did practice take?** 327 metered units over several rounds, with the organiser's instant answer
    after every accusation; 7 of those accusations were wrong and shaped the rules. A cold start is unknown; an
-   offline replay made 4 of 6 ready within 63 units, but only on documents already cached.
+   offline replay made 4 of 6 ready within 83 units (the fourth at 70), but only on documents already cached.
 9. **Why embedded ClickHouse, not a cloud?** The ledger and documents are the client's confidential data and should
    not leave the auditor's machine. chDB gives the engine with no server and no open port.
 10. **Could someone send an accusation behind your back?** Only one laptop holds the organiser token, and sending
