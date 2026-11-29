@@ -107,3 +107,13 @@ for less. Not many." and every card has a slow push-in; Halworth zoomed to steps
 match it: "One file closed. Five to go. Coffee's still warm."; the end card is silent.
 **Rejected:** a letterbox for subtitles (it would shrink the evidence further); stamping Halworth instead of Merwood
 (the desk take is Merwood's file, and the story is "small fry at the desk, the bigger one on the board").
+
+## Trailer round 2 - final go / no-go
+
+**Answer (summary):** GO as a hackathon judge ("real UI throughout ... the product's core idea unmistakable in under
+two minutes") and GO as an audit partner ("controls look real, not theatrical"; have a one-line answer ready for the
+shift report's per-shift unit counter). Weakest seconds: a flash of the next file (Northwood) between the stamp and
+the shift report; Merwood's B-roll slightly ahead of the words at 0:44; the dense Halworth proof block.
+**Applied:** the stamp beat now cuts from the AUTHORISED stamp straight to the shift report (no next-file flash).
+**Rejected for this deadline:** re-ordering the Merwood clips and a tighter Halworth crop (both need re-recording or
+lose half of each line of proof text); noted for the Final cut.

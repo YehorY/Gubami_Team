@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import shlex
 import subprocess
 import sys
@@ -27,15 +28,18 @@ TEMPO = 1.0  # the narrator is not sped up: lines are cut instead (team lead)
 BEATS = [
     ("B01", "L01", 0.8), ("B02", "L02", 0.3), ("B04", "L04", 0.3), ("B05", "L05", 0.5),
     ("D1", "LD1", 0.6), ("D2", "LD2", 2.4), ("D3", "L06", 0.3), ("B07", "L07", 0.3), ("B08", "L08", 0.4),
-    ("B09", "L09", 0.3), ("B10", "L10", 0.3), ("B11", "L11", 0.3), ("D4", "LD4", 0.3), ("D5", None, 0.0),
-    ("B15", "L14", 0.6),
+    ("B09", "L09", 0.3), ("B10", "L10", 0.3), ("B11", "L11", 0.3), ("D4", "LD4", 0.3), ("D5", "L14", 0.4),
+    ("B15", None, 0.0),
 ]
-CUT60 = ["B01", "B05", "D1", "D2", "D3", "B07", "D4", "B15"]
+CUT60 = ["B01", "B05", "D1", "D2", "D3", "B07", "D4", "D5", "B15"]
 NO_TRIM = {"D4"}
 # seconds in the desk take (its .marks.json from desk-demo.js): the file slides in at 8.9, ACCUSE too early at 13.2,
 # exhibits from 15.1, the exact words at 23.0, the code typed 27.3-28.2, Authorise clicked at 31.2 (stamp 31.4),
 # the shift report from 34.5. [FILL] for another take.
-DESK_CUTS = {"D1": (5.0, 10.5), "D2": (10.5, 16.0), "D3": (16.0, 23.0), "D4": (23.0, 34.1), "D5": (34.6, 37.6)}
+DESK_CUTS = {"D1": (5.0, 10.5), "D2": (10.5, 16.0), "D3": (16.0, 23.0), "D4": (23.0, 33.0), "D5": (34.6, 37.6)}
+# a zoom (x, y, w, h of the 1920x1080 take) for the desk beats whose small print matters: the sheet, the review
+# exception and the lamps
+DESK_ZOOM = {"D2": (300, 349, 1300, 731), "D3": (300, 349, 1300, 731)}
 STAMP_BEAT, STAMP_AT = "D4", 8.18  # the Authorise click inside D4; the stamp lands ~0.2 s later
 SILENCE_FROM = 5.2  # inside STAMP_BEAT: the music is out from here (the line ends first), the near-silence before the stamp
 # The narrator the team lead approved by ear: a Gradium Voice Design candidate, one request per sentence (<= 100
@@ -137,8 +141,9 @@ def main() -> None:
         d = a.frames / bid
         if a.desk and not any(d.glob("f*.jpg")):
             d.mkdir(parents=True, exist_ok=True)
+            crop = "crop={2}:{3}:{0}:{1},".format(*DESK_ZOOM[bid]) if bid in DESK_ZOOM else ""
             run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t0}", "-to", f"{t1}", "-i", str(a.desk), "-vf",
-                 f"fps={FPS},scale=1920:1080:flags=lanczos", "-q:v", "2", str(d / "f%05d.jpg")])
+                 f"fps={FPS},{crop}scale=1920:1080:flags=lanczos", "-q:v", "2", str(d / "f%05d.jpg")])
     d5 = a.frames / "D5"
     if a.shift_report and not any(d5.glob("f*.jpg")):
         d5.mkdir(parents=True, exist_ok=True)
@@ -186,26 +191,31 @@ def main() -> None:
 
     # 3. subtitles (burned in) at the narration's times, split into two-line cues of at most ~84 characters
     cues, n = [], 0
+    timed = []
     for bid, lid, off in beats:
         if not lid:
             continue
         start, length = starts[bid] + off, dur(vo[lid])
-        words = texts[lid][1].split()
+        sentences = re.split(r"(?<=[.!?:\"])\s+(?=[A-Z0-9$\"])", texts[lid][1])
         chunks, cur = [], ""
-        for w in words:
-            if len(cur) + len(w) + 1 > 84 and cur:
+        for sen in sentences:  # whole sentences per cue, at most ~84 characters (a long sentence gets its own cue)
+            if cur and len(cur) + len(sen) + 1 > 84:
                 chunks.append(cur)
-                cur = w
+                cur = sen
             else:
-                cur = f"{cur} {w}".strip()
+                cur = f"{cur} {sen}".strip()
         chunks.append(cur)
         total_chars = sum(len(c) for c in chunks)
-        s = start
+        s0 = start
         for c in chunks:
-            e = s + length * len(c) / total_chars
-            n += 1
-            cues.append(f"{n}\n{srt_time(s)} --> {srt_time(e + 0.25)}\n{c}\n")
-            s = e
+            e = s0 + length * len(c) / total_chars
+            timed.append([s0, e, c])
+            s0 = e
+    for i, (s0, e, c) in enumerate(timed):
+        nxt = timed[i + 1][0] if i + 1 < len(timed) else e + 1.0
+        e = min(e + 0.3, nxt - 0.05)  # linger a little, never into the next cue
+        n += 1
+        cues.append(f"{n}\n{srt_time(s0)} --> {srt_time(e)}\n{c}\n")
     srt = out / f"{name}.srt"
     srt.write_text("\n".join(cues), encoding="utf-8")
 

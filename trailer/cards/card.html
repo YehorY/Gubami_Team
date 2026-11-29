@@ -45,7 +45,9 @@
   // deterministic pseudo-random drops
   let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
   const drops = Array.from({ length: 260 }, () => ({ x: rnd() * 2200 - 140, y: rnd() * 1200, v: 900 + rnd() * 700, l: 18 + rnd() * 34, a: .05 + rnd() * .12 }));
+  const bgEl = document.getElementById("bg");
   window.setT = (t) => {
+    bgEl.style.transform = `scale(${1 + 0.008 * t})`; // a slow push-in, so a card is never a still
     g.clearRect(0, 0, c.width, c.height);
     if (q.get("lamp")) {
       const grd = g.createRadialGradient(c.width * .5, -80, 40, c.width * .5, -80, c.width * .75);

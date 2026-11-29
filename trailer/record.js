@@ -99,7 +99,7 @@ const FULL = { x: 0, y: 0, width: W, height: H };
 async function titleCard(page, dir, seconds, o) {
   await page.goto(card(o));
   const s = new Shot(page, dir);
-  await s.run(seconds, async (t) => { await page.evaluate((t) => window.setT(t), t); return o.rain ? null : "still"; });
+  await s.run(seconds, async (t) => { await page.evaluate((t) => window.setT(t), t); return null; });
 }
 
 async function openBoard(page, q) {
@@ -198,8 +198,8 @@ const BEATS = {
     const to = await page.evaluate(([e, el]) => e.scrollTop + el.getBoundingClientRect().top - e.getBoundingClientRect().top - 60, [sc, await ol.elementHandle()]);
     await s.run(2.0, async (t) => { await page.evaluate(([e, y]) => { e.scrollTop = y; }, [sc, lerp(from, to, t / 1.8)]); await cursorAt(page, -50, -50); return null; });
     const items = page.locator('section[aria-label="Case"] ol:has(li:nth-child(3))').first().locator("li");
-    const a = await items.nth(0).boundingBox(), c = await items.nth(2).boundingBox();
-    const z = zoomOn({ x: a.x, y: a.y, width: a.width, height: c.y + c.height - a.y }, 1000);
+    const a = await items.nth(0).boundingBox(), c = await items.nth(1).boundingBox();
+    const z = zoomOn({ x: a.x, y: a.y, width: a.width, height: c.y + c.height - a.y }, 900);
     await s.run(9.6, async () => "steps", (t) => lerpClip(FULL, z, t / 1.4));
   },
   // the cited ledger entry: prepared by him, approver in another man's name
