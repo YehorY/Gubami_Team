@@ -1017,3 +1017,69 @@ def test_s2_detects_stale_policy_mismatch_against_real_practice_policy_htmls(tmp
     assert warn_run.manifest["status"] == "ok"
     s2_checks = {c["name"]: c for c in json.loads((warn_run.path / "S2.summary.json").read_text())["checks"]}
     assert s2_checks["policy_files_present"]["severity"] == "warn" and not s2_checks["policy_files_present"]["ok"]
+
+    # 7. Different section heading wording on Final -> warning only (lists found headings), S2 does NOT stop!
+    reset_policies()
+    exp_p.write_text(exp_p.read_text(encoding="utf-8").replace("<h3>Second approval from</h3>", "<h3>Dual sign-off threshold</h3>"), encoding="utf-8")
+    warn_h_run = run_pipeline("final", ("S2",), cfg=final_cfg)
+    assert warn_h_run.manifest["status"] == "ok"
+    s2_h_checks = {c["name"]: c for c in json.loads((warn_h_run.path / "S2.summary.json").read_text())["checks"]}
+    assert s2_h_checks["policy_headings_recognized"]["severity"] == "warn" and not s2_h_checks["policy_headings_recognized"]["ok"]
+
+
+def test_run_loop_live_end_to_end_via_pbc_gateway(tmp_path, monkeypatch):
+    """End-to-end verification of `run_loop(..., live=True)` through the real `PbcGateway` + `s5_acquire`."""
+    import functools
+    import hashlib
+    import httpx
+    from auditclue import s5_acquire
+    from auditclue.config import Settings
+    from auditclue.pbc import PbcGateway
+
+    monkeypatch.setenv("AUDIT_CLUE_DATA_DIR", str(tmp_path))
+    monkeypatch.delenv("AUDIT_CLUE_ENV_FILE", raising=False)
+    case = tmp_path / "practice"
+    (case / "raw").mkdir(parents=True)
+    with open(S2 / "ledger.csv", "rb") as src, gzip.open(case / "raw" / "ledger.csv.gz", "wb") as dst:
+        shutil.copyfileobj(src, dst)
+    shutil.copytree(S2 / "records", case / "records")
+    (case / "state").mkdir()
+    (case / "documents").mkdir()
+    (case / "state" / "pbc.jsonl").write_text("", encoding="utf-8")
+
+    doc_html = b"<html><body><div class='fx'><div class='cell'><div class='lb'>Note</div><div class='vl'>ok</div></div></div></body></html>"
+    doc_sha = hashlib.sha256(doc_html).hexdigest()
+    sent_batches: list[list[str]] = []
+
+    def mock_api(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/pbc"):
+            ids = json.loads(request.content)["transaction_ids"]
+            sent_batches.append(ids)
+            docs = [{
+                "document_id": f"doc-live-{eid}",
+                "filename": f"journal_voucher-{eid}.html",
+                "content_type": "text/html",
+                "bytes": len(doc_html),
+                "sha256": doc_sha,
+                "download_path": f"/api/practice/documents/doc-live-{eid}",
+            } for eid in ids]
+            return httpx.Response(200, json={
+                "request_id": "r-live", "dataset": "practice", "dataset_version": "v1", "status": "ready",
+                "resolved_scope": {"sources": [], "transaction_ids": ids},
+                "documents": docs, "unavailable": [], "usage": {},
+                "metered": {"transaction_units": len(ids), "question_documents": 0},
+            })
+        return httpx.Response(200, content=doc_html, headers={"X-Content-SHA256": doc_sha})
+
+    monkeypatch.setattr(s5_acquire, "load_settings", lambda: Settings(token="tok", gemini_keys=[], base_url="https://pbc.test"))
+    monkeypatch.setattr(s5_acquire, "PbcGateway", functools.partial(PbcGateway, transport=httpx.MockTransport(mock_api)))
+
+    base_cfg = load_case_config("practice", S2 / "case.toml")
+    live_cfg = base_cfg.model_copy(update={"acquire": {**base_cfg.acquire, "unit_cap": 4, "total_unit_cap": 4}})
+    loop_run, history = run_loop("practice", rounds=5, batch_size=2, max_dry_rounds=3, cfg=live_cfg, live=True)
+    assert loop_run.manifest["status"] == "ok"
+    summary = json.loads((loop_run.path / "loop.summary.json").read_text())
+    assert summary["total_units_spent"] == 4
+    assert summary["stop_reason"] == "budget_cap"
+    assert len(sent_batches) == 4  # 4 unique entries bought 1 per call, downloaded, parsed in S6, verified in S7!
+    assert (case / "state" / "pbc.jsonl").is_file()

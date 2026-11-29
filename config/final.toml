@@ -291,15 +291,15 @@ asset_account_like = "%FIXED ASSET%"
 repair_account_like = "%REPAIRS%"
 invoice_patterns = ["ap_invoice"]
 
-# --- Prioritization & Marginal-ROI Stopping (S4) -------------------------------------------------------
+# --- Prioritization & Marginal-ROI Stopping (S4) — Scaled for Final (20 culprits) ----------------------
 [prioritize]
 method = "hybrid_topsis_wpm"
 link_bonus = 0.25
 declared_factor = 0.5
 plan_size = 10
-horizon = 35
-stop_floor = 0.12             # marginal-EV floor: cut bottom tail while preserving 3-4pt wire/ghost-payroll leads
-max_dry_units = 15            # batch-size invariant dry-stop floor (requires >=15 consecutive dry units before halting)
+horizon = 120                 # scaled for 20 culprits across a larger ledger (practice used 35-45 for 6 culprits)
+stop_floor = 0.10             # marginal-EV floor: cut bottom tail while preserving 3-4pt wire/ghost-payroll leads
+max_dry_units = 25            # batch-size invariant dry-stop floor (requires >=25 consecutive dry units before halting)
 dynamic_reliability = true
 reliability_prior = 2.0
 min_reliability = 0.35
@@ -311,7 +311,7 @@ max_entries_per_subject_gap = 2
 max_entries_per_actor_group = 1
 max_entries_per_actor_group_confirmed = 3
 profile_followups = true
-max_profile_followups_per_plan = 2
+max_profile_followups_per_plan = 4
 [prioritize.weights]
 points = 1.5
 exposure = 1.0
@@ -321,10 +321,10 @@ sources = 1.0
 rules = 1.0
 declared = 1.0
 
-# --- Acquisition & Hard Budget Ceiling (S5) ------------------------------------------------------------
+# --- Acquisition & Hard Budget Ceiling (S5) — Scaled for 20 culprits (~180-220 units) ------------------
 [acquire]
-unit_cap = 45                 # max PBC units per single `loop` / `run` invocation
-total_unit_cap = 50           # hard cumulative PBC unit ceiling across ALL runs on `final` (prevents exponential tail spend)
+unit_cap = 180                # max PBC units per single `loop` / `run` invocation (~9 units/culprit across 20 culprits)
+total_unit_cap = 220          # hard cumulative PBC unit ceiling across ALL runs on `final`
 allow_final = false           # flip to true ONLY on Sunday after S0,S1,S2 policy check passes
 
 [read]

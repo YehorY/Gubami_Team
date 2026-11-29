@@ -102,8 +102,8 @@ def _record_round_stage(
 def run_loop(
     dataset: str,
     *,
-    rounds: int = 3,
-    batch_size: int = 5,
+    rounds: int = 20,
+    batch_size: int = 10,
     max_dry_rounds: int = 3,
     cfg: CaseConfig | None = None,
     live: bool = False,

@@ -449,6 +449,7 @@ def _verify_policies_against_records(cfg: CaseConfig, checks: CheckList) -> None
     """
     mismatches = []
     missing_files = []
+    unknown_headings = []
     rec_root = case_dir(cfg.dataset) / "records"
     if (rec_root / "policy").is_dir():
         for key, entry in (cfg.policies or {}).items():
@@ -464,7 +465,7 @@ def _verify_policies_against_records(cfg: CaseConfig, checks: CheckList) -> None
             hint = POLICY_SECTION_HINTS.get(key, key.replace("_", " ").lower())
             matched_passages = [body for h, body in sections.items() if hint in h]
             if not matched_passages:
-                mismatches.append(f"{key}: section matching {hint!r} not found in {rel}")
+                unknown_headings.append(f"{key}: section matching {hint!r} not found in {rel} (found: {sorted(sections)[:6]})")
                 continue
             passage = " ".join(matched_passages)
             val = entry.value if hasattr(entry, "value") else entry.get("value")
@@ -486,6 +487,7 @@ def _verify_policies_against_records(cfg: CaseConfig, checks: CheckList) -> None
                 if "on shipment" not in passage:
                     mismatches.append(f"{key}='yes' ('on shipment') does not match {rel} ({passage!r})")
     checks.warn("policy_files_present", not missing_files, "; ".join(missing_files), missing_files)
+    checks.warn("policy_headings_recognized", not unknown_headings, "; ".join(unknown_headings), unknown_headings)
     checks.error("policies_match_records", not mismatches, "; ".join(mismatches), mismatches)
 
 
