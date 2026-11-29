@@ -443,8 +443,21 @@ def _day_text(value) -> str:
 
 
 def _join(items: Iterable[str]) -> str:
-    items = [i for i in dict.fromkeys(items) if i]
+    items = _distinct(items)
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1] if items else ""
+
+
+def _distinct(items: Iterable[str]) -> list[str]:
+    """Task 74: each name once, first seen kept: "X (supplier-1)" and a later "X" are one; two ids are two people."""
+    out: list[tuple[str, str, str]] = []
+    for item in items:
+        if not item:
+            continue
+        m = re.fullmatch(rf"(?P<name>.+?)\s*\((?P<id>{PARTY_ID})\)\s*", item)
+        name, ident = " ".join((m.group("name") if m else item).split()).casefold(), m.group("id") if m else ""
+        if not any(n == name and (i == ident or not i or not ident) for _, n, i in out):
+            out.append((item, name, ident))
+    return [item for item, _, _ in out]
 
 
 def _days(values: Iterable[str]) -> str:
@@ -481,6 +494,17 @@ def _money(value) -> str:
         return f"{number:,.2f}" if number.is_finite() else str(value or "").strip()
     except (InvalidOperation, ValueError):
         return str(value or "").strip()
+
+
+def _decimal(value):
+    """Task 74: a number as written ('31,014.83'), or None."""
+    from decimal import Decimal, InvalidOperation
+
+    try:
+        number = Decimal(str(value).replace(",", "").strip())
+    except (InvalidOperation, ValueError):
+        return None
+    return number if number.is_finite() else None
 
 
 def _addr(value) -> str:
@@ -1785,7 +1809,38 @@ class _Story:
                 return ""
             return f"logged the delivery on {_many('order', len(refs))} {_join(refs)} for stores" + \
                 (f" on {days}" if days else "")
+        within = re.fullmatch(r"approved within (?P<where>.+) \((?P<limit>no limit|[\d,]+(?:\.\d+)?)\)", reason.strip())
+        if within:  # task 74: only for the entries of this text the person approved, each amount within the limit
+            approved = self.approved_entries(pid)
+            limit = None if within.group("limit") == "no limit" else _decimal(within.group("limit"))
+            if not approved or (limit is None and within.group("limit") != "no limit"):
+                return ""
+            for entry in approved:
+                amounts = self.entry_amounts(entry)
+                if not amounts or (limit is not None and max(amounts) > limit):
+                    return ""
+            return f"approved the {_many('entry', len(approved))} {_join(approved)} within {within.group('where')} " \
+                   f"({within.group('limit')})"
         return reason
+
+    def approved_entries(self, pid: str) -> list[str]:
+        """Task 74: the entries of this text `pid` approved, by a held approval or the ledger's approver."""
+        held = {e for fs in self.held.values() for f in fs if f.kind == "approved_by" and f.person_id == pid
+                for e in f.entry_ids}
+        rows = self.ledger.rows(self.entries) if self.ledger is not None else {}
+        return [e for e in self.entries if e in held or str((rows.get(e) or {}).get("approver_id") or "") == pid]
+
+    def entry_amounts(self, entry: str) -> list:
+        """Task 74: every amount of the entry its held documents (amount labels as the examination reads them, never a
+        contract value or a limit) and its ledger line give (none: nothing to compare)."""
+        from auditclue.accomplices import AMOUNT_LABEL, LIMIT_LABEL
+
+        values = [f.value for fs in self.held.values() for f in fs if f.kind == "amount" and entry in f.entry_ids
+                  and not f.details and AMOUNT_LABEL.search(f.label or "") and not LIMIT_LABEL.search(f.label or "")
+                  and f.doc_kind != "personnel_file"]
+        row = (self.ledger.rows([entry]).get(entry) if self.ledger is not None else None) or {}
+        values.append(row.get("amount"))
+        return [abs(v) for v in map(_decimal, values) if v is not None]
 
     def verdicts(self, around: list[CaseFile] = ()) -> dict[str, dict] | None:
         """Task 37 (`auditclue.accomplices`): person -> the strictest verdict of the pair examination on these cases

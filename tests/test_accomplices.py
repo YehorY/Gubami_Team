@@ -418,7 +418,8 @@ def test_not_to_blame_lists_only_people_cleared_with_their_documented_reason():
         assert not re.search(rf"(?:^|\. ){re.escape(NAMES[pid][0])} ", blame.strip()), blame  # task 63: "Name did ..."
     assert "Tess A. Varden" not in blame
     assert "keyed the entries as their job" not in blame and "ordinary chain" not in blame
-    assert f"Basil K. Thorne approved within the authority matrix limit for Finance manager" in blame  # task 63
+    assert f"Basil K. Thorne approved the entry {INV1} within the authority matrix limit for Finance manager" \
+        in blame  # task 63; task 74: the entries they approved
     assert f"Rhea M. Colder: the stores log confirms the receipt [d-gr3]." in blame
     assert (f"Mara J. Quell: their name is on the approval, but the change log shows Wren P. Halvard "
             "recorded it [d-jv, d-jvch].") in blame
@@ -534,3 +535,44 @@ def test_a_record_change_on_the_record_owners_written_request_is_cleared():
     v = verdicts(of(build(facts)[0], MGR))[BOSS]
     assert v["classification"] == "cleared"
     assert v["reason"] == f"acted on Wren P. Halvard ({MGR})'s written request of 2025-03-05"
+
+
+# ---------------------------------------------------------------- task 74: "approved within" only for own approvals
+
+
+def test_task74_approved_within_names_only_the_entries_the_person_approved():
+    """Basil approved INV1 (4,800.00) only; the sentence names that entry, never every entry of the text."""
+    cases, facts = build()
+    blame = primary_text(cases, facts).split("Not to blame:", 1)[1]
+    assert (f"Basil K. Thorne approved the entry {INV1} within the authority matrix limit for Finance manager "
+            "(25,000.00) [d-apr1].") in blame, blame
+    assert "Basil K. Thorne approved within" not in blame
+
+
+def test_task74_approved_within_is_dropped_when_an_own_approval_is_above_the_stated_limit():
+    """The clearing reason says a limit (1,000.00) that the approved entry's own amount (4,800.00) exceeds: the
+    sentence is left out, never a vaguer claim."""
+    cases, facts = build()
+    primary = of(cases, MGR)
+    for row in primary.accomplices:
+        if row["person_id"] == APPR:
+            row["reason"] = "approved within the authority matrix limit for Finance manager (1,000.00)"
+    blame = primary_text(cases, facts).split("Not to blame:", 1)[1]
+    assert "Basil K. Thorne" not in blame, blame
+
+
+def test_task74_approved_within_is_dropped_when_the_person_approved_no_entry_of_the_text():
+    cases, facts = build()
+    facts = [f for f in facts if not (f.kind == "approved_by" and f.person_id == APPR)]
+    blame = primary_text(cases, facts).split("Not to blame:", 1)[1]
+    assert "Basil K. Thorne approved" not in blame, blame
+
+
+def test_task74_a_name_is_listed_once_with_or_without_its_id():
+    assert accuse._join(["Vexford Security LLC (supplier-00023)", "Yarview Consulting Ltd (supplier-00021)",
+                         "Vexford Security LLC"]) == \
+        "Vexford Security LLC (supplier-00023) and Yarview Consulting Ltd (supplier-00021)"
+    assert accuse._join(["Vexford Security LLC", "Vexford  Security LLC (supplier-00023)"]) == "Vexford Security LLC"
+    assert accuse._join(["Ann B. Cole (p-00001)", "Ann B. Cole (p-00002)"]) == \
+        "Ann B. Cole (p-00001) and Ann B. Cole (p-00002)"  # two people of one name stay two
+    assert accuse._join(["GJ-1", "GJ-2", "GJ-1"]) == "GJ-1 and GJ-2"
