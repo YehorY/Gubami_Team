@@ -234,20 +234,20 @@ const SHORT: Record<LampKey, string> = {
   words: "the exact words",
 };
 
-/** The protocol slip for an early stamp: numbered, plain, names what is unread. */
+/** The review exception for an early stamp: numbered, plain, names what is unread. */
 export function slipText(number: number, lock: Lock): string {
   const n = String(number).padStart(2, "0");
   if (lock.missing.length) {
     const list = lock.missing.map((k) => SHORT[k]);
-    return `Slip ${n}: ${list.join(" and ")} ${list.length > 1 ? "have" : "has"} no document in this file. Hold it for the board.`;
+    return `Exception ${n}: ${list.join(" and ")} ${list.length > 1 ? "have" : "has"} no document in this file. Hold it for the board.`;
   }
   if (lock.dark.length) {
     const list = lock.dark.map((k) => SHORT[k]);
     const words = list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0];
-    return `Slip ${n}: you have not read ${words}. Nobody gets stamped on a hunch.`;
+    return `Exception ${n}: you have not read ${words}. Nobody gets stamped on a hunch.`;
   }
   const k = lock.unticked.length;
-  return `Slip ${n}: ${k} review note${k === 1 ? "" : "s"} not ticked. Read the note, then tick it.`;
+  return `Exception ${n}: ${k} review note${k === 1 ? "" : "s"} not ticked. Read the note, then tick it.`;
 }
 
 /** An early stamp: counted, and the slip it earns. A stamp on an unlocked file is no slip. */

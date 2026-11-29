@@ -102,15 +102,15 @@ describe("slips", () => {
     const lock = lockState(progressOf(s, f), [], exs);
     const r = tryStamp(s, lock);
     expect(r.shift.slips).toBe(1);
-    expect(r.slip).toBe("Slip 01: you have not read EX-2. Nobody gets stamped on a hunch.");
+    expect(r.slip).toBe("Exception 01: you have not read EX-2. Nobody gets stamped on a hunch.");
     const r2 = tryStamp(r.shift, lock);
-    expect(r2.slip).toMatch(/^Slip 02/);
+    expect(r2.slip).toMatch(/^Exception 02/);
     const open = tryStamp(r2.shift, { locked: false, dark: [], unticked: [], missing: [] });
     expect(open).toEqual({ shift: r2.shift, slip: null });
   });
   it("lists several dark lamps", () => {
     expect(slipText(3, { locked: true, dark: ["ex1", "blame", "words"], unticked: [], missing: [] })).toBe(
-      "Slip 03: you have not read EX-1, who is not to blame and the exact words. Nobody gets stamped on a hunch.",
+      "Exception 03: you have not read EX-1, who is not to blame and the exact words. Nobody gets stamped on a hunch.",
     );
   });
 });

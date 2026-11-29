@@ -343,7 +343,7 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
         <span className="desk-chip">FILES ON THE DESK {stack.length}</span>
         <span className="desk-chip">CLOSED {tray.length}</span>
         <span className="desk-chip" title="Units your partner has spent of the cap">
-          UNITS {units} / {cap}
+          UNITS SPENT {units} / {cap}
         </span>
         <span className="flex-1" />
         <button
@@ -475,7 +475,10 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
                         {notes.length} review note{notes.length === 1 ? "" : "s"} to tick under the exact words.
                       </div>
                     )}
-                    <p className="desk-muted">A lamp lights once its sheet has been open for {INSPECT_MS / 1000} seconds.</p>
+                    <p className="desk-muted">
+                      A lamp records that its sheet was open for at least {INSPECT_MS / 1000} seconds. It does not prove the sheet
+                      was read: that is on you.
+                    </p>
                   </div>
                 )}
                 {tab && tab !== "blame" && tab !== "words" && (
@@ -502,9 +505,9 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
                 )}
                 {slip && (
                   <div key={slip.n} role="status" className="desk-slip" onAnimationEnd={undefined}>
-                    <span className="desk-slip-head">PROTOCOL SLIP</span>
+                    <span className="desk-slip-head">REVIEW EXCEPTION</span>
                     <span>{slip.text}</span>
-                    <button type="button" className="desk-slip-x" onClick={() => setSlip(null)} aria-label="Dismiss the slip">
+                    <button type="button" className="desk-slip-x" onClick={() => setSlip(null)} aria-label="Dismiss the exception">
                       ×
                     </button>
                   </div>
@@ -528,10 +531,15 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
                   )}
                 </div>
                 <span className="flex-1" />
-                <Link href={boardHref(f!.hypothesis_id)} className="desk-hold">
+                <Link href={boardHref(f!.hypothesis_id)} className="desk-hold" title="Reject, withdraw and promotion decisions stay on the board">
                   Hold for the board
+                  <span>reject · withdraw · promote</span>
                 </Link>
-                <button type="button" className="desk-stamp-grey" onClick={notYet} disabled={!!stamped || backend.readOnly}>
+                <button
+                  type="button"
+                  className="desk-stamp-grey"
+                  title="Back to the bottom of the stack; nothing changes on the server"
+                  onClick={notYet} disabled={!!stamped || backend.readOnly}>
                   NOT YET <kbd>N</kbd>
                 </button>
                 <button
@@ -590,6 +598,12 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
         )}
 
         {viewer && <DocViewer snapshot={snapshot} backend={backend} target={viewer.target} onClose={() => setViewer(null)} />}
+        {viewer?.lamp && progress && (
+          <div className={`desk-viewer-lamp ${progress.lamps[viewer.lamp] ? "is-lit" : ""}`} aria-live="polite">
+            <i />
+            {LAMP_LABEL[viewer.lamp]} · {progress.lamps[viewer.lamp] ? "inspected" : "inspecting…"} · Esc to put it down
+          </div>
+        )}
       </div>
 
       {stamping && f && current && (
@@ -605,7 +619,7 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
           onTextChanged={() => setTab(null)}
         />
       )}
-      {report && <ShiftReportCard report={rep} dataset={snapshot.dataset} onClose={() => setReport(false)} />}
+      {report && <ShiftReportCard report={rep} dataset={snapshot.dataset} profile={snapshot.profile} onClose={() => setReport(false)} />}
     </div>
   );
 }
@@ -753,39 +767,56 @@ function AutoBriefing(props: { backend: Backend; hypothesisId: string; openSourc
   );
 }
 
-function ShiftReportCard({ report, dataset, onClose }: { report: ReturnType<typeof shiftReport>; dataset: string; onClose: () => void }) {
+function ShiftReportCard({
+  report,
+  dataset,
+  profile,
+  onClose,
+}: {
+  report: ReturnType<typeof shiftReport>;
+  dataset: string;
+  profile: string;
+  onClose: () => void;
+}) {
   useEffect(() => {
     const on = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     window.addEventListener("keydown", on);
     return () => window.removeEventListener("keydown", on);
   }, [onClose]);
+  const tiles: [string, string][] = [
+    ["Files closed", String(report.closed)],
+    ["Average review time", report.secondsPerFile == null ? "—" : clockText(report.secondsPerFile)],
+    ["Sheets inspected", String(report.inspected)],
+    ["Review exceptions", String(report.slips)],
+    ["Units your partner spent", String(report.units)],
+    ["Units per closed file", report.unitsPerClosed == null ? "—" : String(report.unitsPerClosed)],
+  ];
   return (
     <div role="dialog" aria-modal="true" aria-label="Shift report" className="desk-scrim" onClick={onClose}>
       <div className="desk-report" onClick={(e) => e.stopPropagation()} data-testid="shift-report">
         <div className="desk-report-head">
           <span>SHIFT REPORT</span>
-          <span className="font-mono">{dataset}</span>
+          <span className="desk-report-sub">
+            {dataset} · this shift
+          </span>
         </div>
-        <dl>
-          <dt>Files closed</dt>
-          <dd>{report.closed}</dd>
-          <dt>Time per file</dt>
-          <dd>
-            {report.secondsPerFile == null ? "—" : clockText(report.secondsPerFile)}
-            {report.timesSeconds.length > 1 && <span className="desk-muted"> ({report.timesSeconds.map(clockText).join(", ")})</span>}
-          </dd>
-          <dt>Sheets inspected</dt>
-          <dd>{report.inspected}</dd>
-          <dt>Protocol slips</dt>
-          <dd>{report.slips}</dd>
-          <dt>Units your partner spent</dt>
-          <dd>{report.units}</dd>
-          <dt>Units per closed file</dt>
-          <dd>{report.unitsPerClosed ?? "—"}</dd>
-          <dt>Wrongful stamps</dt>
-          <dd>{report.wrongful}</dd>
-        </dl>
-        <p className="desk-muted">Every stamp above went through approval, a one-time code and an authorisation on the server.</p>
+        <div className="desk-report-grid">
+          {tiles.map(([label, value]) => (
+            <div key={label} className="desk-report-tile">
+              <span className="desk-report-value">{value}</span>
+              <span className="desk-report-label">{label}</span>
+            </div>
+          ))}
+        </div>
+        <div className="desk-report-wrongful">
+          <span className="desk-report-label">Wrongful stamps</span>
+          <span>{report.wrongful}</span>
+        </div>
+        <p className="desk-muted">
+          Each closed file was approved on its exact text, confirmed with a one-time code
+          {profile === "final" ? "" : " (offline in practice: not a second factor)"} and authorised on the server. Nothing was
+          sent from the desk; your partner sends it.
+        </p>
         <button type="button" className="desk-btn-quiet" onClick={onClose}>
           Back to the desk
         </button>
