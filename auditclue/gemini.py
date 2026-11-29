@@ -102,12 +102,14 @@ class GeminiClient:
                 self._clients[index] = self._factory(self._keys[index])
             return self._clients[index]
 
-    def extract(self, parts: list, schema: type[BaseModel], *, model: str | None = None) -> BaseModel:
+    def extract(self, parts: list, schema: type[BaseModel], *, model: str | None = None,
+                system_instruction: str | None = None) -> BaseModel:
+        """`system_instruction` replaces SYSTEM_PROMPT (task 65: the case briefing, which explains and never decides)."""
         from google.genai import types
 
         contents = [self._part(part, types) for part in parts]
         config = types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
+            system_instruction=system_instruction or SYSTEM_PROMPT,
             response_mime_type="application/json",
             response_schema=schema,
             temperature=0.0,

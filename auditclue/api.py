@@ -956,6 +956,7 @@ def create_app(
     research_llm: Any = None,
     research_interval_s: float = RESEARCH_INTERVAL_S,
     research_max_searches: int = RESEARCH_MAX_SEARCHES,
+    briefing_llm: Any = None,
 ) -> FastAPI:
     """The API over `run_dir` (snapshot.json, run.jsonl). `records_dir` / `documents_dir` default to
     `run_dir/records` / `run_dir/documents`; the approvals file to `default_approvals_path`, and it
@@ -1550,6 +1551,17 @@ def create_app(
                              "results": results, "summary": summary_of(description, results),
                              "notice": RESEARCH_NOTICE})
 
+    # -- task 65: "Brief me" (GET /cases/{id}/briefing, POST /cases/{id}/ask); reads only, records nothing
+    def served_snapshot() -> dict[str, Any]:
+        snap = snapshot()
+        rows, bad = store.read()
+        data = dump_snapshot(snap)
+        data["findings"] = [finding_view(f, _State(rows, snap.run_id) if bad is None else None) for f in snap.findings]
+        return data
+
+    from auditclue.briefing import install_routes as install_briefing_routes
+
+    install_briefing_routes(app, served_snapshot, run_dir, documents_dir, settings, briefing_llm, clock, ApiError)
     return app
 
 
