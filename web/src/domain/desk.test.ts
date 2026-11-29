@@ -12,6 +12,9 @@ import {
   newShift,
   parseShift,
   progressOf,
+  pulledSlips,
+  queuedSlips,
+  tierWords,
   recordClosed,
   shiftReport,
   slipText,
@@ -160,5 +163,30 @@ describe("shift report", () => {
     expect(parseShift("{bad", 7, 3)).toMatchObject({ startedAt: 7, startUnits: 3, slips: 0 });
     const s = lightLamp(newShift(1, 2), f, "ex1", 5000);
     expect(progressOf(parseShift(JSON.stringify(s), 9, 9), f).lamps.ex1).toBe(true);
+  });
+});
+
+describe("the partner's tray", () => {
+  it("queued slips come from the plan, in order, with tiers in plain words", () => {
+    const q = queuedSlips([
+      { entry_id: "GJ-1", tier: "T1", why: "two signals" },
+      { entry_id: "GJ-2", tier: "T_COVER", why: "blind" },
+    ]);
+    expect(q.map((s) => s.entryId)).toEqual(["GJ-1", "GJ-2"]);
+    expect(tierWords("T1")).toBe("where two signals meet");
+    expect(tierWords("X_Y")).toBe("X Y");
+    expect(queuedSlips(null)).toEqual([]);
+  });
+  it("pulled slips are the last bought requests, newest first, with what came back", () => {
+    const s = createMockSnapshot();
+    s.requests = [
+      { request_id: "R-1", api_request_id: null, step: 1, entry_ids: ["E1"], hypothesis_ids: [], selection_reason: "a", units: 1, charged: true, cache_hit: false, is_control: false },
+      { request_id: "R-2", api_request_id: null, step: 2, entry_ids: ["E2"], hypothesis_ids: [], selection_reason: "b", units: 1, charged: true, cache_hit: false, is_control: false },
+    ];
+    s.documents = [{ document_id: "doc-00000000000000000001", request_id: "R-2", entry_id: "E2", filename: "doc-00000000000000000001__invoice-7.html", content_type: "text/html", status: "served" }];
+    const p = pulledSlips(s);
+    expect(p[0].requestId).toBe("R-2");
+    expect(p[0].returned).toEqual([{ documentId: "doc-00000000000000000001", label: "invoice-7.html", status: "served" }]);
+    expect(p[1].returned).toEqual([]);
   });
 });

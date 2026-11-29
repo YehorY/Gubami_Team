@@ -21,7 +21,10 @@ import {
   parseShift,
   partnerLine,
   progressOf,
+  pulledSlips,
+  queuedSlips,
   recordClosed,
+  tierWords,
   shiftReport,
   startFile,
   toggleNote,
@@ -31,7 +34,7 @@ import {
   type LampKey,
   type Shift,
 } from "@/domain/desk";
-import { countdown } from "@/domain/operator";
+import { countdown, nextBatch, type OperatorStatus } from "@/domain/operator";
 import { findNode, money, sendNote } from "@/domain/view";
 import { Briefing } from "../Briefing";
 import { DocViewer } from "../DocViewer";
@@ -101,6 +104,7 @@ function Desk({ backendSearch }: { backendSearch: string }) {
       backend={backend}
       snapshot={data.snapshot}
       units={units}
+      operator={operator}
       cap={operator?.units?.cap ?? data.snapshot.budget.cap}
       error={error}
       reload={reload}
@@ -112,6 +116,7 @@ function Desk({ backendSearch }: { backendSearch: string }) {
 interface TableProps {
   backend: Backend;
   snapshot: Snapshot;
+  operator: OperatorStatus | null;
   units: number;
   cap: number;
   error: string | null;
@@ -119,7 +124,7 @@ interface TableProps {
   backendSearch: string;
 }
 
-function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch }: TableProps) {
+function DeskTable({ backend, snapshot, operator, units, cap, error, reload, backendSearch }: TableProps) {
   const now = useNow();
   const [shift, setShiftState] = useState<Shift>(() => parseShift(storage.get(SHIFT_KEY), Date.now(), units));
   const setShift = useCallback((next: (s: Shift) => Shift) => {
@@ -574,15 +579,19 @@ function DeskTable({ backend, snapshot, units, cap, error, reload, backendSearch
 
         {/* House rules and the closed tray */}
         <aside className="desk-side">
-          <section className={`desk-rules ${rules ? "is-on" : ""}`} aria-label="House rules">
+          <section
+            className={`desk-rules ${rules ? "is-on" : ""}`}
+            aria-label="House rules"
+            title="These are the review rules of the board, kept as the rules of the desk."
+          >
             <div className="desk-label">House rules (?)</div>
             <ol>
               <li>No stamp without all three: contradiction, gain, knowledge.</li>
               <li>Read who is not to blame.</li>
               <li>Your phone decides: no code, no accusation.</li>
             </ol>
-            <p>These are the review rules of the board, kept as the rules of the desk.</p>
           </section>
+          <PartnerTray snapshot={snapshot} operator={operator} />
           <section className="desk-tray" aria-label="Closed tray">
             <div className="desk-label">Closed tray</div>
             {tray.length === 0 && <p className="desk-empty">Nothing stamped yet tonight.</p>}
@@ -835,5 +844,42 @@ function ShiftReportCard({
         </button>
       </div>
     </div>
+  );
+}
+
+/** The partner's tray: what the loop will buy next (each one unit, each with its reason) and what it pulled. */
+function PartnerTray({ snapshot, operator }: { snapshot: Snapshot; operator: OperatorStatus | null }) {
+  const queued = queuedSlips(nextBatch(snapshot, operator), 4);
+  const pulled = pulledSlips(snapshot, 3);
+  return (
+    <section className="desk-ptray" aria-label="Your partner's tray" data-testid="partner-tray">
+      <div className="desk-label">Your partner&apos;s tray</div>
+      {queued.length === 0 && <p className="desk-empty">Nothing queued. Your partner buys nothing without a reason.</p>}
+      {queued.map((q) => (
+        <div key={`q-${q.entryId}`} className="desk-pslip">
+          <div className="desk-pslip-top">
+            <span className="font-mono">{q.entryId}</span>
+            <span className="desk-pslip-unit">1 unit</span>
+          </div>
+          <div className="desk-pslip-tier">{tierWords(q.tier)}</div>
+          <div className="desk-pslip-why">{q.why}</div>
+        </div>
+      ))}
+      {pulled.map((p) => (
+        <div key={p.requestId} className="desk-pslip is-pulled">
+          <span className="desk-pslip-stamp">PULLED</span>
+          <div className="desk-pslip-top">
+            <span className="font-mono">{p.entryIds.join(", ")}</span>
+            <span className="desk-pslip-unit">
+              {p.units} unit{p.units === 1 ? "" : "s"}
+            </span>
+          </div>
+          <div className="desk-pslip-why">{p.reason}</div>
+          <div className="desk-pslip-back">
+            {p.returned.length ? p.returned.map((r) => `${r.label} (${r.status.replaceAll("_", " ")})`).join(" · ") : "nothing came back"}
+          </div>
+        </div>
+      ))}
+    </section>
   );
 }

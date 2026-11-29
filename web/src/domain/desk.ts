@@ -331,3 +331,59 @@ export function partnerLine(snapshot: Snapshot): string {
   const last = notes[notes.length - 1];
   return last ? last.text : "out pulling files; no note on the desk yet.";
 }
+
+// ---- the partner's tray (task 69 addition A): requests before and after they are bought ----
+
+/** The loop's tiers in plain words (auditclue/selector.py TIER_NAMES; MANUAL: asked by a human). */
+export const TIER_WORDS: Record<string, string> = {
+  T1: "where two signals meet",
+  T2: "one strong signal",
+  T3: "closing a gap in a case",
+  T4: "payee sweep",
+  T5: "remaining single signals",
+  T_COVER: "a blind look for coverage",
+  MANUAL: "asked by a person",
+};
+
+export const tierWords = (tier: string | null | undefined) => (tier ? (TIER_WORDS[tier] ?? tier.replaceAll("_", " ")) : "");
+
+export interface QueuedSlip {
+  entryId: string;
+  tier: string;
+  why: string;
+}
+
+export interface PulledSlip {
+  requestId: string;
+  entryIds: string[];
+  reason: string;
+  units: number;
+  /** What came back: one line per document (file name and status), or none. */
+  returned: { documentId: string | null; label: string; status: string }[];
+}
+
+/** The next planned requests, before they are bought (the loop's plan; each is one unit). */
+export function queuedSlips(plan: readonly { entry_id: string; tier: string; why: string }[] | null | undefined, limit = 6): QueuedSlip[] {
+  return (plan ?? []).slice(0, limit).map((p) => ({ entryId: p.entry_id, tier: p.tier, why: p.why }));
+}
+
+/** The last bought requests, newest first, with the documents each returned. */
+export function pulledSlips(snapshot: Snapshot, limit = 4): PulledSlip[] {
+  const requests = [...(snapshot.requests ?? [])].filter((r) => r.charged || r.units > 0);
+  return requests
+    .slice(-limit)
+    .reverse()
+    .map((r) => ({
+      requestId: r.request_id,
+      entryIds: r.entry_ids,
+      reason: r.selection_reason,
+      units: r.units,
+      returned: snapshot.documents
+        .filter((d) => d.request_id === r.request_id)
+        .map((d) => ({
+          documentId: d.document_id,
+          label: (d.filename ?? d.document_id ?? "document").replace(/^doc-[0-9a-f]{20}__/, ""),
+          status: d.status,
+        })),
+    }));
+}

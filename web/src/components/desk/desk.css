@@ -564,9 +564,9 @@
 
 /* Side: rules and the closed tray */
 .desk-side {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1.25fr) minmax(0, 1fr) auto;
+  gap: 10px;
   min-height: 0;
   padding: 12px 14px;
   border-left: 1px solid var(--d-line);
@@ -595,7 +595,7 @@
   outline: 3px solid var(--d-lamp-on);
 }
 .desk-tray {
-  flex: 1;
+  min-height: 0;
   min-height: 0;
   overflow-y: auto;
   display: flex;
@@ -931,4 +931,68 @@
   background: #fbe3dc;
   font-weight: 600;
   font-size: 0.9375rem;
+}
+
+/* The partner's tray: request slips before (queued) and after (pulled) they are bought. */
+.desk-ptray {
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.desk-pslip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 5px 8px 6px;
+  background: #f4f1e8;
+  color: var(--d-paper-ink);
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  border-top: 3px solid #8a9a9c;
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.4);
+}
+.desk-pslip-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+}
+.desk-pslip-unit {
+  flex: none;
+  font-family: var(--font-mono);
+  font-weight: 400;
+}
+.desk-pslip-tier {
+  font-style: italic;
+  color: var(--d-paper-ink2);
+}
+.desk-pslip-why,
+.desk-pslip-back {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.desk-pslip.is-pulled {
+  border-top-color: #3f6b5a;
+  background: #eceee6;
+}
+.desk-pslip-back {
+  color: #2f5a4a;
+}
+.desk-pslip-stamp {
+  align-self: flex-start;
+  margin-bottom: 2px;
+  font-family: Georgia, "Liberation Serif", serif;
+  font-weight: 900;
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: #3f6b5a;
+  border: 2px solid #3f6b5a;
+  padding: 0 4px;
+  transform: rotate(-8deg);
+  opacity: 0.85;
 }
