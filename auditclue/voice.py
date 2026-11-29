@@ -41,7 +41,9 @@ VOICES = {"marlowe": "Bla6SbVMczYnOhfK", "warren": "2rvLkgYrTjtRKncj", "lydia": 
 FORMATS = {"wav": "audio/wav", "opus": "audio/ogg"}
 CHUNK_CHARS = 1400  # under the free plan's 1,500 characters per session
 MAX_CALLS = 200
-TIMEOUT_S = 45.0
+TIMEOUT_S = 45.0  # read: a 1,400-character synthesis took 31 s live; connecting gets CONNECT_S
+CONNECT_S = 5.0
+FAIL_PAUSE_S = 30.0  # after a failure, no call to Gradium for this long (a hanging Gradium never stalls review)
 VOICE_DIR = "voice"
 CALLS_LOG = "calls.jsonl"
 SAID_LOG = "said.jsonl"
@@ -157,7 +159,7 @@ ACCOUNT_ID = re.compile(r"(?:\baccount\s+)?\bACCT-[\dA-Z-]*(\d{4})(?![\w-])", re
 MONTH_ABBR = re.compile(r"\b(Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.?(?=[\s\d–-]|$)")
 PAREN_ID = re.compile(r"\s*\(\s*(?:p-\d{3,}|[HF]-\d{2,}|doc-[0-9a-f]{20})\s*\)")
 OTHER_ID = re.compile(r"\b(?:[HF]-\d{2,}|A-[0-9a-f]{10}|ev-[\w-]+|R-[\w-]+)\b")
-LONG_DIGITS = re.compile(r"\b(?:employee (?:no\.?|number) )?\d{5,}\b")
+EMPLOYEE_NO = re.compile(r"\bemployee (?:no\.?|number|#) ?(\d{4,})\b", re.IGNORECASE)
 BRACKETS = re.compile(r"\s*\[[^\]]*\]")
 EMPTY_PARENS = re.compile(r"\s*\(\s*[,;]?\s*\)")
 TAG = re.compile(r"<[^>]*>")
@@ -177,30 +179,55 @@ def _plain_number(raw: str) -> str:
     return number_words(int(clean))
 
 
+def _date_or_text(m: re.Match, year: int, month: int, day: int) -> str:
+    """A date in words; an impossible date (2025-13-45) is left as written, never a crash."""
+    try:
+        import datetime as _dt
+
+        _dt.date(year, month, day)
+    except ValueError:
+        return m.group(0)
+    return date_words(year, month, day)
+
+
+def _digits(s: str) -> str:
+    return " ".join(_ONES[int(c)] for c in s)
+
+
 def ear_text(text: str, *, currency: str | None = "USD", names: dict[str, str] | None = None) -> str:
-    """One piece of text, ready to be spoken: no tags, no bracketed citations, no ids, amounts and dates in words."""
+    """One piece of text, ready to be spoken: no tags, no bracketed citations, no ids, amounts and dates in words.
+
+    Ids are set aside first (replaced by digit-free placeholders holding their spoken form), so no id rule can touch
+    an amount, and no number rule can touch an id; then dates, amounts and counts are spoken; then the ids' spoken
+    forms come back."""
     names = names or {}
+    held: list[str] = []
+
+    def hold(spoken: str) -> str:
+        held.append(spoken)
+        return f"\ue000{chr(0xE100 + len(held) - 1)}\ue001"
+
     t = TAG.sub(" ", str(text or ""))
     t = BRACKETS.sub("", t)
     t = PAREN_ID.sub("", t)
     t = DOC_ID.sub("", t)
-    t = PERSON_ID.sub(lambda m: names.get(m.group(0)) or "another employee", t)
-    t = ENTRY_ID.sub(lambda m: f"entry ending {' '.join(_ONES[int(c)] for c in m.group(1))}", t)
-    t = ACCOUNT_ID.sub(lambda m: f"account ending {' '.join(_ONES[int(c)] for c in m.group(1))}", t)
+    t = PERSON_ID.sub(lambda m: hold(names.get(m.group(0)) or "another employee"), t)
+    t = ENTRY_ID.sub(lambda m: hold(f"entry ending {_digits(m.group(1))}"), t)
+    t = ACCOUNT_ID.sub(lambda m: hold(f"account ending {_digits(m.group(1))}"), t)
     t = OTHER_ID.sub("", t)
-    t = ISO_DATE.sub(lambda m: date_words(int(m.group(1)), int(m.group(2)), int(m.group(3))), t)
-    t = DMY_DATE.sub(lambda m: date_words(int(m.group(3)), _MON[m.group(2)[:3].lower()], int(m.group(1))), t)
-    t = MDY_DATE.sub(lambda m: date_words(int(m.group(3)), _MON[m.group(1)[:3].lower()], int(m.group(2))), t)
+    t = EMPLOYEE_NO.sub(lambda m: hold(f"employee number ending {_digits(m.group(1)[-4:])}"), t)
+    # dates, then amounts with a currency, then amounts without one (two decimals are money here), then counts
+    t = ISO_DATE.sub(lambda m: _date_or_text(m, int(m.group(1)), int(m.group(2)), int(m.group(3))), t)
+    t = DMY_DATE.sub(lambda m: _date_or_text(m, int(m.group(3)), _MON[m.group(2)[:3].lower()], int(m.group(1))), t)
+    t = MDY_DATE.sub(lambda m: _date_or_text(m, int(m.group(3)), _MON[m.group(1)[:3].lower()], int(m.group(2))), t)
     t = AMOUNT_AFTER.sub(lambda m: _amount(m, 1, m.group(2)), t)
     t = AMOUNT_BEFORE.sub(lambda m: _amount(m, 3, m.group(1) or m.group(2)), t)
-    t = LONG_DIGITS.sub(lambda m: "employee number ending " + " ".join(_ONES[int(c)] for c in m.group(0)[-4:])
-                        if m.group(0).startswith("employee") else "", t)
     t = MONTH_ABBR.sub(lambda m: MONTHS[_MON[m.group(1)[:3].lower()] - 1], t)
-    # what is left: amounts without a currency word (12,600.00: two decimals are money here), counts and years
     t = re.sub(r"(?<![\w.-])(\d{1,3}(?:,\d{3})+\.\d\d|\d+\.\d\d)(?![\w-])",
                lambda m: amount_words(float(m.group(1).replace(",", "")), currency), t)
     t = re.sub(rf"(?<![\w.-])({NUM})(?![\w-])", lambda m: m.group(0) if re.fullmatch(r"(19|20)\d\d", m.group(0))
                else _plain_number(m.group(0)), t)
+    t = re.sub("\ue000(.)\ue001", lambda m: held[ord(m.group(1)) - 0xE100], t)
     t = t.replace("_", " ").replace("–", " to ").replace("—", ", ").replace("·", ",")
     t = EMPTY_PARENS.sub("", t)
     t = re.sub(r"\(\s*,\s*", "(", t)
@@ -453,7 +480,9 @@ class Voice:
 
     def __init__(self, export_dir: Path, *, key: str | None = None, transport: httpx.BaseTransport | None = None,
                  max_calls: int = MAX_CALLS, timeout_s: float = TIMEOUT_S, base_url: str = API_BASE,
-                 run_id: str = "") -> None:
+                 run_id: str = "", clock=time.time) -> None:
+        self.clock = clock
+        self._failed_at: float | None = None
         self.dir = Path(export_dir) / VOICE_DIR
         self._key = key if key is not None else gradium_key()
         self.transport = transport
@@ -485,7 +514,7 @@ class Voice:
                         if line.strip()]
             except (OSError, ValueError):
                 rows = []
-            self._calls = sum(1 for r in rows if r.get("called"))
+            self._calls = sum(1 for r in rows if r.get("called") and r.get("ok"))  # a failed call is refunded
         return self._calls
 
     def _log(self, row: dict) -> None:
@@ -499,6 +528,11 @@ class Voice:
             try:
                 response = client.post(self.base_url + TTS_PATH, json=body,
                                        headers={"x-api-key": self._key, "content-type": "application/json"})
+            except httpx.TimeoutException as error:
+                if isinstance(error, httpx.ConnectTimeout):
+                    last = "Gradium is unreachable (ConnectTimeout)"
+                    continue
+                raise VoiceUnavailable(f"Gradium did not answer in time ({type(error).__name__})") from None
             except httpx.HTTPError as error:
                 last = f"Gradium is unreachable ({type(error).__name__})"
                 continue
@@ -529,6 +563,7 @@ class Voice:
             pass
         if not self._key:
             raise VoiceUnavailable("no Gradium key is configured (GRADIUM_API_KEY)")
+        self._check_pause()
         pieces = chunks(text)
         if fmt != "wav" and len(pieces) > 1:
             fmt_req = "wav"  # only wav chunks can be joined; the caller gets wav
@@ -541,7 +576,8 @@ class Voice:
             self._calls = used + len(pieces)
         audio: list[bytes] = []
         padding = round(-(speed - 1.0) * 4, 2)
-        with httpx.Client(timeout=self.timeout_s, transport=self.transport) as client:
+        done = 0
+        with httpx.Client(timeout=httpx.Timeout(self.timeout_s, connect=CONNECT_S), transport=self.transport) as client:
             for piece in pieces:
                 body = {"text": piece, "voice_id": voice, "output_format": fmt_req, "only_audio": True}
                 if padding:
@@ -550,7 +586,11 @@ class Voice:
                     audio.append(self._post(client, body))
                 except VoiceUnavailable as error:
                     self._log({"called": True, "kind": kind, "chars": len(piece), "ok": False, "why": str(error)})
+                    with self._lock:  # refund what was not spent, and pause
+                        self._calls = (self._calls or 0) - (len(pieces) - done)
+                        self._failed_at = self.clock()
                     raise
+                done += 1
                 self._log({"called": True, "kind": kind, "chars": len(piece), "ok": True,
                            "bytes": len(audio[-1]), "voice": voice, "format": fmt_req})
         data = join_wav(audio) if fmt_req == "wav" else audio[0]
@@ -561,34 +601,48 @@ class Voice:
         os.replace(tmp, path)
         return data, False
 
+    def _check_pause(self) -> None:
+        if self._failed_at is not None:
+            left = FAIL_PAUSE_S - (self.clock() - self._failed_at)
+            if left > 0:
+                raise VoiceUnavailable(f"Gradium failed just now; voice is paused for {int(left) + 1} s")
+
     def transcribe(self, audio: bytes, content_type: str = "audio/wav", language: str = "en") -> str:
         """Gradium speech-to-text (REST): the transcript, or VoiceUnavailable. Counts against the same cap."""
         if not self._key:
             raise VoiceUnavailable("no Gradium key is configured (GRADIUM_API_KEY)")
         if not audio:
             raise ValueError("no audio")
-        with self._lock:
-            used = self.calls_used()
-            if used + 1 > self.max_calls:
-                raise VoiceUnavailable(f"the {self.max_calls} voice calls of this run are used")
-            self._calls = used + 1
         ctype = content_type.split(";")[0].strip().lower()
         fmt = {"audio/wav": "wav", "audio/x-wav": "wav", "audio/ogg": "opus", "audio/opus": "opus",
                "audio/pcm": "pcm"}.get(ctype)
         if fmt is None:
             raise ValueError("audio: wav or ogg/opus")
+        self._check_pause()
+        with self._lock:
+            used = self.calls_used()
+            if used + 1 > self.max_calls:
+                raise VoiceUnavailable(f"the {self.max_calls} voice calls of this run are used")
+            self._calls = used + 1
+
+        def fail(why: str) -> VoiceUnavailable:
+            self._log({"called": True, "kind": "stt", "bytes_in": len(audio), "ok": False, "why": why})
+            with self._lock:
+                self._calls = (self._calls or 1) - 1
+                self._failed_at = self.clock()
+            return VoiceUnavailable(why)
+
         try:
-            with httpx.Client(timeout=self.timeout_s, transport=self.transport) as client:
+            with httpx.Client(timeout=httpx.Timeout(self.timeout_s, connect=CONNECT_S),
+                              transport=self.transport) as client:
                 response = client.post(self.base_url + ASR_PATH, content=audio,
                                        params={"json_config": json.dumps({"language": language}),
                                                "input_format": fmt},
                                        headers={"x-api-key": self._key, "content-type": ctype})
         except httpx.HTTPError as error:
-            self._log({"called": True, "kind": "stt", "bytes_in": len(audio), "ok": False})
-            raise VoiceUnavailable(f"Gradium is unreachable ({type(error).__name__})") from None
+            raise fail(f"Gradium is unreachable ({type(error).__name__})") from None
         if response.status_code != 200:
-            self._log({"called": True, "kind": "stt", "bytes_in": len(audio), "ok": False})
-            raise VoiceUnavailable(f"Gradium answered {response.status_code}")
+            raise fail(f"Gradium answered {response.status_code}")
         words = []
         for line in response.text.splitlines():
             try:
@@ -598,8 +652,7 @@ class Voice:
             if msg.get("type") == "text" and msg.get("text"):
                 words.append(str(msg["text"]))
             elif msg.get("type") == "error":
-                self._log({"called": True, "kind": "stt", "bytes_in": len(audio), "ok": False})
-                raise VoiceUnavailable("Gradium could not transcribe the audio")
+                raise fail("Gradium could not transcribe the audio")
         self._log({"called": True, "kind": "stt", "bytes_in": len(audio), "ok": True})
         return " ".join(" ".join(words).split())
 
@@ -767,9 +820,12 @@ def install_routes(app, served_snapshot, run_dir: Path, documents_dir: Path, voi
         except ValueError as exc:
             raise api_error(422, "invalid_request", f"{exc}.") from None
         v = get_voice()
-        spoken = ear_text(text)
-        announce = not (isinstance(body, dict) and body.get("replay") is True)
-        if not v.cache_path(spoken, fmt=fmt).exists():
+        snap = served_snapshot()
+        spoken = ear_text(text, currency=(snap.get("labels") or {}).get("currency") or "USD")
+        replay = isinstance(body, dict) and body.get("replay") is True
+        # a new announced line is limited even when its audio is cached (said.jsonl must not flood); a replay of a
+        # cached line (the board's announcer) is free; a replay that is not cached is limited like a new line
+        if not replay or not v.cache_path(spoken, fmt=fmt).exists():
             with lock:
                 now = clock()
                 if now - state["last_say"] < SAY_INTERVAL_S:
@@ -783,7 +839,7 @@ def install_routes(app, served_snapshot, run_dir: Path, documents_dir: Path, voi
                                                               "used.")
                 state["last_say"] = now
         response = speak(spoken, fmt, "say")
-        if announce:
+        if not replay:
             with lock:
                 v.record_said(text)
                 state["says"] = (state["says"] or 0) + 1
@@ -824,7 +880,8 @@ def install_routes(app, served_snapshot, run_dir: Path, documents_dir: Path, voi
         if ask is None:
             raise api_error(503, "briefing_unavailable", "Questions are unavailable.")
         try:
-            answer = ask(key, transcript[:500])
+            person = body.get("person")
+            answer = ask(key, transcript[:500], person if isinstance(person, str) and person else None)
         except KeyError:
             raise api_error(404, "not_found", f"No case {hypothesis_id}.") from None
         except RateLimited as exc:

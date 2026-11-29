@@ -360,3 +360,157 @@ def test_no_secret_in_any_response(run_dir):
         assert KEY.encode() not in r.content and KEY not in json.dumps(dict(r.headers))
     for path in (run_dir / "voice").iterdir():
         assert KEY.encode() not in path.read_bytes()
+
+
+# ---------------------------------------------------------------- review gemreview4 (agent_surface)
+
+_W = {w: i for i, w in enumerate(["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+                                  "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen",
+                                  "eighteen", "nineteen"])}
+_W |= {w: 10 * i for i, w in enumerate(["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty",
+                                        "ninety"]) if w}
+_SC = {"thousand": 10**3, "million": 10**6, "billion": 10**9}
+
+
+def _words_value(words: list[str]) -> int:
+    total = current = 0
+    for w in words:
+        for part in w.split("-"):
+            if part in _W:
+                current += _W[part]
+            elif part == "hundred":
+                current *= 100
+            elif part in _SC:
+                total += current * _SC[part]
+                current = 0
+            else:
+                raise ValueError(part)
+    return total + current
+
+
+def spoken_value(text: str) -> float:
+    """The number a spoken amount or count denotes ("forty-two thousand ... dollars eighty" -> 42389.80)."""
+    words = text.replace(",", " ").split()
+    unit = next((i for i, w in enumerate(words) if w in ("dollars", "dollar", "point")), None)
+    if unit is None:
+        return float(_words_value(words))
+    whole = _words_value(words[:unit])
+    rest = words[unit + 1:]
+    if words[unit] == "point":
+        return float(f"{whole}." + "".join(str(_W[w]) for w in rest))
+    return whole + (_words_value(rest) / 100 if rest else 0)
+
+
+AMOUNTS = ["1,695.40", "3,209.41", "42,389.80", "898.33", "25.22", "96.58", "71.36", "300000.00", "137,508.07",
+           "1,225.54", "42389.80"]
+COUNTS = ["108,000", "108000", "84", "28"]
+
+
+@pytest.mark.parametrize("written", AMOUNTS)
+@pytest.mark.parametrize("form", ["{} USD", "USD {}", "${}", "{}"])
+def test_spoken_amount_denotes_exactly_the_written_number(written, form):
+    spoken = ear_text("Documented " + form.format(written) + " in all.")
+    middle = spoken.removeprefix("Documented ").removesuffix(" in all.")
+    assert spoken_value(middle) == pytest.approx(float(written.replace(",", ""))), spoken
+    assert not any(c.isdigit() for c in spoken), spoken
+
+
+@pytest.mark.parametrize("written", AMOUNTS)
+def test_spoken_amount_without_a_currency_label(written):
+    spoken = ear_text(f"Documented {written} over 3 entries", currency="")
+    middle = spoken.removeprefix("Documented ").removesuffix(" over three entries")
+    assert spoken_value(middle) == pytest.approx(float(written.replace(",", ""))), spoken
+
+
+@pytest.mark.parametrize("written", COUNTS)
+def test_spoken_counts_denote_the_number(written):
+    spoken = ear_text(f"read {written} lines")
+    assert spoken_value(spoken.removeprefix("read ").removesuffix(" lines")) == int(written.replace(",", "")), spoken
+
+
+def test_amounts_next_to_ids_and_dates_survive():
+    out = ear_text("42389.80 USD paid on 2025-01-14 by p-00326 to ACCT-314404213645 (GJ-2025-0099201); 300000.00 "
+                   "documented", names={"p-00326": "Cyrus C. Halworth"})
+    assert out == ("forty-two thousand three hundred eighty-nine dollars eighty paid on January fourteenth, twenty "
+                   "twenty-five by Cyrus C. Halworth to account ending three six four five (entry ending nine two "
+                   "zero one); three hundred thousand dollars documented")
+
+
+@pytest.mark.parametrize("bad", ["2025-13-45", "2025-02-00", "2025-00-10", "31 Foo 2025", "45 Jan 2025"])
+def test_invalid_dates_fall_back_to_the_text(bad):
+    out = ear_text(f"on {bad} it was")  # never raises
+    assert out.startswith("on ") and out.endswith(" it was")
+    if bad.startswith("2025-"):
+        assert bad in out
+
+
+def test_say_uses_the_dataset_currency_and_limits_every_announced_line(run_dir):
+    snap = json.loads((run_dir / "snapshot.json").read_text())
+    snap["labels"]["currency"] = "EUR"
+    (run_dir / "snapshot.json").write_text(json.dumps(snap))
+    fake = FakeGradium()
+    clock = {"t": 1000.0}
+    v = Voice(run_dir, key=KEY, transport=fake.transport)
+    app = create_app(run_dir, run_dir / "records", run_dir / "documents",
+                     Settings(token="org-token-secret", gemini_keys=[], ui_token=UI_TOKEN), briefing_llm=False,
+                     voice=v, clock=lambda: clock["t"])
+    c = TestClient(app, base_url="http://127.0.0.1", raise_server_exceptions=False, headers=AUTH)
+    assert c.post("/voice/say", json={"text": "Paid 42,389.80 EUR."}).status_code == 200
+    assert fake.bodies()[0]["text"] == "Paid forty-two thousand three hundred eighty-nine euros eighty."
+    # the same (cached) line again as a new announcement: limited like a new one, not appended to said.jsonl
+    r = c.post("/voice/say", json={"text": "Paid 42,389.80 EUR."})
+    assert r.status_code == 429 and len(c.get("/voice/said").json()["said"]) == 1
+    assert c.post("/voice/say", json={"text": "Paid 42,389.80 EUR.", "replay": True}).status_code == 200
+
+
+def test_failed_calls_are_refunded_and_a_failure_pauses_gradium(tmp_path):
+    clock = {"t": 0.0}
+    fake = FakeGradium(status=500)
+    v = Voice(tmp_path, key=KEY, transport=fake.transport, max_calls=3, clock=lambda: clock["t"])
+    with pytest.raises(voice.VoiceUnavailable):
+        v.speak("one.")
+    assert v.calls_used() == 0
+    n = len(fake.requests)
+    with pytest.raises(voice.VoiceUnavailable, match="failed just now"):
+        v.speak("two.")
+    assert len(fake.requests) == n  # no call during the pause
+    clock["t"] += voice.FAIL_PAUSE_S + 1
+    fake.status = 200
+    v.speak("two.")
+    assert v.calls_used() == 1
+
+
+def test_a_read_timeout_is_not_retried(tmp_path):
+    seen = []
+
+    def slow(request):
+        seen.append(request)
+        raise httpx.ReadTimeout("slow")
+
+    with pytest.raises(voice.VoiceUnavailable, match="did not answer"):
+        Voice(tmp_path, key=KEY, transport=httpx.MockTransport(slow)).speak("hi.")
+    assert len(seen) == 1
+
+
+def test_ask_audio_passes_the_person(run_dir, monkeypatch):
+    fake = FakeGradium(transcript="who keyed it")
+    c = client_for(run_dir, fake)
+    r = c.post("/cases/H-021/ask/audio", json={**audio_body(silent_wav(0.1)), "person": "p-99901"})
+    assert r.status_code == 200 and r.json()["answer"]["person_id"] == "p-99901"
+
+
+def test_key_never_in_a_log_line_or_the_mcp_scrub(run_dir, caplog, monkeypatch, tmp_path):
+    import logging
+
+    caplog.set_level(logging.DEBUG)
+    c = client_for(run_dir, FakeGradium(status=500))
+    c.get("/cases/H-021/briefing/audio")
+    c2 = client_for(run_dir, FakeGradium())
+    c2.get("/voice/alert/A-0123456789")
+    assert KEY not in caplog.text
+    from auditclue.mcp_server import Ops
+
+    monkeypatch.setenv("GRADIUM_API_KEY", KEY)
+    env = tmp_path / ".env"
+    env.write_text("")
+    assert Ops(workdir=tmp_path, env_file=env).scrub(f"x {KEY} y") == "x [secret] y"
