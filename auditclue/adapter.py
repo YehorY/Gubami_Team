@@ -544,8 +544,11 @@ def _scores(inv) -> dict[str, float]:
     from auditclue.selector import ranking
 
     try:
+        # task 52: with the loop's own signals (`Investigation._rank`), so the board shows the score and order the
+        # loop buys by; without its `top` cut, so every hypothesis keeps its score
+        signals = inv.signals() if callable(getattr(inv, "signals", None)) else None
         rows = ranking(inv.leads, inv.cases, inv._held(), held_kinds=inv.held_kinds(),
-                       person_entries=inv.person_entries, parked=getattr(inv, "parked", {}))
+                       person_entries=inv.person_entries, parked=getattr(inv, "parked", {}), signals=signals)
     except Exception:  # noqa: BLE001
         return {}
     return {r["hypothesis_id"]: float(r["score"]) for r in rows}
@@ -1013,7 +1016,7 @@ def header_line(path: Path) -> int | None:
 
 
 NOT_TO_BLAME = "Not to blame: "
-NAMED_ID = re.compile(r"\((p-\d+)\)")
+NAMED_ID = re.compile(r"\(([A-Za-z0-9][\w.-]*)\)")  # "(p-00012)", or a staff id of another shape (task 52)
 SOURCES = re.compile(r"\[([^\]\n]+)\]")
 RECORD_SOURCE = re.compile(r"^(?P<file>[\w./-]+\.\w+)(?: row (?P<row>\d+))?$")
 
@@ -1026,10 +1029,16 @@ def not_to_blame(reasoning: str, accused: str, people, ctx: _Ctx) -> list[dict]:
     from auditclue.accuse import _sentences
 
     line = next((ln for ln in reasoning.splitlines() if ln.startswith(NOT_TO_BLAME)), "")
-    staff = {p.name: p.person_id for p in people.persons() if p.name} if people is not None else {}
+    named: dict[str, set[str]] = {}
+    for p in people.persons() if people is not None else []:
+        if p.name:
+            named.setdefault(p.name, set()).add(p.person_id)
+    staff_ids = {pid for pids in named.values() for pid in pids}
+    # task 52: a name two staff share names neither (only its "(id)" does); an id of any shape when it is staff's
+    staff = {name: next(iter(pids)) for name, pids in named.items() if len(pids) == 1}
     out = []
     for sentence in _sentences(line[len(NOT_TO_BLAME):].strip()):
-        ids = NAMED_ID.findall(sentence)
+        ids = [i for i in NAMED_ID.findall(sentence) if i.startswith("p-") or i in staff_ids]
         ids += [pid for name, pid in staff.items()  # task 45: a name must be in the sentence before its pattern is
                 if name in sentence and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", sentence)]  # compiled
         ids = [i for i in dict.fromkeys(ids) if i != accused and i in ctx.persons]  # a person node of the snapshot

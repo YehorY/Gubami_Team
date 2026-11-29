@@ -407,21 +407,20 @@ def _csv_rows(path: Path, key: str) -> tuple[list[str], list[dict[str, str]], li
 def _record_rows(path: Path, table: str) -> tuple[list[str], list[dict[str, str]], list[str]]:
     """Task 46: `_csv_rows` with the columns found by meaning, as ingest names them (`ingest.record_columns`:
     "Full name" is `name`, "Employee number" is `employee_no`, "City" is `city`); the table header is the first row
-    that has a name column."""
-    from auditclue.ingest import record_columns
+    that ingest takes for it (`ingest._parse_record_csv`: after the key,value preamble; task 52 - a preamble row such
+    as "Company name,Acme" is never the header, and short rows are padded as ingest pads them)."""
+    from auditclue.ingest import _parse_record_csv, record_columns
 
     try:
         rows = list(csv.reader(path.open(newline="", encoding="utf-8-sig")))
-    except (OSError, UnicodeDecodeError, csv.Error) as error:
+        _, raw_header, data = _parse_record_csv(path)
+    except (OSError, UnicodeDecodeError, csv.Error, ValueError) as error:
         raise RuntimeError(f"cannot read {path.name}: {type(error).__name__}") from None
     sources = [row[1].strip() for row in rows[:10] if len(row) >= 2 and row[0] == "Source" and row[1].strip()]
-    start = next((i for i, row in enumerate(rows) if row and "name" in record_columns(table, row)[0]), None)
-    if start is None:
+    header = record_columns(table, raw_header)[0]
+    if "name" not in header:
         return [], [], sources
-    header = record_columns(table, rows[start])[0]
-    data = [row for row in rows[start + 1:] if any(cell.strip() for cell in row)]
-    if any(len(row) < len(header) for row in data):
-        raise RuntimeError(f"cannot read {path.name}: a row has fewer fields than the header")
+    data = [row for row in data if any(cell.strip() for cell in row)]
     return header, [dict(zip(header, row)) for row in data], sources
 
 

@@ -659,11 +659,14 @@ def _unzip_records_if_missing(case: Path) -> None:
                 target = records / rel
                 if not target.resolve().is_relative_to(root):
                     raise ValueError(f"{archive.name}: member {info.filename!r} would be written outside records/")
-            written, done = 0, []
+            written, done, made = 0, [], []
             try:
                 for info, rel in members:
                     target = records / rel
-                    target.parent.mkdir(parents=True, exist_ok=True)
+                    for parent in reversed(target.relative_to(records).parents[:-1]):
+                        if not (records / parent).exists():
+                            (records / parent).mkdir()
+                            made.append(records / parent)
                     done.append(target)
                     with zf.open(info) as src, open(target, "wb") as dst:
                         while chunk := src.read(1 << 20):  # a member's stated size can lie: count what inflates
@@ -675,6 +678,8 @@ def _unzip_records_if_missing(case: Path) -> None:
             except BaseException:
                 for target in done:  # no half-extracted records/: the next ingest would take it as complete
                     target.unlink(missing_ok=True)
+                for folder in reversed(made):  # task 52: nor an empty folder it made (records/ is then not empty)
+                    folder.rmdir()
                 raise
 
 

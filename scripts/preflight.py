@@ -404,7 +404,7 @@ def _env_values() -> tuple[dict[str, str], bool]:
 
     path = REPO / ".env"
     file_values = {k: v for k, v in dotenv_values(path).items() if v is not None} if path.is_file() else {}
-    return {**os.environ, **file_values}, path.is_file()
+    return {**file_values, **os.environ}, path.is_file()  # task 52: the process environment wins, as load_settings
 
 
 def check_git(offline: bool) -> list[Result]:
