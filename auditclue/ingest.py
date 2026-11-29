@@ -102,6 +102,7 @@ OVERRIDE_SIGNS = "AUDIT_CLUE_AMOUNT_SIGNS"  # task 52: as_written | credits_nega
 SIGN_CONVENTIONS = ("as_written", "credits_negative", "signed")
 SIGN_BALANCE_SHARE = 0.95  # of the entries that tell the readings apart, the share that must balance
 SUMMARY_FILE = "ingest_summary.json"
+STOP_FILE = "ingest_stop.json"  # task 64: why the last ingest stopped, machine-readable (removed by a clean ingest)
 # task 56: the operator overrides every process must read alike (a different value in the sender's terminal gives a
 # different payload and fingerprint, so every send is skipped): written at ingest, checked at prepare
 OVERRIDE_REGISTER_COLUMNS = "AUDIT_CLUE_REGISTER_COLUMNS"
@@ -312,10 +313,17 @@ def map_ledger_columns(header: list[str], override: dict[str, str] | None = None
     if not ({"debit", "credit"} <= set(mapping) or "amount" in mapping):
         missing.append("debit and credit (or one signed amount)")
     if missing:
-        raise ValueError(
+        unused = [h for h in header if h not in claimed]
+        raise IngestStop(
             "ledger: no column found for " + ", ".join(missing) + f". Ledger header: {header}. Name the column with "
             f"{OVERRIDE_COLUMNS}='{{\"<meaning>\": \"<header>\"}}' (\"\" if the ledger has none); meanings: "
-            + ", ".join(sorted(LEDGER_ALIASES)))
+            + ", ".join(sorted(LEDGER_ALIASES)), setting=OVERRIDE_COLUMNS,
+            evidence=f"no header matched {', '.join(missing)}; headers not matched to any meaning: {unused}",
+            candidates=[{"value": json.dumps({m: h}), "means": f"column {h!r} is the {m}",
+                         "evidence": "an unmatched header (a human must look at its values)"}
+                        for m in missing if m in LEDGER_ALIASES for h in unused]
+            + [{"value": json.dumps({m: ""}), "means": f"the ledger has no {m} column",
+                "evidence": "allowed only for an optional meaning"} for m in missing if m in LEDGER_ALIASES])
     ignored = [h for h in header if h not in set(mapping.values())]
     report = {"columns": {m: mapping[m] for m in LEDGER_ALIASES if m in mapping},
               "absent": [m for m in LEDGER_ALIASES if m not in mapping
@@ -323,6 +331,17 @@ def map_ledger_columns(header: list[str], override: dict[str, str] | None = None
               "ignored": ignored,
               "also_matched": {m: hs for m, hs in also.items() if hs}}
     return mapping, report
+
+
+class IngestStop(parsing.FormatUnclear):
+    """Task 64: an ingest stop an operator (or the agent operating the tool) resolves with one setting. `stop` is
+    {setting, evidence, candidates: [{value, means, evidence}], recommended}; `recommended` is a value only when the
+    data clearly favour it (the agent may then apply it), else None (a human must say which)."""
+
+    def __init__(self, message: str, *, setting: str, evidence: str, candidates: list[dict],
+                 recommended: str | None = None):
+        super().__init__(message)
+        self.stop = {"setting": setting, "evidence": evidence, "candidates": candidates, "recommended": recommended}
 
 
 def _ledger_source(ledger: Path, header: list[str]) -> str:
@@ -367,9 +386,15 @@ def _detect(db: chs.Session, ledger: Path, header: list[str], delimiter: str, ma
         if fmt is None and order in ("dmy", "mdy"):
             fmt, evidence = order, f"{evidence}; order given by {OVERRIDE_DATE_ORDER}={order}"
         if fmt is None:
-            raise parsing.FormatUnclear(
+            raise IngestStop(
                 f"ledger column {date_cols[0]!r}: {evidence}, and no other date column shows it. Ask which it is and "
-                f"set {OVERRIDE_DATE_ORDER}=dmy (day first) or {OVERRIDE_DATE_ORDER}=mdy (month first)")
+                f"set {OVERRIDE_DATE_ORDER}=dmy (day first) or {OVERRIDE_DATE_ORDER}=mdy (month first)",
+                setting=OVERRIDE_DATE_ORDER, evidence=f"column {date_cols[0]!r}: {evidence}; no other date column "
+                                                      "shows the order",
+                candidates=[{"value": "dmy", "means": "day first (03/04 = 3 April)",
+                             "evidence": "no value has a day above 12 in either place"},
+                            {"value": "mdy", "means": "month first (03/04 = 4 March)",
+                             "evidence": "no value has a day above 12 in either place"}])
     n_amount = len(parsing.amount_stats_sql("x"))
     amount_stats = [[row[f"a{i}_{j}"] for j in range(n_amount)] for i in range(len(amount_cols))]
     try:
@@ -377,8 +402,12 @@ def _detect(db: chs.Session, ledger: Path, header: list[str], delimiter: str, ma
     except parsing.FormatUnclear as exc:
         given = (os.environ.get(OVERRIDE_DECIMAL) or "").strip()
         if given not in (".", ","):
-            raise parsing.FormatUnclear(f"ledger: {exc}. Ask which it is and set {OVERRIDE_DECIMAL}=. or "
-                                        f"{OVERRIDE_DECIMAL}=,") from None
+            raise IngestStop(f"ledger: {exc}. Ask which it is and set {OVERRIDE_DECIMAL}=. or "
+                             f"{OVERRIDE_DECIMAL}=,", setting=OVERRIDE_DECIMAL, evidence=str(exc),
+                             candidates=[{"value": ".", "means": "1,234 is one thousand two hundred thirty-four",
+                                          "evidence": "the values do not tell"},
+                                         {"value": ",", "means": "1,234 is one point two three four",
+                                          "evidence": "the values do not tell"}]) from None
         decimal, decimal_evidence = given, f"{exc}; separator given by {OVERRIDE_DECIMAL}={given}"
     return {"date_column": date_cols[0], "date_format": fmt, "date_evidence": evidence,
             "decimal": decimal, "decimal_evidence": decimal_evidence}
@@ -449,11 +478,12 @@ class LedgerLayout:
                 return {"sign_convention": "signed", "sign_evidence": f"{evidence}; given by {OVERRIDE_SIGNS}=signed"}
             if tell == 0 or a_only >= SIGN_BALANCE_SHARE * tell:
                 return {"sign_convention": "signed", "sign_evidence": evidence}
-            raise parsing.FormatUnclear(
+            raise IngestStop(
                 f"ledger column {self.mapping['amount']!r}: one amount column and no side column, but only {evidence} "
                 f"(e.g. not {', '.join(row['not_a'])}); the amounts may be unsigned or the side column "
                 f"unnamed. Name the side column with {OVERRIDE_COLUMNS}='{{\"side\": \"<header>\"}}', or, if + debit / "
-                f"- credit is right, set {OVERRIDE_SIGNS}=signed")
+                f"- credit is right, set {OVERRIDE_SIGNS}=signed", setting=OVERRIDE_SIGNS, evidence=evidence,
+                candidates=[{"value": "signed", "means": "+ is a debit, - is a credit", "evidence": evidence}])
         evidence = (f"{share(a_only)} with amounts as written on their side, {share(b_only)} with credits written "
                     f"as negative amounts")
         if given in ("as_written", "credits_negative"):
@@ -465,12 +495,20 @@ class LedgerLayout:
         elif b_only >= SIGN_BALANCE_SHARE * tell:
             chosen = "credits_negative"
         else:
-            raise parsing.FormatUnclear(
+            clear = None  # task 64: one reading balances most entries and the other few: recommended, not taken
+            if tell and max(a_only, b_only) >= 0.8 * tell and min(a_only, b_only) <= 0.2 * tell:
+                clear = "as_written" if a_only > b_only else "credits_negative"
+            raise IngestStop(
                 f"ledger columns {self.mapping['amount']!r}/{self.mapping['side']!r}: the signs do not say which "
                 f"convention the export uses — {evidence} (not balanced as written e.g. "
                 f"{', '.join(row['not_a'])}; with credits negative e.g. {', '.join(row['not_b'])}). "
                 f"Look at a few entries and set {OVERRIDE_SIGNS}=as_written (each amount on its side, a negative is a "
-                f"reversal) or {OVERRIDE_SIGNS}=credits_negative (credits written as negative amounts)")
+                f"reversal) or {OVERRIDE_SIGNS}=credits_negative (credits written as negative amounts)",
+                setting=OVERRIDE_SIGNS, evidence=evidence, recommended=clear,
+                candidates=[{"value": "as_written", "means": "each amount on its side; a negative is a reversal",
+                             "evidence": share(a_only)},
+                            {"value": "credits_negative", "means": "credits written as negative amounts",
+                             "evidence": share(b_only)}])
         self.credits_negated = chosen == "credits_negative"
         return {"sign_convention": chosen, "sign_evidence": evidence}
 
@@ -739,10 +777,18 @@ def ingest(dataset: str, *, summary: dict | None = None) -> dict[str, int]:
     files, found_by = _record_files(case / "records")
     records = {table: _parse_record_csv(path) for table, path in files.items()}
     db = open_db(dataset)
+    stop_path = case / "state" / STOP_FILE
+    stop_path.unlink(missing_ok=True)
     try:
-        layout = LedgerLayout(db, ledger)
-        _check_ledger(db, layout)
-        layout.decide_signs(db)
+        try:
+            layout = LedgerLayout(db, ledger)
+            _check_ledger(db, layout)
+            layout.decide_signs(db)
+        except IngestStop as exc:  # task 64: the stop, machine-readable for `status` and the alerts
+            stop_path.parent.mkdir(parents=True, exist_ok=True)
+            stop_path.write_text(json.dumps({"dataset": dataset, "message": str(exc), **exc.stop}, indent=1,
+                                            ensure_ascii=False) + "\n", encoding="utf-8")
+            raise
         _drop_all_tables(db)
         _load_ledger(db, layout)
         _build_entries(db)

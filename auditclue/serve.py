@@ -38,7 +38,8 @@ SERVE_LOG = "serve.jsonl"
 POLL_SECONDS = 5.0
 RECONCILE_SECONDS = 30.0  # GET /accuse for an unknown outcome at most this often
 WITHDRAW_RETRY_SECONDS = 60.0  # a failed withdrawal is tried again at most this often (or when the file changes)
-COMMANDS = ("request", "stop-buying", "resume-buying", "export", "unpause", "resend")
+COMMANDS = ("request", "stop-buying", "resume-buying", "export", "unpause", "resend", "note", "ack")
+NOTE_MAX = 500  # task 64: an operator note is one line
 LOOP_FILE = "loop.json"  # where the running loop exports (for the held-database message)
 ENTRY_ID = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}")
 DB_HELD = re.compile(r"EmbeddedServer|Failed to create connection|Cannot lock file|Another server instance",
@@ -93,6 +94,13 @@ def tell(dataset: str, command: str, **fields) -> dict:
         raise ValueError("resend needs the person id")
     if command == "unpause" and not str(fields.get("key") or "").strip():
         raise ValueError("unpause needs the finder or tier key the breaker named")
+    if command == "note":  # task 64: what the operator (the agent) is doing and why, for the run log and the board
+        text = " ".join(str(fields.get("text") or "").split())
+        if not text or len(text) > NOTE_MAX:
+            raise ValueError(f"a note is one line of 1-{NOTE_MAX} characters")
+        fields["text"] = text
+    if command == "ack" and not re.fullmatch(r"A-[0-9a-f]{10}", str(fields.get("alert_id") or "")):
+        raise ValueError(f"not an alert id: {fields.get('alert_id')!r} (A- and 10 hex digits, from `status`)")
     for name in ("unit_cap", "sweep_budget"):
         if fields.get(name) is not None and int(fields[name]) < 0:
             raise ValueError(f"{name} must not be negative")
@@ -254,9 +262,17 @@ class Serve:
         self._resume_pending = False
         self._settings_sig = None
         self.settings_error = ""
+        self.on_state = None  # task 64: the heartbeat's set(phase, **fields)
         self._acked = {r.get("inbox_id") for r in inv._log_lines() if r.get("type") == "inbox" and r.get("inbox_id")}
 
     # ------------------------------------------------------------ helpers
+
+    def _state(self, phase: str | None = None, **fields) -> None:
+        if self.on_state is not None:
+            try:
+                self.on_state(phase, **fields)
+            except Exception:  # noqa: BLE001 - a heartbeat is never a reason to stop serving
+                pass
 
     def say(self, text: str, *, once: object = None) -> None:
         if once is not None:
@@ -445,6 +461,7 @@ class Serve:
                  f"({'offline' if approval.offline else 'second factor'}), fingerprint {approval.fingerprint[:12]}; "
                  f"waiting up to {accuse.ACCUSE_TIMEOUT:g} s for the organisers (nothing else runs meanwhile)")
         self._log(intent)
+        self._state(f"sending {payload['name']}")
         self._attempted.add(key)
         self._posted.add(approval.fingerprint)
         self._posted_by[approval.fingerprint] = case.person_id
@@ -541,7 +558,7 @@ class Serve:
                 result = f"failed: {type(exc).__name__}: {str(exc)[:300]}"
             if row is not None and row.get("id"):
                 self._acked.add(row["id"])
-            changed |= result.startswith(("bought", "exported", "requested"))
+            changed |= result.startswith(("bought", "exported", "requested", "noted", "acknowledged"))
             self._ack({"line_end": offset, "command": (row or {}).get("command"), "inbox_id": (row or {}).get("id"),
                        "result": result})
             self.inbox.commit(offset)
@@ -571,6 +588,12 @@ class Serve:
             return f"unpaused {row.get('key')}"
         if command == "resend":
             return self._resend(str(row.get("person") or ""))
+        if command == "note":  # task 64: in the run log and on the board after the export
+            self._dirty = True
+            return f"noted: {str(row.get('text') or '')[:120]}"
+        if command == "ack":
+            self._dirty = True
+            return f"acknowledged {row.get('alert_id')}"
         if command == "request":
             return self._request(str(row.get("entry_id") or ""), str(row.get("reason") or "operator request"),
                                  row.get("unit_cap"))
@@ -666,11 +689,13 @@ class Serve:
                     self.tick()
 
                 self._resume_pending = False
+                self._state(None, buying=True, reason="")
                 self.inv.run(max_steps=self.max_steps, on_step=between, should_stop=lambda: not self.buying)
                 if self._resume_pending and self.buying:  # resume-buying arrived during that run: honour it
                     self.inv.stop_reason = ""
                     continue
                 self.buying = False
+                self._state("idle (not buying)", buying=False, reason=self.inv.stop_reason or "nothing to buy")
                 self.say(f"# loop stopped buying: {self.inv.stop_reason or 'nothing to buy'}; serving (poll "
                          f"{self.poll:g}s). `tell {self.dataset} resume-buying` buys again; Ctrl-C ends it")
                 if not self.tick() and self.inv.after_export is not None:
@@ -678,6 +703,7 @@ class Serve:
                 continue
             if max_polls is not None and polls >= max_polls:
                 return
+            self._state("idle (not buying)", buying=False)
             self.sleep(self.poll)
             polls += 1
             self.tick()

@@ -1981,6 +1981,9 @@ def export(inv, out_dir: Path, *, force: bool = False, secrets_from=None) -> Exp
     records = Records(state_dir.parent / "records")
     run_id = _run_id(out_dir, inv.dataset)
     data, log_ctx = build(inv, out_dir, run_id=run_id, records=records, notes=notes)
+    from auditclue import board  # task 64: open alerts, operator notes, next batch, opening verdict (optional)
+
+    data.update(board.snapshot_fields(inv.dataset, out_dir))
 
     # validate before anything is written
     data["generated_at"] = _now()
@@ -2018,6 +2021,7 @@ def export(inv, out_dir: Path, *, force: bool = False, secrets_from=None) -> Exp
     log = RunLog(out_dir, run_id=run_id)
     existing = log.read()
     events = _events(inv, fresh, log_ctx, existing, approvals_file(inv, out_dir))
+    events += board.run_log_events(inv.dataset, existing)  # task 64: operator notes and alerts
     for event, ts in events:
         event = {**event, "run_id": run_id, "seq": 0, "ts": ts}
         EVENT_ADAPTER.validate_python(event)

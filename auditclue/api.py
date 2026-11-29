@@ -1120,6 +1120,22 @@ def create_app(
             state_dir = case_dir(dataset) / "state"
         return JSONResponse(engine_view(Path(state_dir)), headers={"Cache-Control": "no-store"})
 
+    @app.get("/operator")
+    def get_operator() -> JSONResponse:
+        """Task 64: what the loop (operated by an agent) is doing, from files only (`auditclue.status.collect`: the
+        heartbeat, units, cases by review state, open alerts, notes, the next batch). Never opens the database."""
+        from auditclue import status as status_module
+
+        snap = snapshot_file.get()
+        dataset = snap.dataset if snap is not None else None
+        if dataset not in ("practice", "final"):
+            raise ApiError(503, "operator_unavailable", "No dataset known yet: no snapshot has been written.")
+        try:
+            report = status_module.collect(dataset, export_dir=run_dir)
+        except Exception as exc:  # noqa: BLE001 - a status is never a reason to fail the board
+            raise ApiError(503, "operator_unavailable", f"status not readable: {type(exc).__name__}") from None
+        return JSONResponse(json.loads(json.dumps(report, default=str)), headers={"Cache-Control": "no-store"})
+
     @app.get("/runlog")
     def get_runlog(after_seq: int = Query(0, ge=0)) -> Response:
         events = [e for e in runlog_file.get() if e["seq"] > after_seq]

@@ -652,6 +652,77 @@ Both keys are optional and additive (`{"reason": text, "since": timestamp | abse
 - **`findings[].send_blocked`**: an earlier send of this person has an unknown outcome (a timeout, a 5xx, or a sender stopped during the POST). No sender (the running loop or `accuse --send`) sends this person until `GET /accuse` settles it (the loop asks every 30 s) or the operator marks it not sent after checking by hand. `since` is when the attempt was made. Show it instead of "Authorized — waiting to send", e.g. "Outcome unknown — blocked until the organisers' list settles it".
 - **`findings[].authorization_stale`**: the finding has an authorisation, but for an earlier text (the case changed after it was authorised); the sender refuses it and the finding is back at READY_FOR_REVIEW. `since` is the time of that authorisation. Show it next to Approve…, e.g. "Authorised for an earlier text — review the current one". Never set on an accused or withdrawn finding.
 
+## Additions 2026-11-29 (task 64): operated by an agent - status, alerts, notes, plan, opening
+
+The tool is operated by an AI agent on the team lead's instructions; humans only use the board (approve with the SMS
+code, promote). Nothing here approves, authorises or promotes anything.
+
+### `uv run python -m auditclue.run status <dataset> [--json]` and `GET /operator`
+
+Both return the same JSON (`auditclue/status.py: collect`), read from files only (never the database; works while the
+loop holds it), and both raise/resolve alerts. Exit code 0 whenever the files are readable. Keys are stable:
+
+| key | content |
+|---|---|
+| `dataset`, `at`, `export_dir` | |
+| `loop` | `alive` (pid exists and last tick < `stale_after_seconds` = 60), `pid`, `phase` (`not started`, `preparing`, `preparing: reading documents`, `preparing: rebuilding`, `exporting`, `buying batch N`, `reading batch N`, `rebuilding after batch N`, `exporting batch N`, `sending <name>`, `idle (not buying)`, `stopped`, `lost`), `since`, `started`, `last_tick`, `tick_age_seconds`, `serving`, `argv` (the loop's command line, to restart it identically), `batch`, `step`, `last_batch_timing` {stage: seconds}, `reason` (why it stopped) |
+| `units` | `local` (sum of pbc.jsonl), `cap`, `left`, `per_tier` {tier: units}, `server` {`transaction_units`, `local_at_that_time`, `at`, `matches`} or null, `to_find` (budget.floor) |
+| `buying` | `on`, `stop_reason`, `paused` {key: why} |
+| `cases` | `counts` {status: n} (from out/<ds>/cases.txt), `ready` [item], `strong` [item + `promotable`, `promoted`, `missing`], `accomplices` [same + `accomplice_of`], `held` [{person, person_id, hypothesis_id, scheme, why}] |
+| `review` | lists of items: `to_review`, `approved_not_authorised`, `authorised_waiting`, `stale`, `send_blocked`, `sent` (+`accusation_id`, `sent_at`), `withdrawn`, `withdrawal_requested`, `rejected`; `approvals_error` |
+| `holds` | register holds [{..., `setting`: AUDIT_CLUE_REGISTER_COLUMNS, `resolve`}] |
+| `reader` | `read`, `pending`, `unreadable` [{filename, reason}], `without_parser` {kind: n}, `llm_calls`, `llm_failures` |
+| `efficiency` | `tiers` {tier: {units, productive, dry, pending, ready, strong, cleared, contradictions}}, `units`, `ready`, `units_per_ready`, `batches`, `seconds_per_batch`, `last_batch_seconds`, `documents` |
+| `inbox` | `pending` [{id, command, at}], `last` (5 acknowledgements) [{command, result, at}] |
+| `notes` | the last 20 `tell note` lines [{id, at, by, text}] |
+| `ingest` | `stop` (state/ingest_stop.json or null), `settings` (recorded at ingest) |
+| `plan` | the next planned batch [{entry_id, tier, score, why}] (out/<ds>/plan.txt) |
+| `actions` | the last 15 things done, newest first [{at, kind: request/stop/inbox/unpause/send/sent/withdrawal, tier?, text}] |
+| `alerts` | the open alerts (below, with `key`, `id`, `raised_at`, `resolved_at` null, `acked_at`) |
+
+An item is {person, person_id, employee_no, title, hypothesis_id, scheme, amount (documented), entries, scale (the
+severity sentence), finding_id?, promoted?, why?}.
+
+### Alerts: `data/<dataset>/state/alerts.jsonl`
+
+Append-only rows `{"type":"raise","id":"A-<10 hex>","key","at","level":"urgent|action|info","who":"agent|human",
+"message","resolve","case":{finding_id?,hypothesis_id?,person_id?,person?,employee_no?,amount?,entries?,scale?,title?,scheme?}|null}`
+and `{"type":"resolve","id","at"}`. Derived from the status: a key raised once while its condition holds, resolved when
+it ends; a condition that returns is a new alert. `tell <ds> ack <id>` (inbox) marks it seen. Keys:
+`ingest_stop:<SETTING>` (urgent; agent when `recommended` is set, else human), `register_hold:<person>:<hyp>` (human),
+`units_mismatch:<server>:<local>` (urgent, agent: stop buying), `gemini_failures` (agent), `paused:<KEY>` (agent),
+`stopped:<reason>` (human: cap/budget decision), `heartbeat_lost:<pid>` (urgent, agent: restart with the same command),
+`ready:<finding>` / `authorise:<finding>` / `stale:<finding>` (human, board), `unknown_send:<person>` (urgent, human),
+`sent:<finding>:<acc>` / `withdrawn:<finding>` (info), `candidate:<hyp>:<person>` (human: decide on promotion).
+Order everywhere: humans first, then urgent > action > info, then larger amount, then id.
+
+### `state/ingest_stop.json`
+
+`{"dataset","message","setting","evidence","candidates":[{"value","means","evidence"}],"recommended":<value>|null}`,
+written when ingest stops on AUDIT_CLUE_LEDGER_COLUMNS / _DATE_ORDER / _DECIMAL / _AMOUNT_SIGNS and removed at the
+start of the next ingest. `recommended` is set only when the data clearly favour one value (signs: one reading balances
+at least 80% of the telling entries and the other at most 20%); null means a human must say which.
+
+### Snapshot keys (optional)
+
+`alerts[]` (`Alert`: alert_id, level, who, message, resolve, raised_at, case?, acked_at?; the open alerts as of the
+previous sync, i.e. the last export), `notes[]` (`OperatorNote`: note_id, at, by agent|operator, text; last 50),
+`plan[]` (`PlanItem`: entry_id, tier, score, why; plan.txt of the previous export), `opening` (`OpeningSummary`:
+interpretation, worlds [{world, name, fired, available, of, signals [{signal_id, fired true|false|null, text, why}]}],
+split {tier: units}). Times in these keys are clock values (like `generated_at`): leave them out of determinism checks.
+
+### Run log events
+
+`operator_note` {note_id, by, text} and `alert` {alert_id, state raised|resolved, level, who, message, resolve}.
+A note is the operator's speech, never a decision of a reviewer: the board shows it as such.
+
+### CLI flags (no terminal: missing flag = exit 2 naming it)
+
+`run --confirm-dataset final` (the typed dataset name that lets the loop send), `accuse --employee-no N` (repeatable;
+the typed employee number for `--mark-not-sent`, `--replace`, a send on an offline approval). `cases promote` has no
+flag: without a terminal it refuses (promotion is a human decision in the board). `tell <ds> note "text" [--by
+agent|operator]`, `tell <ds> ack <alert-id>`, `status <ds> [--json]`.
+
 ## Inconsistencies and open questions in the contract
 
 1. **Route count.** §5 says "7 routes" but its table lists 6. The 7th, `POST /accusations/otp`, is only in a bullet below the table. Count: `GET /snapshot`, `GET /runlog`, `GET /documents/{id}`, `POST /findings/{id}/review`, `POST /accusations/otp`, `POST /accusations`, `DELETE /accusations/{id}` = 7. With `GET /records/{path}` (0.3) there are 8.

@@ -638,6 +638,76 @@ class Accusation(_Model):
     sent_payload_current: bool | None = None
 
 
+class AlertCase(_Model):
+    """Task 64: the case an alert is about (every key optional), so the board can open it in one click."""
+
+    finding_id: str | None = None
+    hypothesis_id: str | None = None
+    person_id: str | None = None
+    person: str | None = None
+    employee_no: str | None = None
+    amount: float | None = None
+    entries: int | None = None
+    scale: str | None = None
+    title: str | None = None
+    scheme: str | None = None
+
+
+class Alert(_Model):
+    """Task 64: an open alert of state/alerts.jsonl: who must act (the operating agent or a human), what, and how."""
+
+    alert_id: Annotated[str, Field(pattern=r"^A-[0-9a-f]{10}$")]
+    level: Literal["urgent", "action", "info"]
+    who: Literal["agent", "human"]
+    message: NonBlank
+    resolve: NonBlank
+    raised_at: Timestamp
+    case: AlertCase | None = None
+    acked_at: Timestamp | None = None
+
+
+class OperatorNote(_Model):
+    """Task 64: a `tell <dataset> note` line: what the operator (the agent) is doing and why. Never an approval."""
+
+    note_id: str
+    at: Timestamp
+    by: Literal["agent", "operator"]
+    text: NonBlank
+
+
+class PlanItem(_Model):
+    """Task 64: one entry of the next planned batch (out/<dataset>/plan.txt of the previous export)."""
+
+    entry_id: str
+    tier: str
+    score: float
+    why: str
+
+
+class OpeningSignal(_Model):
+    signal_id: str
+    fired: bool | None  # None: not available
+    text: str
+    why: str
+
+
+class OpeningWorld(_Model):
+    world: str
+    name: str
+    fired: int
+    available: int
+    of: int
+    signals: list[OpeningSignal]
+
+
+class OpeningSummary(_Model):
+    """Task 64: the opening report's verdict (state/opening.json): the three worlds and the recommended split."""
+
+    interpretation: str
+    worlds: list[OpeningWorld]
+    split: dict[str, int]
+
+
 class Snapshot(_Model):
     contract_version: Literal["0.2", "0.3"]
     run_id: str
@@ -658,6 +728,12 @@ class Snapshot(_Model):
     requests: list[Request]
     accusations: list[Accusation]
     candidates: list[Candidate] | None = None  # task 19a: strong candidates (absent in golden data)
+    # task 64 (all optional): open alerts (humans first, then urgent > action > info, larger amounts first), the
+    # operator's notes (oldest first, last 50), the next planned batch and the opening verdict
+    alerts: list[Alert] | None = None
+    notes: list[OperatorNote] | None = None
+    plan: list[PlanItem] | None = None
+    opening: OpeningSummary | None = None
 
 
 def dump_snapshot(snapshot: Snapshot) -> dict[str, Any]:
@@ -850,6 +926,27 @@ class WithdrawalEvent(_Event):
     reason: str | None
 
 
+class OperatorNoteEvent(_Event):
+    """Task 64: a `tell note` of the operator (the agent): what it is doing and why. Never an approval."""
+
+    type: Literal["operator_note"] = "operator_note"
+    note_id: str
+    by: Literal["agent", "operator"]
+    text: NonBlank
+
+
+class AlertEvent(_Event):
+    """Task 64: an alert raised or resolved (state/alerts.jsonl)."""
+
+    type: Literal["alert"] = "alert"
+    alert_id: Annotated[str, Field(pattern=r"^A-[0-9a-f]{10}$")]
+    state: Literal["raised", "resolved"]
+    level: Literal["urgent", "action", "info"]
+    who: Literal["agent", "human"]
+    message: NonBlank
+    resolve: NonBlank
+
+
 class RunEndEvent(_Event):
     type: Literal["run_end"] = "run_end"
     budget_spent: int
@@ -861,7 +958,7 @@ Event = Annotated[
         RunStartEvent, Stage0Event, RuleResultEvent, RankingEvent, RequestEvent, DocumentsEvent,
         PbcRejectedEvent, RateLimitedEvent, ExtractionFailedEvent, ComparisonEvent,
         StateChangeEvent, VerifyEvent, ReviewDecisionEvent, AccusationEvent, WithdrawalEvent,
-        RunEndEvent,
+        RunEndEvent, OperatorNoteEvent, AlertEvent,
     ],
     Field(discriminator="type"),
 ]
@@ -869,7 +966,7 @@ EVENT_ADAPTER: TypeAdapter[Event] = TypeAdapter(Event)
 EVENT_TYPES = (
     "run_start", "stage0", "rule_result", "ranking", "request", "documents", "pbc_rejected",
     "rate_limited", "extraction_failed", "comparison", "state_change", "verify",
-    "review_decision", "accusation", "withdrawal", "run_end",
+    "review_decision", "accusation", "withdrawal", "run_end", "operator_note", "alert",
 )
 
 

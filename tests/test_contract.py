@@ -263,7 +263,7 @@ CONTRACT_RUNLOG_JSONL = r"""
 ALL_EVENT_TYPES = {
     "run_start", "stage0", "rule_result", "ranking", "request", "documents", "pbc_rejected",
     "rate_limited", "extraction_failed", "comparison", "state_change", "verify",
-    "review_decision", "accusation", "withdrawal", "run_end",
+    "review_decision", "accusation", "withdrawal", "run_end", "operator_note", "alert",
 }
 
 # Shapes proposed by the backend (no example in the contract).
@@ -275,6 +275,11 @@ PROPOSED_EVENTS = [
      "parsed_by": "pdf_text", "reason": "no text layer"},
     {"seq": 7, "ts": "2026-11-29T10:05:02Z", "run_id": "r", "type": "withdrawal",
      "finding_id": "F-004", "accusation_id": "acc_3c90", "http_status": 200, "reason": "new counter-evidence"},
+    {"seq": 8, "ts": "2026-11-29T10:05:03Z", "run_id": "r", "type": "operator_note", "note_id": "n1", "by": "agent",
+     "text": "cap 60 as the team lead said at 09:20"},  # task 64
+    {"seq": 9, "ts": "2026-11-29T10:05:04Z", "run_id": "r", "type": "alert", "alert_id": "A-0123456789",
+     "state": "raised", "level": "action", "who": "human", "message": "Ann is ready: review it",
+     "resolve": "board: Approve..."},  # task 64
 ]
 
 

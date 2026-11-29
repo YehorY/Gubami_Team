@@ -1,6 +1,7 @@
 """Command line entry point: `python -m auditclue.run <command> ...`."""
 
 import argparse
+import builtins
 import sys
 from pathlib import Path
 
@@ -9,8 +10,37 @@ from auditclue.ingest import ingest
 from auditclue.pbc import PbcError, PbcGateway
 
 
+_BUILTIN_INPUT = builtins.input
+
+
+def _typed(prompt: str, *, given=None, flag: str) -> str:
+    """Task 64: a typed confirmation. The flag's value when given; with no terminal (an agent, a background process)
+    and no flag: exit 2 naming the flag, never block on input."""
+    if given is not None:
+        return str(given).strip()
+    if builtins.input is _BUILTIN_INPUT and not (sys.stdin and sys.stdin.isatty()):
+        _refuse(f"no terminal to answer {prompt.strip().rstrip(':')!r}: pass {flag}")
+    return builtins.input(prompt).strip()
+
+
 def cmd_ingest(args: argparse.Namespace) -> None:
-    for table, count in ingest(args.dataset).items():
+    import json
+
+    from auditclue.ingest import IngestStop
+
+    try:
+        counts = ingest(args.dataset)
+    except IngestStop as exc:  # task 64: also in state/ingest_stop.json (`status` shows it)
+        print(f"ingest stopped: {exc}", file=sys.stderr)
+        print("ingest_stop.json: " + json.dumps(exc.stop, ensure_ascii=False))
+        from auditclue import alerts
+
+        alerts.raise_now(args.dataset, alerts.ingest_condition(args.dataset, exc.stop))
+        print("the setting goes into .env; " + (f"recommended by the data: {exc.stop['setting']}={exc.stop['recommended']}"
+                                                if exc.stop["recommended"] is not None
+                                                else "no value is recommended: a human decides which"))
+        sys.exit(2)
+    for table, count in counts.items():
         print(table, count)
     from auditclue.ingest import open_db
     from auditclue.leads import books
@@ -265,7 +295,10 @@ def _serve_flags(args: argparse.Namespace, ask=None) -> None:
         print(f"# FINAL: this loop will send, once each, every finding the UI authorises (review, SMS code, "
               f"Authorize) whose rebuilt text equals the authorised one" +
               (" (offline approvals accepted)" if args.accept_offline_approval else ""))
-        typed = (ask or input)("type the dataset name (final) to let this loop send: ").strip()
+        question = "type the dataset name (final) to let this loop send: "
+        given = getattr(args, "confirm_dataset", None)
+        typed = ask(question).strip() if ask is not None and given is None else \
+            _typed(question, given=given, flag="--confirm-dataset final")
         if typed != "final":
             _refuse("not confirmed; nothing started")
 
@@ -288,12 +321,23 @@ def cmd_run(args: argparse.Namespace) -> None:
                              send_approved=args.send_approved, allow_final=args.allow_final, confirm=args.confirm,
                              accept_offline_approval=args.accept_offline_approval, buying=not args.no_buy,
                              max_steps=args.max_steps, poll=args.poll)
+    from auditclue import status as status_module
+
+    heartbeat = status_module.Heartbeat(inv).start()  # task 64: state/loop.json (pid, phase, last tick)
+    inv.on_phase = lambda phase: heartbeat.set(phase)
+    if server is not None:
+        server.on_state = heartbeat.set
+        heartbeat.set(serving=True, buying=server.buying)
     if getattr(inv, "export_dir", None) is not None:
         from auditclue import serve as views
 
-        inv.after_export = lambda: views.write_views(
-            inv, built=server.payloads() if server is not None else None,
-            state={"buying": server.state_line()} if server is not None else None)
+        def after_export():
+            views.write_views(inv, built=server.payloads() if server is not None else None,
+                              state={"buying": server.state_line()} if server is not None else None)
+            status_module.sync_quietly(inv.dataset, inv.export_dir)  # task 64: alerts after every export
+
+        inv.after_export = after_export
+    stopped = "ended"
     try:
         try:
             _print_timing(inv.prepare())
@@ -304,21 +348,30 @@ def cmd_run(args: argparse.Namespace) -> None:
                 print(held.held_message(args.dataset), file=sys.stderr)
                 sys.exit(3)
             raise
-        if server is not None:
-            from auditclue import serve as loopfile
+        def on_step(result):
+            _print_step(result)
+            heartbeat.set(paused=inv.paused() if hasattr(inv, "paused") else {})
 
-            loopfile.write_loop_file(inv)
-            server.serve(on_step=_print_step)
+        if server is not None:
+            server.serve(on_step=on_step)
         else:
-            inv.run(max_steps=args.max_steps, on_step=_print_step)
+            inv.run(max_steps=args.max_steps, on_step=on_step)
+            stopped = getattr(inv, "stop_reason", "") or "done"
         _print_state(inv)
     except PbcError as exc:
+        stopped = f"failed: {type(exc).__name__}"
         _fail(exc)
     except KeyboardInterrupt:
+        stopped = "interrupted (Ctrl-C)"
         print("interrupted: the PBC log is durable and every finished step is logged; run again to resume",
               file=sys.stderr)
         sys.exit(130)
+    except BaseException as exc:
+        if not isinstance(exc, SystemExit):
+            stopped = f"crashed: {type(exc).__name__}: {str(exc)[:160]}"
+        raise
     finally:
+        heartbeat.stop(stopped)
         inv.close()
 
 
@@ -342,13 +395,27 @@ def cmd_tell(args: argparse.Namespace) -> None:
     fields = {"request": lambda: {"entry_id": args.entry_id, "reason": args.reason, "unit_cap": args.unit_cap},
               "resume-buying": lambda: {"unit_cap": args.unit_cap, "sweep_budget": args.sweep_budget},
               "unpause": lambda: {"key": args.key},
-              "resend": lambda: {"person": args.person}}.get(args.tell_command, dict)()
+              "resend": lambda: {"person": args.person},
+              "note": lambda: {"text": args.text, "by": args.by},
+              "ack": lambda: {"alert_id": args.alert_id}}.get(args.tell_command, dict)()
     try:
         row = serve.tell(args.dataset, args.tell_command, **fields)
     except ValueError as exc:
         _refuse(str(exc))
     print(f"queued {row['command']} ({row['id']}) in {serve.inbox_path(args.dataset)}; the running loop (run --serve) "
           "acts on it after its current batch or within its poll interval and prints `# inbox ...`")
+
+
+def cmd_status(args: argparse.Namespace) -> None:
+    import json
+
+    from auditclue import status
+
+    report = status.collect(args.dataset, export_dir=args.export_dir)
+    if args.json:
+        print(json.dumps(report, indent=1, ensure_ascii=False, default=str))
+    else:
+        print(status.render(report), end="")
 
 
 def cmd_accept_setting(args: argparse.Namespace) -> None:
@@ -549,7 +616,8 @@ def ready_payloads(inv, *, llm=None, person: str | None = None, promotions: dict
 
 def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm: bool = False, llm=None,
                  transport=None, approvals=None, accept_offline_approval: bool = False, person: str | None = None,
-                 out: Path | None = None, ask=input, promotions: dict | None = None) -> list[dict]:
+                 out: Path | None = None, ask=None, promotions: dict | None = None,
+                 employee_nos: list[str] | None = None) -> list[dict]:
     """Print the payload for every person with a ready case (`out`: also write them as a preview file to
     approve; never together with `send`). With `send`, send only payloads whose exact fingerprint is approved;
     the payload is rebuilt without any LLM and compared, and `approvals` (an `ApprovalSource` or a list) is
@@ -584,7 +652,13 @@ def accuse_ready(inv, *, send: bool = False, allow_final: bool = False, confirm:
                 first = payload["reasoning"].split(". ")[0][:200]
                 print(f"# FINAL, approved by a preview file (not a second factor): {payload['name']}, "
                       f"{len(payload['transaction_ids'])} entries: {first}")
-                typed = ask(f"type the employee number of {payload['name']} to send this accusation: ").strip()
+                question = f"type the employee number of {payload['name']} to send this accusation: "
+                if ask is not None:
+                    typed = ask(question).strip()
+                elif employee_nos is not None:  # task 64: --employee-no (repeatable), one per person to send
+                    typed = payload.get("employee_id") if payload.get("employee_id") in employee_nos else ""
+                else:
+                    typed = _typed(question, flag="--employee-no <N>")
                 if typed != payload.get("employee_id"):
                     print(f"# not sent: {payload['name']} was not confirmed")
                     continue
@@ -650,7 +724,8 @@ def cmd_accuse(args: argparse.Namespace) -> None:
                       f"{len(p.get('transaction_ids') or [])} entries, {len(p.get('document_ids') or [])} documents, "
                       f"{len(p.get('reasoning') or '')} characters, attempted at {r.get('at')}")
             name = (open_[0].get("payload") or {}).get("name")
-            typed = input(f"type the employee number of {name} if GET /accuse does not list it: ").strip()
+            typed = _typed(f"type the employee number of {name} if GET /accuse does not list it: ",
+                           given=(args.employee_no or [None])[0], flag="--employee-no <N>")
             if typed != str((open_[0].get("payload") or {}).get("employee_id") or ""):
                 _refuse("not confirmed; nothing marked")
         count = accuse.mark_not_sent(args.dataset, args.mark_not_sent)
@@ -733,7 +808,8 @@ def cmd_accuse(args: argparse.Namespace) -> None:
             # final send on a preview-file approval needs
             first = payload["reasoning"].split(". ")[0][:200]
             print(f"# FINAL REPLACE: {payload['name']}, {len(payload['transaction_ids'])} entries: {first}")
-            typed = input(f"type the employee number of {payload['name']} to replace their accusation: ").strip()
+            typed = _typed(f"type the employee number of {payload['name']} to replace their accusation: ",
+                           given=(args.employee_no or [None])[0], flag="--employee-no <N>")
             if typed != payload.get("employee_id"):
                 print(f"# not replaced: {payload['name']} was not confirmed")
                 return
@@ -750,7 +826,7 @@ def cmd_accuse(args: argparse.Namespace) -> None:
         llm = _llm(argparse.Namespace(no_llm=not args.reword), inv.settings) if not args.send else None
         accuse_ready(inv, send=args.send, allow_final=args.allow_final, confirm=args.confirm, llm=llm,
                      approvals=approvals, accept_offline_approval=args.accept_offline_approval, person=args.person,
-                     out=args.out, promotions=promotions)
+                     out=args.out, promotions=promotions, employee_nos=args.employee_no or None)
     finally:
         inv.close()
 
@@ -837,6 +913,9 @@ def cmd_cases_promote(args: argparse.Namespace) -> None:
         if not args.ack_all:
             _refuse("confirm with --ack-all that you read every check above")
         person = inv.people.by_id(case.person_id)
+        if builtins.input is _BUILTIN_INPUT and not (sys.stdin and sys.stdin.isatty()):  # task 64: no flag, ever
+            _refuse("promoting is a human decision typed at a terminal: there is no flag for it. Promote in the "
+                    "board (Candidates, Promote to a finding), or a human runs this command in their own terminal")
         typed = input(f"type the employee number of {person.name} to promote this case: ").strip()
         if typed != person.employee_no:
             _refuse(f"{person.name} was not confirmed; nothing recorded")
@@ -972,6 +1051,9 @@ def _investigation_parsers(commands) -> None:
             sub.add_argument("--run-id", help="the snapshot run_id whose approvals count (default: snapshot.json "
                                               "next to the approvals file)")
             sub.add_argument("--confirm", action="store_true", help="confirm sending and withdrawing on final")
+            sub.add_argument("--confirm-dataset", metavar="NAME",
+                             help="task 64: the dataset name the operator would type at start to let this loop send "
+                                  "(final: `--confirm-dataset final`; needed without a terminal)")
             sub.add_argument("--accept-offline-approval", action="store_true",
                              help="final: accept server approvals recorded without a real second factor")
             sub.add_argument("--poll", type=float, default=5.0, help="seconds between polls while serving idle")
@@ -1038,6 +1120,10 @@ def _investigation_parsers(commands) -> None:
     accuse_parser.add_argument("--accept-offline-approval", action="store_true",
                                help="final: accept server approvals recorded without a real second factor")
     accuse_parser.add_argument("--person", help="only this person ID")
+    accuse_parser.add_argument("--employee-no", action="append", metavar="N",
+                               help="task 64: the employee number the operator would type (--mark-not-sent, --replace, "
+                                    "a send on an offline approval; repeatable, one per person); needed without a "
+                                    "terminal")
     accuse_parser.add_argument("--mark-not-sent", metavar="PERSON",
                                help="after checking GET /accuse by hand: an unknown attempt for PERSON was not recorded")
     accuse_parser.add_argument("--replace", metavar="PERSON", help="final: withdraw PERSON's standing accusation and "
@@ -1075,7 +1161,19 @@ def _tell_parser(commands) -> None:
     resend.add_argument("person", metavar="PERSON_ID")
     unpause = which.add_parser("unpause", help="resume a finder or tier the circuit breaker paused")
     unpause.add_argument("key", metavar="FINDER")
+    note = which.add_parser("note", help="task 64: one line for the run log and the board: what the operator (agent) "
+                                         "is doing and why")
+    note.add_argument("text")
+    note.add_argument("--by", default="agent", choices=("agent", "operator"), help="who writes it (default agent)")
+    ack = which.add_parser("ack", help="task 64: mark an alert as seen (it stays open while its condition holds)")
+    ack.add_argument("alert_id", metavar="ALERT_ID")
     sub.set_defaults(func=cmd_tell)
+    status = commands.add_parser("status", help="task 64: what the loop is doing, from files only (never the "
+                                                "database); raises and resolves alerts; exit 0 when readable")
+    status.add_argument("dataset", choices=DATASETS)
+    status.add_argument("--json", action="store_true", help="the full status as JSON")
+    status.add_argument("--export-dir", type=Path, help="the run directory (default: the loop's, else out/<dataset>)")
+    status.set_defaults(func=cmd_status)
     accept = commands.add_parser("accept-setting", help="task 56: record this shell's AUDIT_CLUE_REGISTER_COLUMNS "
                                                         "as the dataset's value (no database)")
     accept.add_argument("dataset", choices=DATASETS)

@@ -168,6 +168,14 @@ class Investigation:
         self.breaker_units = int(breaker_units)
         self.after_export = None  # task 56: called after every successful export (the read-only views)
         self.approvals_path: Path | None = None  # task 56: the run's approvals file (default: <export_dir>/approvals.jsonl)
+        self.on_phase = None  # task 64: called with the phase name (the heartbeat in state/loop.json)
+
+    def _phase(self, name: str) -> None:
+        if self.on_phase is not None:
+            try:
+                self.on_phase(name)
+            except Exception:  # noqa: BLE001 - a heartbeat is never a reason to lose a step
+                pass
 
     # ------------------------------------------------------------ helpers
 
@@ -648,6 +656,7 @@ class Investigation:
 
         check_settings(self.dataset)  # task 56: the overrides ingest used, or stop naming both values
         timing: dict[str, float] = {}
+        self._phase("preparing")
         with self._timed(timing, "db"):
             if self.db is None:
                 self.db = self._open_db()
@@ -665,8 +674,10 @@ class Investigation:
         with self._timed(timing, "download"):
             self.replay_pending()
             self.download_errors = self.fetch_missing()
+        self._phase("preparing: reading documents")
         with self._timed(timing, "read"):
             self.facts = self._read()
+        self._phase("preparing: rebuilding")
         with self._timed(timing, "crosschecks"):
             self.mismatches = self._crosscheck()
         with self._timed(timing, "cases"):
@@ -675,6 +686,7 @@ class Investigation:
             self.reload_counts()  # the finished steps' requests count against the budgets and gap limits
         self.prepared = True
         self.timing = timing
+        self._phase("exporting")
         with self._timed(timing, "export"):
             self.export()
         return timing
@@ -789,6 +801,7 @@ class Investigation:
         known_docs = {f.document_id for f in self.facts}
         known_facts = {f.fact_id for f in self.facts}
         known_mismatches = {(m.check, m.description) for m in self.mismatches}
+        self._phase(f"buying batch {number}")
         with self._timed(timing, "request"):
             try:
                 documents, requested, problems = self._request([c.entry_id for c in choices])
@@ -801,6 +814,7 @@ class Investigation:
                 return None
         if not self.dry_run:
             self._missing = self.missing_documents()
+        self._phase(f"reading batch {number}")
         with self._timed(timing, "read"):
             self.facts = self._read()
         sources: dict[str, set[str]] = {}
@@ -813,6 +827,7 @@ class Investigation:
                  "on_disk": d.path.exists(),
                  "parsed_by": names.get(frozenset(sources.get(d.document_id, set())), "none")}
                 for d in documents]
+        self._phase(f"rebuilding after batch {number}")
         with self._timed(timing, "motives"):
             self._reload_motives([d for d in docs if d["new"]])
         with self._timed(timing, "crosschecks"):
@@ -860,6 +875,7 @@ class Investigation:
                             meta=self._meta(), progress=progress, unit_outcomes=outcomes,
                             probe=self._probing)
         self._log_step(result)
+        self._phase(f"exporting batch {number}")
         with self._timed(result.timing, "export"):
             self.export()
         return result
