@@ -21,6 +21,7 @@ import {
   WAITING_TEXT,
 } from "@/domain/view";
 import { CandidateCard } from "./Candidates";
+import { Briefing } from "./Briefing";
 import { LookupBox, SchemeBriefDrawer } from "./Research";
 import { Caps, docStatus, HintMark, SectionTitle, SendNoteBox, SeverityLine, StateChip, type ViewerTarget } from "./ui";
 
@@ -109,6 +110,7 @@ export function Panel({ snapshot, runlog, hypothesis: h, backend, actions }: Pro
             {description ? `. ${description}` : ""}
           </p>
           <SchemeBriefDrawer backend={backend} scheme={h.scheme} />
+          <Briefing key={h.hypothesis_id} backend={backend} hypothesisId={h.hypothesis_id} openSource={actions.openSource} />
           <div className="flex flex-wrap items-start gap-x-10 gap-y-2">
             <dl className="contents">
               <Num value={money(h.severity.suspected_exposure, currency)} label="suspected exposure" />

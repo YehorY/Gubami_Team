@@ -1,4 +1,5 @@
 import type { Accusation, Finding, Profile, RunEvent, Snapshot, State, TwofaMode } from "@/domain/contract";
+import { mockBriefing, type Briefing, type CaseAnswer } from "../domain/briefing";
 // Relative, not "@/": vitest runs without the path alias, and this is a runtime import.
 import { reasonProblems } from "../domain/promotion";
 import { createMockRunlog, createMockSnapshot, MOCK_FILES } from "./mock";
@@ -133,6 +134,10 @@ export interface Backend {
    * access token when there is one, so the token never appears in a link.
    */
   fetchDocument(viewUrl: string): Promise<Blob>;
+  /** Task 65: "Brief me" (reads only; never changes the case). Absent: this backend has no briefings. */
+  briefing?(hypothesisId: string, person?: string | null): Promise<Briefing>;
+  /** Task 65: a follow-up question on the case (rate limited by the server: 1 per 5 s). */
+  askCase?(hypothesisId: string, question: string, person?: string | null): Promise<CaseAnswer>;
 }
 
 /** Where the start screen keeps the access token: this browser tab only, one entry per backend origin. */
@@ -382,6 +387,14 @@ export function createHttpBackend(base: string, token: string | null = null): Ba
       return checked ? root + checked : null;
     },
     fetchDocument: async (viewUrl) => (await request(root + checkViewUrl(viewUrl))).blob(),
+    async briefing(hypothesisId, person) {
+      const q = person ? `?person=${encodeURIComponent(person)}` : "";
+      return (await (await request(`${root}/cases/${encodeURIComponent(hypothesisId)}/briefing${q}`)).json()) as Briefing;
+    },
+    async askCase(hypothesisId, question, person) {
+      const path = `/cases/${encodeURIComponent(hypothesisId)}/ask`;
+      return (await (await json("POST", path, { question, person: person ?? null })).json()) as CaseAnswer;
+    },
   };
 }
 
@@ -709,6 +722,19 @@ export function createMockBackend(
     },
     async schemeBrief(scheme) {
       return MOCK_BRIEFS[scheme] ?? null;
+    },
+    async briefing(hypothesisId) {
+      return mockBriefing(snapshot, hypothesisId);
+    },
+    async askCase(hypothesisId, question) {
+      const b = mockBriefing(snapshot, hypothesisId);
+      const cite = b.deterministic.documents[0]?.document_id;
+      return {
+        question,
+        decision_refused: /should (i|we)|guilty|recommend|decide/i.test(question),
+        answer: cite ? [{ text: "Sample answer from the case's documents.", cites: [cite] }] : [],
+        ai_label: b.ai_label,
+      };
     },
     async researchLookup(description) {
       // The server's firewall, reduced: a word of a name on the board, or an identifying number, blocks it.
