@@ -79,6 +79,12 @@ TOPICS = {
     "text-to-speech), prompt and pacing tips for TTS, royalty-free noir jazz and rain ambience sources and their "
     "licences (CC0 / public domain), mixing narration under music with ffmpeg (ducking, loudness), subtitles burned "
     "in with ffmpeg, black-and-white film-grain grading with ffmpeg filters.",
+    "deep-male-narrator-voices": "Choosing a deep male narrator voice for a film-noir style trailer with "
+    "text-to-speech: which prebuilt voices of Google Gemini text-to-speech are male and low or gravelly (voice names "
+    "and their described character), which stock voices the Gradium text-to-speech API offers (names, gender, "
+    "language, voice ids, how to list the catalogue), how to prompt or configure TTS for a slow, dry, deadpan "
+    "hardboiled detective delivery (style instructions, speed, pauses), and audio post-processing with ffmpeg "
+    "to deepen and warm a voice without artefacts (pitch shift, EQ, compression).",
 }
 
 

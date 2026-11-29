@@ -1,0 +1,11 @@
+gradium:vox_emb_rENDLzFmWxwGgC54
+Chosen by the team lead by ear: Gradium Voice Design candidate "C2" (hardboiled investigator), used through its
+CANDIDATE id, not the converted voice W5bzkfJRfZDEfrYI (the converted voice sounded different to him).
+Description: Masculine, adult. Hardboiled investigator telling a story. General American accent. Understated,
+cynical, unhurried. A deep, rough, quiet voice with a slow pace.
+How to synthesise (exactly what he approved, file draft_id_sentences_temp0.mp3):
+- POST https://api.gradium.ai/api/speech/tts, header x-api-key, REST only
+- one request per SENTENCE, each text <= 100 characters (hard limit for candidate ids), no <break> tags
+- body: {"text": ..., "voice_id": "vox_emb_rENDLzFmWxwGgC54", "model_name": "default", "output_format": "wav",
+  "only_audio": true, "json_config": {"padding_bonus": 1.0, "temp": 0.0}}
+- join the sentence files with 0.45 s of silence between them; no pitch shift, no EQ; loudness normalisation only
