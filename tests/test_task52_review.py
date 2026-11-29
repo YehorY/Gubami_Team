@@ -15,7 +15,9 @@ from test_withdrawal import SETTINGS, Organiser, data_dir, no_network  # noqa: F
 NOTE = "instruction from Basil K. Thorne (p-90003) on 2025-02-03: review who is responsible"
 
 
-def test_a_note_added_after_approval_voids_it_on_the_server_in_the_export_and_in_the_sender(tmp_path, data_dir):
+@pytest.mark.parametrize("scenario", ["note", "rejected"])
+def test_a_note_added_after_approval_voids_it_on_the_server_in_the_export_and_in_the_sender(tmp_path, data_dir,
+                                                                                            scenario):
     import test_api as tapi
 
     org = Organiser()
@@ -56,6 +58,15 @@ def test_a_note_added_after_approval_voids_it_on_the_server_in_the_export_and_in
     assert client.post("/findings/F-004/review", json={"decision": "approved", "reason": None}).status_code == 200
     authorise(otp().json()["offline_code"])
     assert view()["authorization"]["status"] == "authorized" and export_counts()
+
+    if scenario == "rejected":  # task 50's rule: a rejection after the authorisation revokes it, everywhere
+        r = client.post("/findings/F-004/review", json={"decision": "rejected", "reason": "not her"})
+        assert r.status_code == 200 and view().get("authorization") is None
+        assert not export_counts()
+        with pytest.raises(accuse.AccuseRefused):
+            send()
+        assert org.posted == 0
+        return
 
     # the next export raises a review note on the same text: the approval no longer counts anywhere
     finding["review_notes"] = [NOTE]

@@ -219,7 +219,11 @@ is skipped and named. If a send times out, do not resend blindly: run the same c
 ## Withdraw
 
 - **Replace** one person's standing accusation with a corrected, approved one (withdraws the old one only if the new
-  one passes every send check):
+  one passes every send check; the operator types the person's employee number to confirm). The UI cannot record
+  an approval of a new text for a finding that is `accused` (review answers `already_accused`), so on Sunday a
+  correction is done as **withdraw -> approve again in the UI -> send** (`--withdraw`, then the normal review and
+  2FA, then `accuse --send`; implemented and tested, `tests/test_withdrawal.py`); `--replace` says so when it
+  refuses:
 
   ```bash
   uv run python -m auditclue.run accuse final --replace <PERSON_ID> --allow-final --confirm \

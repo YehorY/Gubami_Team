@@ -101,3 +101,35 @@ def test_the_boards_scores_come_from_the_ranking_the_loop_buys_by(monkeypatch):
     inv = SimpleNamespace(leads=[], cases=[], _held=lambda: None, held_kinds=lambda: {}, person_entries={},
                           parked={}, signals=lambda: marker)
     assert adapter._scores(inv) == {"H-1": 0.5} and seen["signals"] is marker and "top" not in seen
+
+
+def test_cli_replace_needs_the_employee_number_typed_and_points_to_withdraw_then_approve_when_refused(
+        tmp_path, monkeypatch, capsys):
+    import json
+    from types import SimpleNamespace
+
+    from auditclue import accuse
+    from auditclue import run as cli
+
+    approvals = tmp_path / "approvals.jsonl"
+    approvals.write_text("")
+    (tmp_path / "snapshot.json").write_text(json.dumps({"run_id": "r-1"}))
+    payload = {"name": "Ann B. Example", "employee_id": "1001", "transaction_ids": ["E1"], "reasoning": "She did."}
+    inv = SimpleNamespace(prepare=lambda: None, close=lambda: None, dataset="final", settings=None)
+    monkeypatch.setattr(cli, "_investigation", lambda args: inv)
+    monkeypatch.setattr(cli, "ready_payloads", lambda *a, **k: [([SimpleNamespace(person_id="p-1")], payload)])
+    calls = []
+
+    def replace(*a, **k):
+        calls.append(a)
+        raise accuse.AccuseRefused("no approval of the new text")
+
+    monkeypatch.setattr(accuse, "replace", replace)
+    argv = ["accuse", "final", "--replace", "p-1", "--allow-final", "--confirm", "--approvals", str(approvals)]
+    monkeypatch.setattr("builtins.input", lambda prompt: "9999")
+    cli.main(argv)
+    assert calls == [] and "was not confirmed" in capsys.readouterr().out
+    monkeypatch.setattr("builtins.input", lambda prompt: "1001")
+    cli.main(argv)
+    out = capsys.readouterr().out
+    assert len(calls) == 1 and "withdraw" in out and "approve again in the UI" in out

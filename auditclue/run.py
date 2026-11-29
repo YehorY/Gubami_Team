@@ -606,6 +606,14 @@ def cmd_accuse(args: argparse.Namespace) -> None:
                 print(f"# {args.replace} has no ready case")
                 return
             cases, payload = built[0]
+            # task 52: replacing withdraws a standing accusation: the operator types the employee number, as a
+            # final send on a preview-file approval needs
+            first = payload["reasoning"].split(". ")[0][:200]
+            print(f"# FINAL REPLACE: {payload['name']}, {len(payload['transaction_ids'])} entries: {first}")
+            typed = input(f"type the employee number of {payload['name']} to replace their accusation: ").strip()
+            if typed != payload.get("employee_id"):
+                print(f"# not replaced: {payload['name']} was not confirmed")
+                return
             try:
                 response = accuse.replace(inv.dataset, args.replace, payload, inv.settings, case=cases[0],
                                           also=cases[1:], approvals=approvals, allow_final=args.allow_final,
@@ -613,6 +621,8 @@ def cmd_accuse(args: argparse.Namespace) -> None:
                 print("# response:", response)
             except (accuse.AccuseRefused, accuse.AccuseError) as exc:
                 print(f"# not replaced: {exc}")
+                print("# the UI cannot approve a new text of an accused finding: correct it as withdraw "
+                      "(accuse --withdraw) -> approve again in the UI -> accuse --send (RUNBOOK.md, Withdraw)")
             return
         llm = _llm(argparse.Namespace(no_llm=not args.reword), inv.settings) if not args.send else None
         accuse_ready(inv, send=args.send, allow_final=args.allow_final, confirm=args.confirm, llm=llm,
@@ -808,13 +818,16 @@ def _investigation_parsers(commands) -> None:
         sub.add_argument("--export-dir", type=Path, help="run directory for the API server (default: out/<dataset>)")
         sub.add_argument("--cover-budget", type=int, default=None, help="coverage requests (tier T_COVER: entries no "
                                                                         "finder flags, per ledger stratum) allowed "
-                                                                        "over the dataset's life (default: automatic, "
-                                                                        "2 per stratum found, at most 12; 0 = off)")
+                                                                        "over the dataset's life, served last "
+                                                                        "(default: automatic, 2 per stratum found, at "
+                                                                        "most 12; 0 = off)")
         sub.add_argument("--probe", action="store_true", help="the first batch of the dataset buys one entry per "
                                                               "scheme family (at most 8)")
         sub.add_argument("--rest-budget", type=int, default=None, help="requests for the single signals T2 does not "
-                                                                      "take (tier T5, last, in rank order; default: "
-                                                                      "automatic, 5; 0 = off)")
+                                                                      "take (tier T5, after the sweep and before the "
+                                                                      "cover, each finder's next lead by strength; "
+                                                                      "default: automatic, one per finder with such a "
+                                                                      "lead, 5 to a tenth of the unit cap; 0 = off)")
         sub.add_argument("--unpause", action="append", default=[], metavar="FINDER",
                          help="resume a finder or tier the circuit breaker paused (logged; repeatable)")
         sub.add_argument("--sweep-budget", type=int, default=0, help="payee-sweep requests allowed over the dataset's "
