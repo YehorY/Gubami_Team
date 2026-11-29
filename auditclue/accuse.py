@@ -18,6 +18,7 @@ and `confirm`, and a server approval without a real second factor needs `accept_
 
 import hashlib
 import json
+import os
 import re
 import uuid
 from dataclasses import dataclass
@@ -2245,10 +2246,13 @@ def _log_path(dataset: str) -> Path:
     return case_dir(dataset) / "state" / LOG_NAME
 
 
-def _append(dataset: str, record: dict) -> None:
+def _append(dataset: str, record: dict, *, sync: bool = False) -> None:
     path = _log_path(dataset)
     with path.open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(record, ensure_ascii=False) + "\n")
+        if sync:  # task 56: the pending row must be on disk before the POST leaves
+            handle.flush()
+            os.fsync(handle.fileno())
 
 
 def _withdrawn_ids(dataset: str) -> set[str]:
@@ -2280,10 +2284,14 @@ def accusations(dataset: str, *, include_withdrawn: bool = False) -> list[dict]:
 
 
 def unresolved_unknowns(dataset: str) -> list[dict]:
-    """Attempts whose outcome is unknown (timeout, 5xx) and that no reconciliation has settled yet."""
+    """Attempts whose outcome is unknown (timeout, 5xx) and that no reconciliation has settled yet. Task 56: an attempt
+    logged as `pending` before its POST with no outcome row of the same attempt_id (the sender was killed during the
+    POST, whichever process sent it) is unknown too, so every sender refuses that person until GET /accuse settles it."""
     records = read_records(_log_path(dataset))
     settled = {r.get("reconciled") for r in records if r.get("reconciled")}
-    return [r for r in records if r.get("outcome") == "unknown" and r.get("attempt_id") not in settled]
+    done = {r.get("attempt_id") for r in records if r.get("outcome") in ("recorded", "rejected", "unknown")}
+    return [r for r in records if r.get("attempt_id") not in settled and
+            (r.get("outcome") == "unknown" or (r.get("outcome") == "pending" and r.get("attempt_id") not in done))]
 
 
 def _same_person(record: dict, case: CaseFile, payload: dict) -> bool:
@@ -3017,6 +3025,7 @@ def _nolock():
 
 
 def _post(dataset: str, payload: dict, settings: Settings, *, record: dict, transport) -> dict:
+    _append(dataset, {**record, "outcome": "pending"}, sync=True)  # task 56: a kill during the POST leaves this row
     try:
         with _client(settings, transport) as client:
             response = client.post(f"/api/{dataset}/accuse", json=payload)

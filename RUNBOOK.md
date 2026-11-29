@@ -162,7 +162,9 @@ read, rebuild, export to `out/final/` (`step N:` lines, then `timing`), and betw
 UI withdrawals and sends. When it stops buying (`# loop stopped buying: ...`: cap, dry stop, `tell stop-buying`)
 it keeps serving every 5 s until Ctrl-C. A batch at 1M took about 90 s plus reading (Task 45). **A batch over 5
 minutes**: `tell final stop-buying`, Ctrl-C after the `# loop stopped buying` line, start again with `--batch 20`
-(one rebuild, 5–7 min). Started with `--no-buy` it only serves until `tell final resume-buying`.
+(one rebuild, 5–7 min). Started with `--no-buy` it only serves until `tell final resume-buying`. `resume-buying`
+clears any stop (cap, dry stop), also when it arrives during a batch; `--dry-run` cannot be combined with
+`--send-approved` or `--approvals` (refused at start: a dry run sends and withdraws nothing).
 
 Talk to the running loop from any terminal (each prints `queued ...`; the loop prints `# inbox ...: <result>` after
 its current batch or within 5 s when idle; each line is done once, also across a restart):
@@ -261,9 +263,12 @@ Reviewers on their own laptop (optional, needs sshd here):
    `# response: ...`; read it aloud. Skipped ones print `# not sent: <why>` once (an older text: approve again;
    review notes not ticked; an unknown outcome pending; already accused; withdrawn: needs an authorisation recorded
    after the withdrawal). Every send rule of `accuse --send` holds (same code).
-4. **Unknown outcome** (timeout, 5xx, or the loop killed mid-send: `# interrupted send ...`): the person is blocked;
-   the loop asks `GET /accuse` every 30 s and settles it when listed. Listed nowhere after checking by hand
-   (section 7): `uv run python -m auditclue.run accuse final --mark-not-sent <PERSON_ID>`; the loop then sends it.
+4. **Unknown outcome** (timeout, 5xx, or a sender killed mid-send: `# unknown outcome of an earlier send ...`):
+   every send writes a `pending` line to `accusations.jsonl` before the POST, so the person is blocked for **every**
+   sender (the loop and the fallback `accuse --send`). The loop asks `GET /accuse` every 30 s (even with nothing to
+   send) and exports when it settles. Listed nowhere after checking by hand (section 7):
+   `uv run python -m auditclue.run accuse final --mark-not-sent <PERSON_ID>`; a restarted loop or `accuse --send`
+   then sends it (the running loop never posts the same text twice in its lifetime).
 
 **Vonage down** (offline is not a second factor; team decision): restart the server with
 `uv run python -m auditclue.api --run-dir out/final --dataset final --twofa offline`, then `tell final stop-buying`,
@@ -326,7 +331,7 @@ then `uv run python -m auditclue.run run final --allow-final --unit-cap <N> --ba
 | Gemini 429 or errors | wait; `--no-llm` if it lasts |
 | server units ≠ local units | stop buying; STANDBY.md step 3 |
 | UI 409 `review_notes_unacknowledged` | tick every review note, approve again |
-| `approvals_corrupt` (loop: `refusing every send: the approvals file is damaged`) | no hand edits: restart the server with `--approvals-file out/final/approvals-2.jsonl`, re-approve; restart the loop with `--approvals out/final/approvals-2.jsonl` |
+| `approvals_corrupt` (loop: `refusing every send: the approvals file is damaged`) | no hand edits: restart the server with `--approvals-file out/final/approvals-2.jsonl`, re-approve; restart the loop with `--approvals out/final/approvals-2.jsonl` (its exports then read that file too); a fallback export: `uv run python -m auditclue.run export final --approvals-file out/final/approvals-2.jsonl` |
 | Vonage down, `otp_cap_reached` | offline mode (section 6), team decision |
 | UI cannot reach the backend / 401 | server not running, wrong `?api=` address, or token mistyped |
 | operator laptop dead | STANDBY.md (about 3 minutes) |

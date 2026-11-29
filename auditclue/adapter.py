@@ -623,12 +623,18 @@ def _max_state(states) -> str:
     return max(states, key=lambda s: STATE_RANK[s]) if states else "UNFLAGGED"
 
 
-def _server_approvals(out_dir: Path, run_id: str, notes: list[str]) -> list:
+def approvals_file(inv, out_dir: Path) -> Path:
+    """Task 56: the run's approvals file: the one the sender reads (`run --serve --approvals`), else the run
+    directory's approvals.jsonl (the API server's default)."""
+    custom = getattr(inv, "approvals_path", None)
+    return Path(custom) if custom else Path(out_dir) / "approvals.jsonl"
+
+
+def _server_approvals(path: Path, run_id: str, notes: list[str]) -> list:
     """The server's authorisations as the sender reads them (`accuse.load_approvals`); a damaged file approves
     nothing (fails closed, with a note)."""
     from auditclue import accuse
 
-    path = out_dir / "approvals.jsonl"
     if not path.exists():
         return []
     try:
@@ -647,11 +653,10 @@ def _approval_counts(approvals: list, payload: dict, cases: list) -> bool:
     return approval is not None and set(accuse.review_notes(cases)) <= set(approval.acknowledged_notes)
 
 
-def _promotions(out_dir: Path, run_id: str, notes: list[str]) -> dict:
-    """Standing auditor promotions in the run directory's approvals.jsonl (task 19a); a damaged file promotes nothing."""
+def _promotions(path: Path, run_id: str, notes: list[str]) -> dict:
+    """Standing auditor promotions in the run's approvals file (task 19a); a damaged file promotes nothing."""
     from auditclue import accuse
 
-    path = out_dir / "approvals.jsonl"
     if not path.exists():
         return {}
     try:
@@ -1286,7 +1291,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     cases_by_h: dict[str, list] = {}
     for c in inv.cases:
         cases_by_h.setdefault(c.hypothesis_id, []).append(c)
-    promotions = _promotions(Path(out_dir), run_id, notes)
+    promotions = _promotions(approvals_file(inv, out_dir), run_id, notes)
     built = ready_payloads(inv, llm=None, promotions=promotions)
     severities: dict[str, dict] = {}  # finding person id, or "hypothesis|person" for a candidate -> severity
     medians: dict[str, float] = {}
@@ -1327,7 +1332,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     # findings (one per person with ready cases and a buildable accusation)
     standing = _standing(dataset)
     withdrawn = _withdrawn(dataset)
-    approvals = _server_approvals(Path(out_dir), run_id, notes)
+    approvals = _server_approvals(approvals_file(inv, out_dir), run_id, notes)
     from auditclue import accuse
 
     findings, accusation_rows, finding_state, finding_of_hyp = [], [], {}, {}
@@ -1998,7 +2003,7 @@ def export(inv, out_dir: Path, *, force: bool = False, secrets_from=None) -> Exp
 
     log = RunLog(out_dir, run_id=run_id)
     existing = log.read()
-    events = _events(inv, fresh, log_ctx, existing, out_dir / "approvals.jsonl")
+    events = _events(inv, fresh, log_ctx, existing, approvals_file(inv, out_dir))
     for event, ts in events:
         event = {**event, "run_id": run_id, "seq": 0, "ts": ts}
         EVENT_ADAPTER.validate_python(event)
@@ -2019,7 +2024,8 @@ def export(inv, out_dir: Path, *, force: bool = False, secrets_from=None) -> Exp
                         seconds=round(time.perf_counter() - start, 3), counts=counts, notes=notes)
 
 
-def export_dataset(dataset: str, out_dir: Path, *, settings=None, db=None, secrets_from=None) -> ExportResult:
+def export_dataset(dataset: str, out_dir: Path, *, settings=None, db=None, secrets_from=None,
+                   approvals_path: Path | None = None) -> ExportResult:
     """Prepare `dataset` offline (no request, no download, no LLM) and export it. `secrets_from`: settings whose
     secrets must never appear in the exported files (only used to scan them)."""
     from auditclue.config import Settings
@@ -2027,6 +2033,7 @@ def export_dataset(dataset: str, out_dir: Path, *, settings=None, db=None, secre
 
     settings = settings or Settings(token="", gemini_keys=[], base_url="https://offline.invalid")
     inv = Investigation(dataset, settings, unit_cap=0, dry_run=True, db=db)
+    inv.approvals_path = approvals_path
     try:
         inv.prepare()
         return export(inv, out_dir, secrets_from=secrets_from)

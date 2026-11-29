@@ -167,6 +167,7 @@ class Investigation:
         self._last_rank: list[dict] = []
         self.breaker_units = int(breaker_units)
         self.after_export = None  # task 56: called after every successful export (the read-only views)
+        self.approvals_path: Path | None = None  # task 56: the run's approvals file (default: <export_dir>/approvals.jsonl)
 
     # ------------------------------------------------------------ helpers
 

@@ -85,9 +85,16 @@ def tell(dataset: str, command: str, **fields) -> dict:
     row = {"id": uuid.uuid4().hex[:12], "at": _now(), "command": command,
            **{k: v for k, v in fields.items() if v is not None}}
     path = inbox_path(dataset)
-    with path.open("a", encoding="utf-8") as handle:
-        handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+    with path.open("ab") as handle:
+        torn = handle.tell() > 0 and _last_byte(path) != b"\n"  # a torn line stays alone; this one starts fresh
+        handle.write((b"\n" if torn else b"") + (json.dumps(row, ensure_ascii=False) + "\n").encode("utf-8"))
     return row
+
+
+def _last_byte(path: Path) -> bytes:
+    with path.open("rb") as handle:
+        handle.seek(-1, os.SEEK_END)
+        return handle.read(1)
 
 
 class Inbox:
@@ -107,6 +114,8 @@ class Inbox:
         if not self.path.exists():
             return []
         start = self.offset()
+        if start > self.path.stat().st_size:  # an offset from another copy of the file: read it all again
+            start = 0  # (lines already done are skipped by their id, `Serve.process_inbox`)
         with self.path.open("rb") as handle:
             handle.seek(start)
             data = handle.read()
@@ -135,7 +144,11 @@ def _promotions_for_views(inv) -> dict:
         return {}
     try:
         run_id = json.loads((Path(inv.export_dir) / "snapshot.json").read_text(encoding="utf-8")).get("run_id")
-        return accuse.load_promotions(api.default_approvals_path(Path(inv.export_dir)), run_id) if run_id else {}
+        from auditclue.adapter import approvals_file
+
+        path = approvals_file(inv, Path(inv.export_dir)) if getattr(inv, "approvals_path", None) \
+            else api.default_approvals_path(Path(inv.export_dir))
+        return accuse.load_promotions(path, run_id) if run_id else {}
     except (OSError, ValueError, accuse.ApprovalsDamaged):
         return {}
 
@@ -222,6 +235,11 @@ class Serve:
         self._withdraw_failed_at: float | None = None
         self._reconciled_at: float | None = None
         self._dirty = False
+        self._posted: set[str] = set()  # fingerprints POSTed by this process: never a second time (last defence)
+        self._resume_pending = False
+        self._settings_sig = None
+        self.settings_error = ""
+        self._acked = {r.get("inbox_id") for r in inv._log_lines() if r.get("type") == "inbox" and r.get("inbox_id")}
 
     # ------------------------------------------------------------ helpers
 
@@ -235,13 +253,17 @@ class Serve:
     def run_id(self) -> str | None:
         if self.run_id_given:
             return self.run_id_given
-        if self.approvals_path is None:
-            return None
-        try:
-            value = json.loads(self.approvals_path.with_name("snapshot.json").read_text(encoding="utf-8")).get("run_id")
-        except (OSError, ValueError, AttributeError):
-            return None
-        return value if isinstance(value, str) and value else None
+        places = [Path(self.inv.export_dir) / "snapshot.json"] if getattr(self.inv, "export_dir", None) else []
+        if self.approvals_path is not None:
+            places.append(self.approvals_path.with_name("snapshot.json"))
+        for place in places:
+            try:
+                value = json.loads(place.read_text(encoding="utf-8")).get("run_id")
+            except (OSError, ValueError, AttributeError):
+                continue
+            if isinstance(value, str) and value:
+                return value
+        return None
 
     def source(self):
         from auditclue import accuse
@@ -260,7 +282,7 @@ class Serve:
         if self.approvals_path is None or not self.approvals_path.exists():
             return None
         stat = self.approvals_path.stat()
-        return (stat.st_size, stat.st_mtime_ns)
+        return (stat.st_size, stat.st_mtime_ns, self.run_id())  # a run id appearing later is a change too
 
     def state_line(self) -> str:
         return "buying" if self.buying else "not buying (tell resume-buying)"
@@ -268,36 +290,30 @@ class Serve:
     # ------------------------------------------------------------ crash recovery
 
     def recover(self) -> list[dict]:
-        """Sends announced in serve.jsonl and never closed (a crash or Ctrl-C during the POST): when accusations.jsonl
-        has no attempt of that person since the announcement, record the attempt as an unknown outcome, which blocks
-        the person until GET /accuse settles it (`accuse.reconcile`) or the operator marks it not sent."""
+        """Task 56 review: every send logs a `pending` row in accusations.jsonl (fsynced) before its POST
+        (`accuse._post`), so a kill during the POST leaves an unknown outcome that EVERY sender (this loop or
+        `accuse --send`) refuses until GET /accuse settles it. Here: close the announcements in serve.jsonl and say
+        which people are blocked."""
         from auditclue import accuse
 
         rows = accuse.read_records(self.log_path)
         closed = {r.get("intent") for r in rows if r.get("type") == "send_done"}
-        out = []
         for intent in (r for r in rows if r.get("type") == "send_intent" and r.get("id") not in closed):
-            logged = [r for r in accuse.read_records(accuse._log_path(self.dataset))
-                      if r.get("person_id") == intent.get("person_id") and (r.get("at") or "") >= intent.get("at", "")]
-            if not logged:
-                record = {"at": _now(), "attempt_id": str(uuid.uuid4()), "person_id": intent.get("person_id"),
-                          "hypothesis_ids": intent.get("hypothesis_ids"), "dataset": self.dataset,
-                          "payload": intent.get("payload"), "outcome": "unknown",
-                          "error": "interrupted during the send (run --serve); GET /accuse settles it"}
-                accuse._append(self.dataset, record)
-                out.append(record)
-                self.say(f"# interrupted send of {intent.get('name')} ({intent.get('person_id')}): outcome unknown; "
-                         "the person is blocked until GET /accuse lists it or `accuse --mark-not-sent` after checking")
-            self._log({"type": "send_done", "intent": intent.get("id"), "recovered": True,
-                       "outcome": "unknown" if not logged else "logged"})
-        return out
+            self._log({"type": "send_done", "intent": intent.get("id"), "recovered": True})
+        open_ = accuse.unresolved_unknowns(self.dataset)
+        for r in open_:
+            self.say(f"# unknown outcome of an earlier send to {(r.get('payload') or {}).get('name')} "
+                     f"({r.get('person_id')}, attempt {r.get('attempt_id')}): blocked until GET /accuse lists it or "
+                     "`accuse --mark-not-sent` after checking by hand")
+        return open_
 
     # ------------------------------------------------------------ a. withdrawals
 
     def withdrawals(self, approvals_changed: bool) -> bool:
         from auditclue import accuse
 
-        if self.dataset != "final" or self.approvals_path is None or not self.approvals_path.exists():
+        if self.dataset != "final" or self.approvals_path is None or not self.approvals_path.exists() \
+                or self.inv.dry_run:
             return False
         if not (self.allow_final and self.confirm):
             self.say("# withdrawal requests are not executed by this loop: it needs --allow-final --confirm",
@@ -308,8 +324,9 @@ class Serve:
         if not due:
             return False
         try:
-            results = accuse.execute_withdrawal_requests(self.dataset, self.inv.settings, self.approvals_path,
-                                                         allow_final=True, confirm=True, transport=self.transport)
+            with self.source().locked():  # never a half-written row of the API server
+                results = accuse.execute_withdrawal_requests(self.dataset, self.inv.settings, self.approvals_path,
+                                                             allow_final=True, confirm=True, transport=self.transport)
         except accuse.ApprovalsDamaged as exc:
             self.say(f"# refusing every withdrawal and send: the approvals file is damaged ({exc})",
                      once=("damaged", str(exc)))
@@ -323,7 +340,7 @@ class Serve:
             if key in self._withdrawals_seen:
                 continue
             self._withdrawals_seen.add(key)
-            changed |= r["status"] == "withdrawn"
+            changed |= r["status"] in ("withdrawn", "already_withdrawn")  # the export shows it withdrawn
             self.say(f"# withdrawal requested at {r['requested_at']} for {r['accusation_id']} ({r['finding_id']}): "
                      f"{r['status'].replace('_', ' ')}" + (f": {r['message']}" if r.get("message") else ""))
         return changed
@@ -348,7 +365,10 @@ class Serve:
     def sends(self) -> bool:
         from auditclue import accuse
 
-        if not self.send_approved:
+        if not self.send_approved or self.inv.dry_run:
+            return False
+        if self.settings_error:
+            self.say(f"# refusing every send: {self.settings_error}", once=("settings", self.settings_error))
             return False
         run_id = self.run_id()
         if run_id is None or self.approvals_path is None:
@@ -356,16 +376,13 @@ class Serve:
             return False
         source = self.source()
         try:
-            approvals = source.load()
+            with source.locked():  # the API server appends under an exclusive lock: never read half a row
+                approvals = source.load()
         except accuse.ApprovalsDamaged as exc:
             self.say(f"# refusing every send: the approvals file is damaged ({exc})", once=("damaged", str(exc)))
             return False
         if not approvals:
             return False
-        if accuse.unresolved_unknowns(self.dataset) and (self._reconciled_at is None or
-                                                         self.clock() - self._reconciled_at >= RECONCILE_SECONDS):
-            self._reconciled_at = self.clock()
-            accuse.reconcile(self.dataset, self.inv.settings, transport=self.transport, allow_final=self.allow_final)
         changed = False
         for cases, payload in self.payloads():
             case, also = cases[0], cases[1:]
@@ -379,6 +396,10 @@ class Serve:
                 continue
             key = (case.person_id, approval.fingerprint, approval.row)
             if key in self._attempted:
+                continue
+            if approval.fingerprint in self._posted:
+                self.say(f"# not sent: {payload['name']} ({case.person_id}): this exact text was already sent by this "
+                         "loop; sending it again needs a restart", once=("posted", key))
                 continue
             try:
                 accuse.check_send(self.dataset, payload, case, also=also, approvals=approvals,
@@ -403,6 +424,7 @@ class Serve:
                  f"({'offline' if approval.offline else 'second factor'}), fingerprint {approval.fingerprint[:12]}")
         self._log(intent)
         self._attempted.add(key)
+        self._posted.add(approval.fingerprint)
         outcome = "refused"
         try:
             response = accuse.send(self.dataset, payload, self.inv.settings, case=case, also=also, approvals=source,
@@ -412,6 +434,7 @@ class Serve:
             self.say("# response: " + json.dumps(response, ensure_ascii=False))
         except accuse.AccuseRefused as exc:
             self.say(f"# not sent: {exc}")
+            self._posted.discard(approval.fingerprint)  # refused before any POST
         except accuse.AccuseError as exc:
             outcome = "error"
             self.say(f"# not sent: {exc}")
@@ -419,6 +442,40 @@ class Serve:
                 self._attempted.discard(key)  # blocked by check_send until GET /accuse or mark-not-sent settles it
         self._log({"type": "send_done", "intent": intent["id"], "outcome": outcome})
         return outcome != "refused"
+
+    def reconcile(self) -> bool:
+        """Unknown outcomes are settled against GET /accuse every RECONCILE_SECONDS, whether or not anything is
+        approved (an export follows a settled one, so the UI shows the accusation and can withdraw it)."""
+        from auditclue import accuse
+
+        if self.inv.dry_run or not accuse.unresolved_unknowns(self.dataset):
+            return False
+        if self._reconciled_at is not None and self.clock() - self._reconciled_at < RECONCILE_SECONDS:
+            return False
+        self._reconciled_at = self.clock()
+        settled = accuse.reconcile(self.dataset, self.inv.settings, transport=self.transport,
+                                   allow_final=self.allow_final)
+        for row in settled:
+            self.say(f"# unknown outcome settled by GET /accuse: {(row.get('payload') or {}).get('name')} "
+                     f"({row.get('person_id')}) stands as {row['response'].get('accusation_id')}")
+        return bool(settled)
+
+    def check_settings(self) -> None:
+        """The ingest summary changed (accept-setting, a re-ingest): the overrides of this process must still match;
+        if not, every send stops (the payloads would differ from what reviewers approved elsewhere)."""
+        from auditclue import ingest
+
+        path = case_dir(self.dataset) / "state" / ingest.SUMMARY_FILE
+        sig = path.stat().st_mtime_ns if path.exists() else None
+        if sig == self._settings_sig:
+            return
+        self._settings_sig = sig
+        try:
+            ingest.check_settings(self.dataset)
+            self.settings_error = ""
+        except ingest.SettingsChanged as exc:
+            self.settings_error = str(exc)
+            self.say(f"# {exc}")
 
     # ------------------------------------------------------------ c. promotions
 
@@ -430,9 +487,11 @@ class Serve:
         else:
             run_id = self.run_id()
             try:
-                fresh = accuse.load_promotions(self.approvals_path, run_id) if run_id else {}
+                with self.source().locked():
+                    fresh = accuse.load_promotions(self.approvals_path, run_id) if run_id else {}
             except accuse.ApprovalsDamaged:
-                return False  # said by the send or withdrawal step; nothing in the file counts
+                self._approvals_sig = None  # read again next tick, never latch a damaged state
+                return False
         before = {k: (v.row, v.case_fingerprint) for k, v in self.promotions.items()}
         after = {k: (v.row, v.case_fingerprint) for k, v in fresh.items()}
         self.promotions = fresh
@@ -446,7 +505,15 @@ class Serve:
     def process_inbox(self) -> bool:
         changed = False
         for offset, row, text in self.inbox.pending():
-            result = self._command(row) if row is not None else "ignored: not one JSON object"
+            if row is not None and row.get("id") and row.get("id") in self._acked:
+                self.inbox.commit(offset)  # done before (an offset read from another copy of the file)
+                continue
+            try:
+                result = self._command(row) if row is not None else "ignored: not one JSON object"
+            except Exception as exc:  # noqa: BLE001 - a PBC 401/429/5xx or a bad field: report it, keep serving
+                result = f"failed: {type(exc).__name__}: {str(exc)[:300]}"
+            if row is not None and row.get("id"):
+                self._acked.add(row["id"])
             changed |= result.startswith(("bought", "exported", "requested"))
             self._ack({"line_end": offset, "command": (row or {}).get("command"), "inbox_id": (row or {}).get("id"),
                        "result": result})
@@ -466,7 +533,8 @@ class Serve:
                 inv._auto_rest()
             if row.get("sweep_budget") is not None:
                 inv.sweep_budget = max(0, int(row["sweep_budget"]))
-            self.buying = True
+            inv.stop_reason = ""  # a unit-cap or dry stop is over: the next run starts fresh
+            self.buying = self._resume_pending = True
             return f"buying resumes (unit cap {inv.gateway.unit_cap}, sweep budget {inv.sweep_budget})"
         if command == "export":
             self._dirty = True
@@ -491,6 +559,9 @@ class Serve:
         start = time.perf_counter()
         try:
             result = inv.manual_step(entry, reason)
+        except Exception:
+            inv.stop_reason = stop
+            raise
         finally:
             inv.gateway.unit_cap = cap
         if result is None:
@@ -513,8 +584,10 @@ class Serve:
         sig = self._approvals_signature()
         approvals_changed = sig != self._approvals_sig
         self._approvals_sig = sig
+        self.check_settings()
         changed = self.withdrawals(approvals_changed)
         promoted = self.promotions_changed() if approvals_changed else False
+        changed |= self.reconcile()
         changed |= self.sends()
         changed |= promoted
         changed |= self.process_inbox()
@@ -540,7 +613,11 @@ class Serve:
                         on_step(result)
                     self.tick()
 
+                self._resume_pending = False
                 self.inv.run(max_steps=self.max_steps, on_step=between, should_stop=lambda: not self.buying)
+                if self._resume_pending and self.buying:  # resume-buying arrived during that run: honour it
+                    self.inv.stop_reason = ""
+                    continue
                 self.buying = False
                 self.say(f"# loop stopped buying: {self.inv.stop_reason or 'nothing to buy'}; serving (poll "
                          f"{self.poll:g}s). `tell {self.dataset} resume-buying` buys again; Ctrl-C ends it")

@@ -93,6 +93,31 @@ print(f"  pbc.jsonl: {len(log)} requests, {sum(int(r.get('units') or 0) for r in
 PY
 
 echo "== 5. rebuild the chDB database from raw/ (free, offline; the db is never backed up)"
+# task 56: the backed-up ingest_summary.json is the source of truth for the operator's overrides; the re-ingest
+# uses exactly those (shell and .env values are overridden here), so payload fingerprints match the operator's
+settings=$(uv run python - "$case_dir/state/ingest_summary.json" <<'PY'
+import json, shlex, sys
+from pathlib import Path
+path = Path(sys.argv[1])
+if not path.exists():
+    print("echo '  no ingest_summary.json in the backup: ingest uses this shell and .env' >&2")
+    sys.exit(0)
+try:
+    recorded = json.loads(path.read_text(encoding="utf-8")).get("settings")
+except ValueError:
+    print("echo 'REFUSED: ingest_summary.json in the backup is unreadable' >&2; exit 1")
+    sys.exit(0)
+if not isinstance(recorded, dict):
+    print("echo '  ingest_summary.json records no settings (before task 56): ingest uses this shell and .env' >&2")
+    sys.exit(0)
+for name, value in sorted(recorded.items()):
+    if name.startswith("AUDIT_CLUE_"):
+        print(f"export {name}={shlex.quote(value or '')}")
+        print(f"echo {shlex.quote('  ' + name + '=' + (value if value else '(unset)'))}")
+PY
+) || { echo "reading the recorded settings failed" >&2; exit 1; }
+echo "settings recorded at the operator's ingest (used now; put the same lines into .env here):"
+eval "$settings"
 uv run python -m auditclue.run ingest "$dataset"
 
 cat <<EOF

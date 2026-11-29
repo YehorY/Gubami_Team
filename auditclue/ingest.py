@@ -779,8 +779,16 @@ def effective_settings() -> dict[str, str | None]:
     return {name: (os.environ.get(name) if (os.environ.get(name) or "").strip() else None) for name in CHECKED_SETTINGS}
 
 
+def _blank(value: str | None) -> str:
+    text = (value or "").strip()
+    try:
+        return "" if json.loads(text) in ({}, [], "", None) else text
+    except ValueError:
+        return text
+
+
 def _same_setting(a: str | None, b: str | None) -> bool:
-    a, b = (a or "").strip(), (b or "").strip()
+    a, b = _blank(a), _blank(b)  # unset, "" and "{}" say the same: no override
     if a == b:
         return True
     try:
@@ -793,12 +801,17 @@ def check_settings(dataset: str) -> None:
     """Stop (SettingsChanged) when an override differs from the one state/ingest_summary.json recorded at ingest. A
     summary written before task 56 has no record: nothing to compare."""
     path = case_dir(dataset) / "state" / SUMMARY_FILE
+    if not path.exists():
+        return
     try:
         recorded = json.loads(path.read_text(encoding="utf-8")).get(SETTINGS_KEY)
-    except (OSError, ValueError, AttributeError):
-        return
+    except (OSError, ValueError, AttributeError) as exc:
+        raise SettingsChanged(f"{path} is unreadable ({type(exc).__name__}): the overrides ingest used are unknown; "
+                              f"ingest {dataset} again (or restore the file from the backup)") from None
+    if recorded is None:
+        return  # written before task 56: nothing recorded
     if not isinstance(recorded, dict):
-        return
+        raise SettingsChanged(f"{path}: '{SETTINGS_KEY}' is not an object; ingest {dataset} again")
     now = effective_settings()
     for name in CHECKED_SETTINGS:
         if name in recorded and not _same_setting(recorded.get(name), now[name]):

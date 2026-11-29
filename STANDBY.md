@@ -11,6 +11,6 @@
 
 **Takeover (operator laptop dead or unusable), about 3 minutes:**
 1. Operator laptop, if it still runs: Ctrl-C the loop, the API server and the backup loop (`--once` refuses while the loop's lock is held), `scripts/backup_state.sh final <target> --once`, delete `AUDIT_CLUE_TOKEN` from its `.env` (or switch it off). Say "token off #1" in the channel.
-2. Laptop #2: first `export` every `AUDIT_CLUE_*` setting the operator used (RUNBOOK section 2; the re-ingest needs them), then `scripts/restore_state.sh final ~/auditclue-backup` (copies state, documents, raw, out; checks logs; re-ingests). It refuses while this laptop holds the token.
+2. Laptop #2: `scripts/restore_state.sh final ~/auditclue-backup` (copies state, documents, raw, out; checks logs; re-ingests with the `AUDIT_CLUE_*` overrides recorded in the backed-up `ingest_summary.json` and prints them: put the same lines into this laptop's `.env`, or every later command stops with `stopped: AUDIT_CLUE_... is ... at ingest`). It refuses while this laptop holds the token.
 3. Laptop #2: add `AUDIT_CLUE_TOKEN` to `.env`, run `uv run python scripts/preflight.py --dataset final`: the `/final/usage` row must PASS (server units == local units). FAIL = requests after the last backup are missing: copy `data/final/state/pbc*.jsonl` off #1's disk first, or the operator accepts re-buying up to that many units.
 4. Restart the exact loop command and the API server from RUNBOOK.md; the UI token stays the same, approvals were restored with `out/final/`.

@@ -118,7 +118,7 @@ def cmd_export(args: argparse.Namespace) -> None:
 
     try:
         result = adapter.export_dataset(args.dataset, args.out or Path("out") / args.dataset,
-                                        secrets_from=load_settings())
+                                        secrets_from=load_settings(), approvals_path=args.approvals_file)
     except adapter.ExportError as exc:
         print(f"export refused: {exc}", file=sys.stderr)
         sys.exit(2)
@@ -257,6 +257,8 @@ def _serve_flags(args: argparse.Namespace, ask=None) -> None:
         _refuse("--send-approved needs --approvals (the API server's approvals.jsonl)")
     if args.accept_offline_approval and not args.send_approved:
         _refuse("--accept-offline-approval goes with --send-approved")
+    if getattr(args, "dry_run", False) and (args.send_approved or args.approvals is not None):
+        _refuse("--dry-run sends and withdraws nothing: drop --send-approved / --approvals (or --dry-run)")
     if args.send_approved and args.dataset == "final":
         if not (args.allow_final and args.confirm):
             _refuse("sending on final needs --allow-final and --confirm")
@@ -281,6 +283,7 @@ def cmd_run(args: argparse.Namespace) -> None:
     if serving:
         from auditclue import serve
 
+        inv.approvals_path = args.approvals  # one approvals file per run: the sender and the export read the same
         server = serve.Serve(inv, approvals_path=args.approvals, run_id=args.run_id,
                              send_approved=args.send_approved, allow_final=args.allow_final, confirm=args.confirm,
                              accept_offline_approval=args.accept_offline_approval, buying=not args.no_buy,
@@ -949,6 +952,8 @@ def _investigation_parsers(commands) -> None:
                                                        "the API server (free, offline)")
     export_parser.add_argument("dataset", choices=DATASETS)
     export_parser.add_argument("--out", type=Path, help="run directory (default: out/<dataset>)")
+    export_parser.add_argument("--approvals-file", type=Path, help="the approvals file the API server writes "
+                                                                   "(default: <run directory>/approvals.jsonl)")
     export_parser.set_defaults(func=cmd_export)
     plan_parser = commands.add_parser("plan", help="the next choices per strategy, requesting nothing")
     plan_parser.add_argument("dataset", choices=DATASETS)
