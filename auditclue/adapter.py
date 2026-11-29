@@ -811,6 +811,7 @@ PERSON_VALUED = {"changed_by", "owner_of", "director", "household_contact", "sen
 MAX_DOCUMENT_FIELDS = 60
 # One plain sentence per scheme value (wording from research/SCHEMES.md where the scheme is listed there).
 SCHEME_DESCRIPTIONS = {
+    "auditor_authored": "Authored by the auditor: not produced by the evidence gate. Read every cited document.",
     "fast_payment": "A supplier is paid unusually fast after it was set up or invoiced, which a supplier the payer "
                     "controls would allow.",
     "duplicate_payments": "The same invoice is paid twice, sometimes into a different account.",
@@ -1293,6 +1294,10 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
         cases_by_h.setdefault(c.hypothesis_id, []).append(c)
     promotions = _promotions(approvals_file(inv, out_dir), run_id, notes)
     built = ready_payloads(inv, llm=None, promotions=promotions)
+    for cases, _ in built:  # task 78: an auditor-authored finding carries its own (synthetic) hypothesis
+        if cases[0].hypothesis.scheme == "auditor_authored":
+            hyps.append(cases[0].hypothesis)
+            cases_by_h[cases[0].hypothesis_id] = list(cases)
     severities: dict[str, dict] = {}  # finding person id, or "hypothesis|person" for a candidate -> severity
     medians: dict[str, float] = {}
     for cases, payload in built:
@@ -1323,7 +1328,7 @@ def build(inv, out_dir: Path, *, run_id: str, records: Records, notes: list[str]
     known_entries = set(ledger)
 
     # persons: candidates, findings, and whoever keyed or approved a shown entry (on the staff list)
-    person_ids = {c.person_id for c in inv.cases if c.person_id}
+    person_ids = {c.person_id for c in inv.cases if c.person_id} | {cases[0].person_id for cases, _ in built}
     person_ids |= {e[k] for e in ledger.values() for k in ("preparer_id", "approver_id") if e[k] in staff}
     ctx = _Ctx(inv=inv, records=records, facts=facts, docs=docs, entries=known_entries, persons=person_ids,
                notes=notes, texts=_Texts(doc_files))

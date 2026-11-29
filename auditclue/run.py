@@ -611,6 +611,11 @@ def ready_payloads(inv, *, llm=None, person: str | None = None, promotions: dict
             print(f"# {case.person_name} ({pid}): promoted, but no payload: {exc}")
             continue
         out.append(([case], payload))
+    from auditclue import authored  # task 78: auditor-authored findings, one per person with no other payload
+
+    taken = {cases[0].person_id for cases, _ in out} | {c.person_id for c in inv.cases if c.status == "ready"} \
+        | set(promoted)
+    out += [(c, p) for c, p in authored.built(inv.state_dir, taken) if person is None or c[0].person_id == person]
     return out
 
 
@@ -867,6 +872,35 @@ def _auditor_name(text: str) -> str:
     return name
 
 
+def cmd_cases_author(args: argparse.Namespace) -> None:
+    """Task 78: record (or with --revoke, revoke) an auditor-authored finding in
+    data/<dataset>/state/authored_findings.jsonl. Validated from files only (never opens the database). Sends nothing
+    and authorises nothing: the next export shows it as a finding with a review note; it then needs review, the
+    second factor and authorisation in the board like any finding."""
+    from auditclue import authored
+
+    if args.dataset == "final" and not args.allow_final:
+        _refuse("dataset final needs --allow-final")
+    by = _auditor_name(args.by)
+    try:
+        if args.revoke:
+            authored.revoke(args.dataset, args.revoke, by=by)
+            print(f"authored finding {args.revoke} revoked; the next export no longer shows it")
+            return
+        if not (args.person and args.employee_no and args.entries and args.documents and args.reasoning_file):
+            _refuse("--person, --employee-no, --entries, --documents and --reasoning-file are required")
+        reasoning = args.reasoning_file.read_text(encoding="utf-8").strip()
+        split = lambda text: [t.strip() for t in text.split(",") if t.strip()]  # noqa: E731
+        row = authored.make_row(args.dataset, person_id=args.person.strip(), employee_no=args.employee_no,
+                                entry_ids=split(args.entries), document_ids=split(args.documents),
+                                reasoning=reasoning, by=by)
+        authored.author(args.dataset, row, snapshot=(args.run_dir or Path("out") / args.dataset) / "snapshot.json")
+    except authored.AuthoringRefused as exc:
+        _refuse(str(exc))
+    print(f"authored finding {row['id']} recorded for {row['name']} ({row['person_id']}): "
+          f"{len(row['entry_ids'])} entries, {len(row['document_ids'])} documents. Nothing was sent or authorised.")
+
+
 def cmd_cases_promote(args: argparse.Namespace) -> None:
     """Promote one strong candidate by an explicit, recorded decision. Prints the case, every missing element and
     every check first, needs --ack-all and the person's employee number typed, then appends one `candidate_promoted`
@@ -1105,6 +1139,19 @@ def _investigation_parsers(commands) -> None:
         if name == "promote":
             sub.add_argument("--ack-all", action="store_true", help="confirm you read every open check printed")
         sub.set_defaults(func=func)
+    sub = commands.add_parser("cases-author", help="`cases author`: record an auditor-authored finding (task 78; "
+                                                   "sends nothing)")
+    sub.add_argument("dataset", choices=DATASETS)
+    sub.add_argument("--person", help="person id (p-...)")
+    sub.add_argument("--employee-no", help="the person's employee number")
+    sub.add_argument("--entries", help="comma-separated entry ids (bought, in the PBC log)")
+    sub.add_argument("--documents", help="comma-separated held document ids of those entries")
+    sub.add_argument("--reasoning-file", type=Path, help="the accusation text, sent exactly as written")
+    sub.add_argument("--by", required=True, help="the auditor's name, as recorded")
+    sub.add_argument("--revoke", metavar="ID", help="revoke the standing authored finding ID instead")
+    sub.add_argument("--run-dir", type=Path, help="the run directory the API serves (default: out/<dataset>)")
+    sub.add_argument("--allow-final", action="store_true", help="permit dataset final")
+    sub.set_defaults(func=cmd_cases_author)
     accuse_parser = commands.add_parser("accuse", help="print (or with --send, send) payloads for ready cases")
     accuse_parser.add_argument("dataset", choices=DATASETS)
     accuse_parser.add_argument("--send", action="store_true", help="send them (final also needs both flags below)")
@@ -1228,7 +1275,7 @@ def main(argv: list[str] | None = None) -> None:
     _opening_parser(commands)
     _tell_parser(commands)
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv[:2] in (["cases", "promote"], ["cases", "revoke-promotion"]):  # `cases promote <dataset> ...`
+    if argv[:2] in (["cases", "promote"], ["cases", "revoke-promotion"], ["cases", "author"]):  # `cases promote <dataset> ...`
         argv = [f"cases-{argv[1]}", *argv[2:]]
     args = parser.parse_args(argv)
     from auditclue.config import load_env_file

@@ -248,6 +248,7 @@ class Serve:
         self.inbox = Inbox(inv.state_dir)
         self.log_path = Path(inv.state_dir) / SERVE_LOG
         self._approvals_sig = None
+        self._authored_sig = "unread"  # task 78: the authored-findings file's (mtime, size) as last read
         self.promotions: dict = {}
         self._built = None
         self._built_for = None  # (inv.cases object, promotions key) the payloads were built for
@@ -544,6 +545,22 @@ class Serve:
         self.say(f"# promotions changed: {len(after)} standing; rebuilding payloads and exporting")
         return True
 
+    def authored_changed(self) -> bool:
+        """Task 78: a row appended to authored_findings.jsonl rebuilds the payloads and exports (no restart)."""
+        from auditclue import authored
+
+        sig = authored.signature(self.inv.state_dir)
+        before, self._authored_sig = self._authored_sig, sig
+        if before == "unread" or before == sig:  # the first read is the state the loop started with
+            return False
+        self._built = None
+        try:
+            n = len(authored.standing(Path(self.inv.state_dir) / authored.FILE_NAME))
+        except (OSError, ValueError):
+            n = "?"
+        self.say(f"# authored findings changed: {n} standing; rebuilding payloads and exporting")
+        return True
+
     # ------------------------------------------------------------ d. the inbox
 
     def process_inbox(self) -> bool:
@@ -662,6 +679,7 @@ class Serve:
         self.check_settings()
         changed = self.withdrawals(approvals_changed)
         promoted = self.promotions_changed() if approvals_changed else False
+        promoted |= self.authored_changed()
         changed |= self.reconcile()
         changed |= self.sends()
         changed |= promoted
